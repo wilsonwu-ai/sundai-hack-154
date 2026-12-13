@@ -8,8 +8,8 @@
     },
     {
       "path": "caselog/css/caselog.css",
-      "bytes": 8567,
-      "sha256": "fb2a2596ff3db1efe84d25f50b229805dc3790226a58a4a58da5e630a42dec34"
+      "bytes": 8635,
+      "sha256": "71d58f54b007c0fa03f2e21dffc317b7297d17d012ff32cafeb21ab29ab8ba51"
     },
     {
       "path": "caselog/img/barton-case-logs.png",
@@ -23,8 +23,8 @@
     },
     {
       "path": "caselog/img/flow-today.png",
-      "bytes": 99256,
-      "sha256": "9e80e70c81b316403bb51a64b353c2b0a1c067a928096d8111e2e9dfbf23c83d"
+      "bytes": 105532,
+      "sha256": "98f5ad86fbd14757c0cb0db76bf8343ad901c14b6fe468fe67a80a85d8017bbd"
     },
     {
       "path": "caselog/img/umass-count-listing.png",
@@ -38,8 +38,8 @@
     },
     {
       "path": "caselog/index.html",
-      "bytes": 20790,
-      "sha256": "487d2413853bd6b87dcd3db8171f8eb6275eb4576070d3c3843394826da3ca25"
+      "bytes": 20909,
+      "sha256": "80d7ec9317c582fada8008f87297932023f89ae7e68e961377d030a6ee4d84e1"
     },
     {
       "path": "caselog/issuer/records.json",

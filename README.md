@@ -80,7 +80,7 @@ Deleting names is not enough. HIPAA's de-identification rule lists "All elements
 
 **How the proof travels today.** Five steps, and no signature a computer can check:
 
-![Flowchart of five steps. 1: The new hospital asks for a number, for example at least 50 cases in 24 months. 2: The old hospital pulls the cases, as a count or a list with dates and billing codes, each hospital in its own format. 3: The file travels by ordinary email or fax, through the surgeon and sometimes through a staffing agency. 4: Patient details are removed by hand, and nobody later can tell what was removed or changed. 5: The new hospital cannot check it, because there is no signature a computer can verify and only a phone call can confirm it.](docs/caselog/img/flow-today.png)
+![Flowchart of five steps. 1: The new hospital asks for a number, for example at least 50 cases in 24 months. 2: The old hospital pulls the cases, as a count or a list with dates and billing codes, each hospital in its own format. 3: The file travels by ordinary email or fax, through the surgeon and sometimes through a staffing agency. 4: Patient details are removed by hand, and nobody later can tell what was removed or changed. 5: The new hospital cannot check it, because there is no signature a computer can verify, and confirming it means asking the old hospital again.](docs/caselog/img/flow-today.png)
 
 **The same request with Case Count Proof.** One signature where the cases happened, checked by a computer:
 

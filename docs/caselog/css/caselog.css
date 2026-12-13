@@ -180,8 +180,9 @@ fieldset.choices > legend { float: none; }
 }
 
 /* The link down to the demo: small and navy. */
-.situation .jump { margin: 1em 0 0; font-size: 15px; }
-.situation .jump a { color: var(--d-navy); font-weight: 700; }
+/* Small navy jump links: one under the hero, one at the end of the situation section. */
+.jump { margin: 1em 0 0; font-size: 15px; }
+.jump a { color: var(--d-navy); font-weight: 700; }
 
 /* The screenshots get the wider grid so the text inside them stays readable: each figure
    shrinks to its widest image and sits in the middle, and its caption keeps reading width. */
