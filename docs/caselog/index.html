@@ -32,7 +32,7 @@
 <section class="situation" id="today" aria-labelledby="today-h">
   <p class="eyebrow">The situation today</p>
   <h2 id="today-h">How case numbers travel today</h2>
-  <p class="lede">A surgeon who joins a new hospital has to show they have done enough of each operation, for example at least 50 in the past 24 months. Today that proof is usually a file the new hospital cannot check for itself.</p>
+  <p class="lede">A surgeon who joins a new hospital may have to show they have done enough of an operation, for example at least 50 in the past 24 months. The surgeon who brought this idea to the hack described how that proof travels today, and why the new hospital cannot check it.</p>
 
   <figure class="flowchart flowchart-today" aria-labelledby="today-cap">
     <ol class="steps">
@@ -41,21 +41,21 @@
         <span>For example, at least 50 cases in 24 months</span></li>
       <li><svg aria-hidden="true" focusable="false" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 35V14h26v21M4 35h32"/><path d="M20 6v8M16 10h8"/><path d="M16 35v-9h8v9"/><path d="M12 19h2M18 19h4M26 19h2"/></svg>
         <strong>The old hospital pulls the cases</strong>
-        <span>A count, or a list with dates and billing codes. Each hospital has its own format.</span></li>
+        <span>A count, or a list of cases with dates. There is no standard format.</span></li>
       <li><svg aria-hidden="true" focusable="false" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="30" height="21" rx="1"/><path d="M5 14l15 11 15-11"/><path d="M31 4v8a2.5 2.5 0 0 1-5 0V6"/></svg>
-        <strong>The file travels by ordinary email or fax</strong>
-        <span>Through the surgeon, sometimes through a staffing agency</span></li>
+        <strong>The file travels by ordinary email</strong>
+        <span>To the surgeon or straight to the new hospital. For locum work, a staffing agency collects it.</span></li>
       <li><svg aria-hidden="true" focusable="false" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="28" height="26" rx="1"/><path d="M6 15h28M6 24h28M16 7v26"/><path d="M10 11.5h10M10 20h14M10 29h14"/><path d="M3 20h34M3 29h34" stroke-width="2"/></svg>
         <strong>Patient details are removed by hand</strong>
-        <span>Nobody later can tell what was removed or changed</span></li>
+        <span>The file does not show what was taken out or changed</span></li>
       <li><svg aria-hidden="true" focusable="false" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="17" r="11"/><path d="M25 25l10 10"/><path d="M13.5 14a3.5 3.5 0 1 1 5.5 2.8c-1.2.8-2 1.4-2 2.7"/><path d="M17 23.2v.01"/></svg>
         <strong>The new hospital cannot check it</strong>
-        <span>There is no signature a computer can verify. Confirming it means asking the old hospital again.</span></li>
+        <span>We found no signature a computer can verify. Checking it would mean going back to the old hospital.</span></li>
     </ol>
-    <figcaption id="today-cap">Today: five steps, and no signature a computer can check.</figcaption>
+    <figcaption id="today-cap">Today: five steps, and in every source we found, no signature a computer can check.</figcaption>
   </figure>
 
-  <p>The practicing surgeon who brought this idea to the hack described how that works today: the old hospital exports a PDF or a spreadsheet of the surgeon's cases, it arrives by regular email, and the surgeon is asked to delete the rows with patient data before passing it on.</p>
+  <p>In the surgeon's account, the old hospital exports a PDF or a spreadsheet of the surgeon's cases, it arrives by regular email, and the surgeon is asked to delete the rows with patient data before passing it on. There is no standard format, and the new hospital cannot tell whether the file is real.</p>
 
   <h3 id="paperwork-h">What the paperwork says</h3>
   <div class="evidence">
@@ -72,10 +72,11 @@
 
   <ul class="facts">
     <li><strong>The number decides.</strong> A federal guidebook example describes a hospital that grants cardiac privileges only to doctors who did "50 cardiac procedures in the previous year". <a href="https://www.npdb.hrsa.gov/guidebook/EClinicalPrivilegesQA7.jsp">NPDB Guidebook</a></li>
-    <li><strong>Where a hospital does sign, it signs paper.</strong> For board certification, orthopaedic surgeons take a printed case list to each hospital's Medical Records Director to verify and sign, and plastic surgeons also need that signature notarized. <a href="https://www.abos.org/certification/part-ii/case-lists/case-list-instructions/">ABOS</a> · <a href="https://www.abplasticsurgery.org/media/26439/2026-27-BOI-FINAL-7-1-26.pdf">ABPS</a></li>
+    <li><strong>There is no standard log.</strong> The American College of Surgeons retired its Surgeon Specific Registry, which held surgeons' own case logs, in 2026. For future case logging, it says "the ACS does not endorse any case log system". <a href="https://cqi.facs.org/documents/SSR/SSR_Retirement_FAQ.pdf">ACS</a></li>
+    <li><strong>Where hospitals do sign case lists, they sign paper.</strong> For board certification, orthopaedic surgeons take a printed case list to each hospital's Medical Records Director to verify and sign. Plastic surgeons send their board a printed case list with a notarized affidavit from each hospital's medical records office. <a href="https://www.abos.org/certification/part-ii/case-lists/case-list-instructions/">ABOS</a> · <a href="https://www.abplasticsurgery.org/media/26439/2026-27-BOI-FINAL-7-1-26.pdf">ABPS</a></li>
     <li><strong>Email is a common place for health data to leak.</strong> In breaches affecting 500 or more people reported to HHS from September 2009 to December 2023, email was where the data sat in 22%, second only to network servers. <a href="https://ncvhs.hhs.gov/wp-content/uploads/2024/04/S-Presentation-NCVHS-FC-Day-2-OCR-Noonan.pdf">HHS Office for Civil Rights</a></li>
-    <li><strong>Even dates are patient data.</strong> HIPAA's de-identification rule lists "All elements of dates (except year) for dates directly related to an individual". <a href="https://www.ecfr.gov/current/title-45/section-164.514">45 CFR 164.514(b)(2)(i)(C)</a></li>
-    <li><strong>It is slow.</strong> In two surveys reported by the AMA, most respondents said credentialing and privileging "typically takes from three to four months". <a href="https://ama-assn.org/medical-residents/transition-resident-attending/what-might-delay-start-your-first-physician-job">AMA</a></li>
+    <li><strong>Even dates count as identifiers.</strong> HIPAA's de-identification rule lists "All elements of dates (except year) for dates directly related to an individual". <a href="https://www.ecfr.gov/current/title-45/section-164.514">45 CFR 164.514(b)(2)(i)(C)</a></li>
+    <li><strong>It is slow.</strong> In surveys the AMA reported on, most respondents said physician credentialing and privileging "typically takes from three to four months". <a href="https://ama-assn.org/medical-residents/transition-resident-attending/what-might-delay-start-your-first-physician-job">AMA</a></li>
   </ul>
 
   <p class="task-line">This is not about surgeons lying. It is that nobody downstream can tell what is true. So the task is to give the new hospital a number it can check, signed where the cases happened, and nothing more.</p>
@@ -94,7 +95,7 @@
         <span>"At least 50 in the last 24 months"</span></li>
       <li><svg aria-hidden="true" focusable="false" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4l13 5v10c0 9-6 15-13 18C13 34 7 28 7 19V9z"/><path d="M13.5 20l5 5 8-9"/></svg>
         <strong>The new hospital checks it in milliseconds</strong>
-        <span>It learns yes, and which hospitals signed. Never a patient, a case date or the exact count.</span></li>
+        <span>It learns yes, and which hospitals signed. One proof never shows a patient, a case date or the exact count.</span></li>
     </ol>
     <figcaption id="proof-cap">With Case Count Proof: one signature where the cases happened, checked by a computer.</figcaption>
   </figure>

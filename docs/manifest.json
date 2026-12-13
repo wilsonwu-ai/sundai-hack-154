@@ -18,13 +18,13 @@
     },
     {
       "path": "caselog/img/flow-proof.png",
-      "bytes": 89394,
-      "sha256": "4d3e1152bc81e66ff478635e685f5ccf2b4a1e7496a799d8fe1dbb70e74ac161"
+      "bytes": 93290,
+      "sha256": "7c3db21682650ea751e705d0cbba3fa85f65b53fa7240782414c635a210df0d3"
     },
     {
       "path": "caselog/img/flow-today.png",
-      "bytes": 105532,
-      "sha256": "98f5ad86fbd14757c0cb0db76bf8343ad901c14b6fe468fe67a80a85d8017bbd"
+      "bytes": 110962,
+      "sha256": "dac8b68dfcc4eccfa32f4a3ab0b8b205d269c5a5dc038422e424ec475d5cc26b"
     },
     {
       "path": "caselog/img/umass-count-listing.png",
@@ -38,8 +38,8 @@
     },
     {
       "path": "caselog/index.html",
-      "bytes": 20909,
-      "sha256": "80d7ec9317c582fada8008f87297932023f89ae7e68e961377d030a6ee4d84e1"
+      "bytes": 21472,
+      "sha256": "5935723982c11145e6f5e75d8a29a256a28d16495111697970283c1ce08da7d4"
     },
     {
       "path": "caselog/issuer/records.json",
