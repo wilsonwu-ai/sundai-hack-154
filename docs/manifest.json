@@ -38,8 +38,8 @@
     },
     {
       "path": "caselog/index.html",
-      "bytes": 21472,
-      "sha256": "5935723982c11145e6f5e75d8a29a256a28d16495111697970283c1ce08da7d4"
+      "bytes": 21521,
+      "sha256": "69fa9b6164f6c460b51bb5cb0ed11d6e729648b4954248d9db622c9af656f9ce"
     },
     {
       "path": "caselog/issuer/records.json",

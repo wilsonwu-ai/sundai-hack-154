@@ -66,7 +66,7 @@ A new hospital can check a surgeon's case numbers for itself, signed by the hosp
 
 [Open Case Count Proof](https://wilsonwu-ai.github.io/sundai-hack-154/caselog/)
 
-Built at Sundai Hack 154 from a practicing surgeon's idea. It reuses Over18 Proof's circuit parts (EdDSA signatures over Poseidon hashes) with a sum and a threshold in place of a date check.
+Built at Sundai Hack 154 from an idea by Dr. Souheil Adra, a practicing surgeon. It reuses Over18 Proof's circuit parts (EdDSA signatures over Poseidon hashes) with a sum and a threshold in place of a date check.
 
 > **Demo, not production.** The hospital keys are public on purpose, and the hospitals, the surgeon and every count are made up. Read [What Case Count Proof does not do](#what-case-count-proof-does-not-do) before you rely on any of this.
 
@@ -74,7 +74,7 @@ Built at Sundai Hack 154 from a practicing surgeon's idea. It reuses Over18 Proo
 
 Medicare's hospital rules say medical staff are selected on "individual character, competence, training, experience, and judgment" ([42 CFR 482.12(a)(6)](https://www.ecfr.gov/current/title-42/section-482.12)), and case volume is one way to show experience. One health system's surgery privileges form asks for "at least 50 general surgical procedures during the past 24 months" ([form](https://www.healthpartners.com/content/dam/brand-identity/pdfs/care/surgery-delineation-of-privileges.pdf)).
 
-The surgeon who brought this idea to the hack described how that proof travels today. The old hospital exports a PDF or spreadsheet of the surgeon's cases, it arrives by regular email, and the surgeon is told to delete the rows with patient data before passing it on. There is no standard format, and the new hospital cannot check that the file is real.
+Dr. Souheil Adra, the practicing surgeon who brought this idea to the hack, described how that proof travels today. The old hospital exports a PDF or spreadsheet of the surgeon's cases, it arrives by regular email, and the surgeon is told to delete the rows with patient data before passing it on. There is no standard format, and the new hospital cannot check that the file is real.
 
 Deleting names is not enough. HIPAA's de-identification rule lists "All elements of dates (except year) for dates directly related to an individual" among the identifiers to remove ([45 CFR 164.514(b)(2)(i)(C)](https://www.ecfr.gov/current/title-45/section-164.514)), and a case log is a list of surgery dates.
 
