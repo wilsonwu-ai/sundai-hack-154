@@ -1,0 +1,59 @@
+/* dubbs.css
+
+   What this file is for: the shared look of every Sundai Hack 154 page, taken from the
+   Dubbs brand guide (version 1.4). It holds only two things, so every page can load it
+   without side effects:
+     1. the one typeface, Libre Franklin, Regular 400 and Bold 700, served from this site;
+     2. the colour and font tokens that the page stylesheets use.
+
+   The rules behind the tokens:
+     - Every background is white. There is no dark mode on purpose.
+     - Navy is for titles, key figures, thin rules and small controls such as buttons.
+       It is never a page, panel or card background.
+     - Body text is black. Labels, captions and sources are gray.
+     - Hairline rules are navy at 20 percent, which is #CED3D8 on white.
+     - No green, orange, copper, gold, gradients or shaded cards: use spacing and rules.
+
+   Each page stylesheet loads after this file and uses var(--d-...) only. */
+
+/* The two real weights. font-display: swap shows text at once in a fallback face and
+   swaps in Libre Franklin as soon as it arrives. */
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("../fonts/libre-franklin/libre-franklin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("../fonts/libre-franklin/libre-franklin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Tells the browser the page is light only, so form controls and scrollbars stay light
+     even when the computer is in dark mode. */
+  color-scheme: light;
+
+  --d-white: #FFFFFF;   /* every background */
+  --d-navy: #08243A;    /* titles, key figures, thin rules, small controls (15.9:1 on white) */
+  --d-black: #000000;   /* body copy (21:1 on white) */
+  --d-gray: #4D4D4D;    /* labels, captions, sources, footers (8.4:1 on white) */
+  --d-rule: #CED3D8;    /* hairline rules only, never text (1.5:1 on white) */
+
+  /* One family for text, controls and SVG text. The fallbacks only cover the moment
+     before the font file arrives; they are not brand substitutes. */
+  --d-font: "Libre Franklin", system-ui, sans-serif;
+
+  /* Code, hashes and raw proof bytes only, where every character must line up. */
+  --d-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Only real weights: never let the browser fake a bold or an italic. */
+html {
+  font-synthesis: none;
+}
