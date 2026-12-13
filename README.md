@@ -4,7 +4,7 @@ Prove you are over 18 without showing a website your birthdate, your ID or your 
 
 **Live demo:** https://wilsonwu-ai.github.io/sundai-hack-154/
 
-Built at [Sundai Hack 154: AI, Security and Privacy](https://www.sundai.club/events/boston/ai-security-privacy-hack-154) (MIT, 2026-12-13). Built solo so far; anyone is welcome to join. Open an issue or a pull request.
+Built at [Sundai Hack 154: AI, Security and Privacy](https://www.sundai.club/events/boston/ai-security-privacy-hack-154) (MIT, 2026-12-13). Built solo so far; anyone is welcome to join. Open an issue or a pull request. Also from this hack: [Hidden Prompt Finder](https://wilsonwu-ai.github.io/sundai-hack-154-prompt-finder/), which shows what an AI agent would read on a page that you cannot see.
 
 > **Demo, not production.** The issuer key is public on purpose, so anyone can make a credential for any birthdate. Read [Limits](#limits) before you rely on any of this.
 
