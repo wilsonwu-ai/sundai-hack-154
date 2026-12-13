@@ -52,3 +52,133 @@ fieldset.choices > legend { float: none; }
   .hospital-name { font-size: 15px; }
   .legend { font-size: 13px; }
 }
+
+/* ---- The situation section ----
+   What it is for: the part of the page between the hero and the demo that shows how case
+   numbers travel between hospitals today, then the same request with Case Count Proof.
+   Colors are the Dubbs palette only: navy for titles, icons and thin rules, black for body
+   text, gray for labels and captions, #CED3D8 for hairlines. No fills, no shadows. */
+
+/* Layout. The section is as wide as the demo below it (1120px). It is a three-column grid
+   so that plain text sits in the middle column, as wide as the hero text above (66ch), while the
+   flowcharts span all three columns and match the demo's width. */
+.situation {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 66ch) minmax(0, 1fr);
+}
+.situation > * { grid-column: 2; min-width: 0; }
+.situation > .flowchart { grid-column: 1 / -1; }
+
+/* The small label above the section title: gray, uppercase, spaced. */
+.situation .eyebrow {
+  margin: 24px 0 0;
+  font: 700 13px/1.3 var(--d-font);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--d-gray);
+}
+/* The title sits right under the label, so it drops the hairline and top space that
+   page-level h2 titles carry. */
+.situation h2 { margin: .25em 0 .5em; padding-top: 0; border-top: 0; }
+.situation h3 { margin-top: 1.6em; }
+/* The opening sentence: about 20px, black. */
+.situation .lede { margin: 0 0 1.2em; font-size: 20px; line-height: 1.5; color: var(--d-black); }
+
+/* A flowchart: a numbered list of steps. Each step is a white box with a hairline outline.
+   On a phone the steps stack and a down arrow sits between them. */
+.flowchart { margin: 1.4em 0; }
+.flowchart .steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+}
+.flowchart .steps > li {
+  position: relative;
+  padding: 16px 14px;
+  background: var(--d-white);
+  border: 1px solid var(--d-rule);
+  border-radius: 0;
+  color: var(--d-gray);
+}
+.flowchart .steps svg { display: block; width: 40px; height: 40px; margin: 0 0 10px; color: var(--d-navy); }
+/* The strong line and the span line each take their own line. */
+.flowchart .steps strong { display: block; font: 700 16px/1.3 var(--d-font); color: var(--d-navy); }
+.flowchart .steps span { display: block; margin-top: 6px; font: 400 14px/1.45 var(--d-font); color: var(--d-gray); }
+/* The arrow between steps. The empty text after the slash gives it an empty alt text, so a
+   screen reader skips it. This one points down, for the stacked layout. */
+.flowchart .steps > li:not(:last-child)::after {
+  content: "↓" / "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -32px;
+  text-align: center;
+  font: 400 20px/28px var(--d-font);
+  color: var(--d-navy);
+}
+.flowchart figcaption { margin-top: 12px; font: 400 13px/1.45 var(--d-font); color: var(--d-gray); }
+
+/* Wide screens: one row of equal columns, five steps today and four with the proof. The
+   gap between columns holds the right-pointing arrow. */
+@media (min-width: 900px) {
+  .flowchart .steps { gap: 28px; }
+  .flowchart-today .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .flowchart-proof .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .flowchart .steps > li:not(:last-child)::after {
+    content: "→" / "";
+    left: auto;
+    right: -28px;
+    bottom: auto;
+    top: 28px;
+    width: 28px;
+  }
+}
+
+/* Screenshot evidence. Each image gets a thin frame so a white crop reads as a
+   screenshot. Images shrink to fit and keep their shape. The two UMass crops sit stacked
+   in one figure. */
+.evidence { margin: 1em 0; }
+.evidence figure { margin: 0 0 22px; }
+.evidence img {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--d-rule);
+  border-radius: 0;
+}
+.evidence img + img { margin-top: 8px; }
+.evidence figcaption { margin-top: 10px; font: 400 14px/1.5 var(--d-font); color: var(--d-gray); }
+.evidence figcaption strong { color: var(--d-black); }
+
+/* The five facts: no bullets, a hairline above each one, the lead-in in navy. This
+   overrides the two-column definition-list style that the demo's facts use. */
+.situation ul.facts {
+  display: block;
+  list-style: none;
+  margin: 1.4em 0;
+  padding: 0;
+  font-size: 16px;
+}
+.situation .facts li { margin: 0; padding: 12px 0 14px; border-top: 1px solid var(--d-rule); line-height: 1.5; }
+.situation .facts strong { color: var(--d-navy); }
+
+/* The sentence that states the task: about 20px, black, a thin navy rule on the left. */
+.situation .task-line {
+  margin: 1.6em 0 1em;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--d-navy);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--d-black);
+}
+
+/* The link down to the demo: small and navy. */
+.situation .jump { margin: 1em 0 0; font-size: 15px; }
+.situation .jump a { color: var(--d-navy); font-weight: 700; }

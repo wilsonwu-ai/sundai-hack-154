@@ -78,6 +78,31 @@ The surgeon who brought this idea to the hack described how that proof travels t
 
 Deleting names is not enough. HIPAA's de-identification rule lists "All elements of dates (except year) for dates directly related to an individual" among the identifiers to remove ([45 CFR 164.514(b)(2)(i)(C)](https://www.ecfr.gov/current/title-45/section-164.514)), and a case log is a list of surgery dates.
 
+**How the proof travels today.** Five hand-offs, and no signature a computer can check:
+
+![Flowchart of five steps. 1: The new hospital asks for a number, for example at least 50 cases in 24 months. 2: The old hospital pulls the cases, as a count or a list with dates and billing codes, each hospital in its own format. 3: The file travels by ordinary email or fax, through the surgeon and sometimes through a staffing agency. 4: Patient details are removed by hand, and nobody later can tell what was removed or changed. 5: The new hospital cannot check it, because there is no signature a computer can verify and only a phone call can confirm it.](docs/caselog/img/flow-today.png)
+
+**The same request with Case Count Proof.** One signature where the cases happened, checked by a computer:
+
+![Flowchart of four steps. 1: Each past hospital signs its monthly counts once, counts only, with no names and no dates of single operations. 2: The signed counts stay with the surgeon, on the surgeon's own phone or laptop. 3: One button answers the request, for example at least 50 in the last 24 months. 4: The new hospital checks it in milliseconds. It learns yes, and which hospitals signed, never a patient, a case date or the exact count.](docs/caselog/img/flow-proof.png)
+
+**What the paperwork says.**
+
+![Bullet point on a hospital web page: Direct email from the practitioner authorizing release of case logs to the practitioner or to a specific healthcare entity.](docs/caselog/img/umass-email-release.png)
+![Bullet point on the same page: A listing of the name of the procedure performed and the number of times the procedure has been performed for the requested time period.](docs/caselog/img/umass-count-listing.png)
+
+**One email from the surgeon releases the log.** What comes back is a count for each procedure, in that hospital's own format. Screenshot, cropped: [UMass Memorial Health, case log requests](https://www.ummhealth.org/physicians/medical-group-home/physicians/medical-staff-services-overview/provider-verification-portals/case-logactivity-profile-requests-0), 13 December 2026.
+
+![Checklist item on a staffing agency web page: Case Logs / Procedure Logs* for the previous 2 years (*All Protected Health Information Removed).](docs/caselog/img/barton-case-logs.png)
+
+**Removing patient data is an instruction, not a system.** A locum staffing agency asks for two years of case logs with all patient information removed. Screenshot, cropped: [Barton Associates, credentialing for locum tenens providers](https://www.bartonassociates.com/credentialing-for-locum-tenens-providers/), 13 December 2026.
+
+- **The number decides.** A federal guidebook example describes a hospital that grants cardiac privileges only to doctors who did "50 cardiac procedures in the previous year". [NPDB Guidebook](https://www.npdb.hrsa.gov/guidebook/EClinicalPrivilegesQA7.jsp)
+- **Where a hospital does sign, it signs paper.** For board certification, orthopaedic surgeons take a printed case list to each hospital's Medical Records Director to verify and sign, and plastic surgeons also need that signature notarized. [ABOS](https://www.abos.org/certification/part-ii/case-lists/case-list-instructions/) · [ABPS](https://www.abplasticsurgery.org/media/26439/2026-27-BOI-FINAL-7-1-26.pdf)
+- **Email is a common place for health data to leak.** In breaches affecting 500 or more people reported to HHS from September 2009 to December 2023, email was where the data sat in 22%, second only to network servers. [HHS Office for Civil Rights](https://ncvhs.hhs.gov/wp-content/uploads/2024/04/S-Presentation-NCVHS-FC-Day-2-OCR-Noonan.pdf)
+- **Even dates are patient data.** HIPAA's de-identification rule lists "All elements of dates (except year) for dates directly related to an individual". [45 CFR 164.514(b)(2)(i)(C)](https://www.ecfr.gov/current/title-45/section-164.514)
+- **It is slow.** In two surveys reported by the AMA, most respondents said credentialing and privileging "typically takes from three to four months". [AMA](https://ama-assn.org/medical-residents/transition-resident-attending/what-might-delay-start-your-first-physician-job)
+
 ## Task
 
 Let the new hospital check one fact, "at least N cases of this procedure in these months", signed where the cases happened. No patient name, record number or surgery date leaves the old hospital, and only that one fact leaves the surgeon's phone.
