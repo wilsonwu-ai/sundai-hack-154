@@ -1,0 +1,9 @@
+<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+  <!-- The explorer's mark: the old sun shape redrawn in Dubbs navy as thin line art on white.
+       A ring with four short rays and four short diagonal rays. -->
+  <g fill="none" stroke="#08243A" stroke-width="2.5" stroke-linecap="round">
+    <circle cx="20" cy="20" r="8"/>
+    <path d="M20 3v6m0 22v6M3 20h6m22 0h6"/>
+    <path d="M8 8l4 4m16 16 4 4M32 8l-4 4M12 28l-4 4" stroke="#4D4D4D"/>
+  </g>
+</svg>

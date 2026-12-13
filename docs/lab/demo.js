@@ -43,7 +43,7 @@ function signals(id, body, out) {
     outcome(
       out,
       review ? 'Review this pair' : 'Below the review threshold',
-      report + '. Orange bars mark simultaneous activity.',
+      report + '. Dark bars mark simultaneous activity.',
     );
   };
   body.append(controls(field('Sample pair', mode), ...(audio ? [caption] : [])), graph);
@@ -128,7 +128,7 @@ function spatial(body, out) {
   body.append(
     controls(field('Destination', service), fieldAngle),
     hint(
-      'Turn the diagram above. Green marks the device, blue marks app services and orange marks an outside service.',
+      'Turn the diagram above. A white cube marks the device, a gray cube marks app services and a heavy outline marks an outside service.',
     ),
   );
   angle.oninput = service.onchange = update;
@@ -172,7 +172,7 @@ function aircraft(body, out) {
   sample.onchange = limit.oninput = update;
   body.append(
     controls(field('Flight sample', sample), threshold),
-    hint('The dashed line is the plan. Blue connects the reports. Orange dots are above the review threshold.'),
+    hint('The dashed line is the plan. The solid line connects the reports. Filled dots are above the review threshold.'),
   );
   update();
 }

@@ -1,8 +1,11 @@
 import { nodes, routes, project, planned, flight } from './models.js';
 const scene = document.querySelector('#scene');
-const ink = '#143658',
-  blue = '#2b76ee',
-  orange = '#fa702b';
+// The only colours the drawings use: the Dubbs palette. Navy draws outlines and the main
+// lines, gray draws secondary lines, rule is the lightest line, white is every fill.
+const ink = '#08243A',
+  gray = '#4D4D4D',
+  rule = '#CED3D8',
+  white = '#FFFFFF';
 function svg(parent, tag, attrs = {}, text) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
@@ -18,7 +21,8 @@ function star(parent, x, y, n) {
   svg(parent, 'path', {
     d: 'M-10 0Q0 0 0-12Q0 0 10 0Q0 0 0 12Q0 0-10 0Z',
     transform: 'translate(' + x + ' ' + y + ') scale(' + n + ')',
-    fill: '#ffa459',
+    fill: white,
+    stroke: gray,
     'stroke-width': 2,
   });
 }
@@ -28,7 +32,7 @@ function packet(parent, x, y, i) {
     cy: y,
     r: 6,
     stroke: ink,
-    fill: '#ff9153',
+    fill: white,
     'stroke-width': 2,
     class: 'packet phase' + i + (x > 450 ? ' outgoing' : ''),
   });
@@ -49,7 +53,7 @@ function diagram({ id, picture }) {
       cy: 226,
       rx: picture[0] === 'laptop' && x === 154 ? 116 : 92,
       ry: 11,
-      fill: '#b3d5f2',
+      fill: rule,
       opacity: 0.65,
       stroke: 'none',
     });
@@ -65,7 +69,7 @@ function diagram({ id, picture }) {
         const x = 84 + i * 4.9;
         svg(waves, 'path', {
           d: 'M' + x + ' ' + -h + 'V' + h,
-          stroke: blue,
+          stroke: ink,
           'stroke-width': 3.1,
           class: 'wave phase' + (i % 6),
         });
@@ -74,37 +78,37 @@ function diagram({ id, picture }) {
         const r = 87 + i * 12;
         svg(waves, 'path', {
           d: 'M' + r * 0.66 + ' ' + -r * 0.75 + 'Q' + r * 1.35 + ' 0 ' + r * 0.66 + ' ' + r * 0.75,
-          stroke: blue,
+          stroke: gray,
           opacity: 0.5,
           'stroke-width': 3,
           class: 'arc phase' + i * 2,
         });
       }
     }
-    svg(layer, 'circle', { cx: 450, cy: 130, r: 84, fill: '#d2eaff', stroke: 'none' });
+    svg(layer, 'circle', { cx: 450, cy: 130, r: 84, fill: white, stroke: 'none' });
     svg(layer, 'circle', {
       cx: 450,
       cy: 130,
       r: 103,
-      stroke: '#86b5ea',
+      stroke: gray,
       'stroke-dasharray': '2 8',
       'stroke-width': 2,
     });
   } else {
     for (const x of [259, 534]) {
-      svg(layer, 'path', { d: 'M' + x + ' 130h107', stroke: '#4488cd', 'stroke-dasharray': '4 8' });
+      svg(layer, 'path', { d: 'M' + x + ' 130h107', stroke: gray, 'stroke-dasharray': '4 8' });
       svg(layer, 'path', { d: 'M' + (x + 101) + ' 122l9 8-9 8', stroke: ink });
       packet(layer, x, 130, 0);
       packet(layer, x, 130, 3);
     }
     const stop = group(layer, 'stop');
-    svg(stop, 'circle', { cx: 586, cy: 130, r: 16, fill: '#f97354', stroke: ink, 'stroke-width': 2 });
-    svg(stop, 'path', { d: 'M579 123l14 14m0-14-14 14', stroke: 'white', 'stroke-width': 4 });
+    svg(stop, 'circle', { cx: 586, cy: 130, r: 16, fill: white, stroke: ink, 'stroke-width': 2 });
+    svg(stop, 'path', { d: 'M579 123l14 14m0-14-14 14', stroke: ink, 'stroke-width': 4 });
     svg(layer, 'circle', {
       cx: 450,
       cy: 130,
       r: 91,
-      stroke: '#a3c8ef',
+      stroke: gray,
       'stroke-dasharray': '2 8',
       'stroke-width': 2,
     });
@@ -116,10 +120,10 @@ function diagram({ id, picture }) {
   if (wireless) {
     const glass = group(layer, 'lens');
     svg(glass, 'path', { d: 'm506 173 29 29', stroke: ink, 'stroke-width': 17 });
-    svg(glass, 'path', { d: 'm506 173 29 29', stroke: '#ff9249', 'stroke-width': 10 });
-    svg(glass, 'circle', { cx: 488, cy: 155, r: 31, fill: '#ff9249' });
-    svg(glass, 'circle', { cx: 488, cy: 155, r: 23, fill: 'white' });
-    svg(glass, 'path', { d: 'M476 155h6l4-11 6 22 4-11h5', stroke: blue });
+    svg(glass, 'path', { d: 'm506 173 29 29', stroke: white, 'stroke-width': 10 });
+    svg(glass, 'circle', { cx: 488, cy: 155, r: 31, fill: white });
+    svg(glass, 'circle', { cx: 488, cy: 155, r: 23, fill: white });
+    svg(glass, 'path', { d: 'M476 155h6l4-11 6 22 4-11h5', stroke: ink });
   }
   const spark = group(layer, 'spark');
   star(spark, 46, 33, 0.95);
@@ -132,7 +136,7 @@ function diagram({ id, picture }) {
     [267, 188],
     [818, 193],
   ]) {
-    svg(layer, 'circle', { cx: x, cy: y, r: 3, fill: '#548aca', stroke: 'none' });
+    svg(layer, 'circle', { cx: x, cy: y, r: 3, fill: gray, stroke: 'none' });
   }
 }
 
@@ -149,9 +153,9 @@ export function routeMap(detour = true, threshold = 3) {
       'stroke-linejoin': 'round',
       'stroke-dasharray': dash,
     });
-  line(planned, '#aac8df', 24, 'none');
-  line(planned, ink, 3, '9 6');
-  line(route.track, blue, 4, 'none');
+  line(planned, rule, 24, 'none'); // wide pale band under the planned route
+  line(planned, gray, 3, '9 6'); // planned route: dashed gray
+  line(route.track, ink, 4, 'none'); // reported track: solid navy
   route.track.forEach((p, i) => {
     const [x, y] = xy(p),
       flagged = route.gaps[i] > threshold;
@@ -161,14 +165,14 @@ export function routeMap(detour = true, threshold = 3) {
       r: flagged ? 10 : 6,
       stroke: ink,
       'stroke-width': 2.5,
-      fill: flagged ? orange : '#fff',
+      fill: flagged ? ink : white, // over the limit: a filled navy dot
     });
     if (route.gaps[i] === route.max)
       svg(scene, 'text', { x, y: y > 74 ? y - 23 : y + 37, class: 'maptext' }, route.max.toFixed(1) + ' km');
   });
   const plane = svg(scene, 'path', {
     d: 'M19 0 12-4 5-4-7-20H-12L-6-4-14-3-19-9H-22L-20 0-22 9H-19L-14 3-6 4-12 20H-7L5 4 12 4Z',
-    fill: '#fff',
+    fill: white,
     stroke: ink,
     'stroke-width': 2.5,
     'stroke-linejoin': 'round',
@@ -194,9 +198,9 @@ export function network(angle = 0, selected = -1) {
     const [x1, y1] = coords[i],
       [x2, y2] = coords[j];
     const active = !path || (path.includes(i) && path.includes(j));
-    svg(scene, 'line', { x1, y1, x2, y2, stroke: active ? blue : '#aac4d8', 'stroke-width': active ? 5 : 3 });
+    svg(scene, 'line', { x1, y1, x2, y2, stroke: active ? ink : rule, 'stroke-width': active ? 5 : 3 });
     if (active) {
-      const dot = svg(scene, 'circle', { r: 6, fill: orange, stroke: ink, 'stroke-width': 1.5 });
+      const dot = svg(scene, 'circle', { r: 6, fill: white, stroke: ink, 'stroke-width': 1.5 });
       svg(dot, 'animateMotion', {
         path: 'M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2,
         dur: '3.2s',
@@ -215,10 +219,13 @@ export function network(angle = 0, selected = -1) {
         'stroke-width': 2.5,
         'stroke-linejoin': 'round',
       });
-      const color = i === 5 ? '#ff9545' : i < 2 ? '#3ec9b2' : '#478fff';
+      // Three kinds of node, told apart without colour (the key under the picture matches):
+      // on device = white, app services = pale rule gray, third party = white with a heavy outline.
+      const color = i < 2 ? white : i === 5 ? white : rule;
+      if (i === 5) node.setAttribute('stroke-width', 4.5);
       svg(node, 'path', { d: 'M0-26 28-12V14L0 29-28 14V-12Z', fill: color });
-      svg(node, 'path', { d: 'M0-26 28-12 0 2-28-12Z', fill: 'white', 'fill-opacity': 0.62 });
-      svg(node, 'path', { d: 'M0 2V29L28 14V-12Z', fill: ink, 'fill-opacity': 0.25 });
+      svg(node, 'path', { d: 'M0-26 28-12 0 2-28-12Z', fill: white });
+      svg(node, 'path', { d: 'M0 2V29L28 14V-12Z', fill: gray, 'fill-opacity': 0.22 });
       const above = [0, 3, 5].includes(i);
       svg(scene, 'text', { x, y: above ? y - 28 * z - 9 : y + 30 * z + 23, class: 'maptext' }, nodes[i][0]);
     });

@@ -1,21 +1,26 @@
-@font-face {
-  font-family: 'Public Sans';
-  src: url('vendor/public-sans.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
+/* style.css
+
+   What this file is for: the look of the Hack 154 idea explorer (the home page).
+   It sits on top of css/dubbs.css, which loads Libre Franklin and defines the --d-* tokens:
+     --d-white  every background        --d-navy  titles, key figures, thin rules, small controls
+     --d-black  body text               --d-gray  labels and captions
+     --d-rule   hairline rules only
+   The rules this file follows (Dubbs brand guide 1.4):
+     - white backgrounds only; panels and cards are shown with a hairline rule and space,
+       never a fill, a gradient or a tinted shadow;
+     - navy fills appear only on small controls (buttons and the hover state of round tools);
+     - font weights are 400 and 700 only; labels are uppercase, gray, spaced 0.08em;
+     - corners are square, or at most 2px;
+     - no colour outside the four palette colours and the hairline rule. */
+
 :root {
-  --blue: #155cc8;
-  --light: #eaf2ff;
-  --bright: #f97336;
-  --line: #dce4ed;
-  --bg: #f5f8fc;
+  /* Easing curves used by the quiet motion below. */
   --out: cubic-bezier(0.23, 1, 0.32, 1);
   --inout: cubic-bezier(0.77, 0, 0.175, 1);
+  /* One typeface for the whole page; body text is black. */
   font:
-    16px/1.5 'Public Sans',
-    var(--w-font);
-  color: var(--w-navy);
+    400 16px/1.5 var(--d-font);
+  color: var(--d-black);
 }
 * {
   box-sizing: border-box;
@@ -36,7 +41,7 @@ h2:before {
   display: none !important;
 }
 body {
-  background: white;
+  background: var(--d-white);
 }
 a,
 button,
@@ -62,7 +67,7 @@ button {
   background: none;
   border: 0;
   padding: 0;
-  font-weight: 620;
+  font-weight: 700;
   transition:
     transform 150ms var(--out),
     color 120ms,
@@ -76,15 +81,16 @@ button:disabled {
   opacity: 0.6;
 }
 :focus-visible {
-  outline: 3px solid var(--blue);
+  /* Keyboard focus: a navy ring that stays visible on white. */
+  outline: 2px solid var(--d-navy);
   outline-offset: 3px;
 }
 .license {
   margin-top: 36px;
   padding-top: 16px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--d-rule);
   font-size: 13px;
-  color: var(--w-muted);
+  color: var(--d-gray);
 }
 .license a {
   text-decoration: underline;
@@ -95,7 +101,8 @@ button:disabled {
   left: 8px;
   top: -80px;
   z-index: 1;
-  background: white;
+  background: var(--d-white);
+  border: 1px solid var(--d-navy);
   padding: 10px;
 }
 .skip:focus {
@@ -111,8 +118,9 @@ button:disabled {
   stroke-linejoin: round;
   flex: none;
 }
+/* Top bar: the wordmark on the left, links on the right, one hairline underneath. */
 .mast {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--d-rule);
 }
 .wrap {
   max-width: 1410px;
@@ -142,23 +150,25 @@ figcaption span,
 }
 .logo {
   gap: 11px;
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -1px;
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--d-navy);
 }
 .theme {
   margin-left: 20px;
   padding-left: 21px;
-  border-left: 1px solid #c8d4e0;
-  font-size: 15px;
-  letter-spacing: -0.2px;
-  color: var(--w-muted);
+  border-left: 1px solid var(--d-rule);
+  font-size: 14px;
+  color: var(--d-gray);
 }
 .mast nav {
   margin-left: auto;
   gap: 29px;
   font-size: 14px;
-  font-weight: 620;
+  font-weight: 700;
+  color: var(--d-navy);
 }
 .mast nav a {
   gap: 6px;
@@ -179,7 +189,7 @@ figcaption span,
   gap: clamp(28px, 4vw, 66px);
 }
 aside {
-  border-right: 1px solid var(--line);
+  border-right: 1px solid var(--d-rule);
   padding-right: clamp(16px, 2.35vw, 35px);
   min-height: calc(100vh - 78px);
 }
@@ -193,15 +203,16 @@ aside {
 .event,
 .by,
 .hint {
-  color: var(--w-muted);
+  color: var(--d-gray);
 }
 .index h2,
 .meta,
 figcaption span {
+  /* Small uppercase gray labels. */
   font-size: 12px;
-  letter-spacing: 1.2px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-weight: 750;
+  font-weight: 700;
 }
 .index h2 {
   display: flex;
@@ -210,10 +221,11 @@ figcaption span {
   padding: 0 12px 18px;
 }
 .index h2 span {
-  font: 600 12px/21px var(--w-mono);
-  border-radius: 6px;
+  /* The idea count: a small outlined tag, no fill. */
+  font: 400 12px/21px var(--d-mono);
+  border: 1px solid var(--d-rule);
+  border-radius: 2px;
   letter-spacing: 0;
-  background: #eef2f6;
   padding: 0 6px;
 }
 #ideas {
@@ -226,24 +238,24 @@ figcaption span {
   align-items: center;
   gap: 14px;
   font-size: 15px;
-  letter-spacing: -0.24px;
-  font-weight: 550;
+  font-weight: 400;
   padding: 0 13px;
   min-height: 44px;
-  border-radius: 9px;
+  border-radius: 0;
 }
 #ideas .num {
-  font: 500 12px var(--w-mono);
-  color: #62748a;
+  font: 400 12px var(--d-mono);
+  color: var(--d-gray);
 }
+/* The idea you are on: bold navy text with a navy rule on its left edge. */
 #ideas [aria-current] {
-  background: var(--light);
-  color: var(--blue);
-  font-weight: 730;
+  box-shadow: inset 2px 0 0 var(--d-navy);
+  color: var(--d-navy);
+  font-weight: 700;
 }
 #ideas [aria-current] .num {
   color: inherit;
-  font-weight: 650;
+  font-weight: 700;
 }
 #ideas [aria-current]:after {
   position: absolute;
@@ -257,10 +269,10 @@ figcaption span {
 }
 .event {
   margin: 22px 10px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--d-rule);
   padding: 19px 1px 0;
   gap: 7px;
-  font-weight: 550;
+  font-weight: 700;
   font-size: 14px;
 }
 .picker {
@@ -277,24 +289,25 @@ main {
 }
 .meta {
   gap: 12px;
-  letter-spacing: 1.15px;
+  letter-spacing: 0.08em;
 }
 #position {
-  color: var(--w-accent);
-  font: 700 12.5px/1.4 var(--w-mono);
-  letter-spacing: 0.7px;
+  color: var(--d-navy);
+  font: 700 12.5px/1.4 var(--d-mono);
+  letter-spacing: 0.05em;
 }
 .divider {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #8d9cae;
+  /* A short hairline between the position and the topic. */
+  width: 1px;
+  height: 12px;
+  background: var(--d-gray);
 }
 h1 {
   font-size: clamp(40px, 4.1vw, 59px);
   line-height: 1.06;
-  letter-spacing: -0.053em;
-  font-weight: 780;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--d-navy);
   margin: 10px 0 12px;
 }
 .by {
@@ -302,8 +315,8 @@ h1 {
   gap: 5px;
 }
 .by strong {
-  font-weight: 640;
-  color: var(--w-navy);
+  font-weight: 700;
+  color: var(--d-navy);
 }
 .by .icon {
   width: 16px;
@@ -315,10 +328,12 @@ h1 {
 }
 .step a,
 .tools button {
+  /* Previous, next, pause and replay: small square buttons with a navy outline. */
   justify-content: center;
-  background: #fff;
-  border: 1px solid #cdd9e5;
-  border-radius: 50%;
+  background: var(--d-white);
+  color: var(--d-navy);
+  border: 1px solid var(--d-navy);
+  border-radius: 2px;
   width: 43px;
   height: 43px;
 }
@@ -327,18 +342,17 @@ h1 {
   height: 22px;
 }
 figure {
+  /* The picture and its caption sit in one white frame with a hairline border. */
   margin: 25px 0 15px;
-  border-radius: 18px;
-  border: 1px solid #cddfec;
+  border-radius: 0;
+  border: 1px solid var(--d-rule);
   overflow: hidden;
-  background: #f0f7ff;
+  background: var(--d-white);
 }
 .board {
   position: relative;
   padding: 12px 0 21px;
-  background:
-    radial-gradient(#bbd4ec 0.8px, transparent 1px) 50% 50% / 17px 17px,
-    linear-gradient(110deg, #eaf5ff, #f4faff 60%, #e8f4ff);
+  background: var(--d-white);
 }
 #scene {
   display: block;
@@ -352,9 +366,8 @@ figure {
   grid-template-columns: repeat(3, 1fr);
   text-align: center;
   font-size: 14px;
-  color: #204467;
-  font-weight: 650;
-  letter-spacing: -0.15px;
+  color: var(--d-navy);
+  font-weight: 700;
 }
 .tools {
   position: absolute;
@@ -364,10 +377,8 @@ figure {
   gap: 6px;
 }
 .tools button {
-  background: #fff;
   width: 34px;
   height: 34px;
-  color: #153b60;
 }
 .tools .icon {
   width: 16px;
@@ -377,15 +388,14 @@ figcaption {
   min-height: 78px;
   padding: 16px 25px;
   gap: 23px;
-  background: #fff;
-  border-top: 1px solid #d1e0ec;
+  background: var(--d-white);
+  border-top: 1px solid var(--d-rule);
 }
 figcaption span {
   gap: 6px;
-  letter-spacing: 0.5px;
   flex: none;
-  font-size: 14px;
-  color: var(--w-accent);
+  font-size: 12px;
+  color: var(--d-gray);
 }
 figcaption .icon {
   width: 21px;
@@ -394,52 +404,54 @@ figcaption .icon {
 figcaption p {
   font-size: 16px;
   line-height: 1.52;
-  letter-spacing: -0.1px;
-  color: #253f58;
+  color: var(--d-black);
   padding-left: 22px;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--d-rule);
   text-wrap: pretty;
 }
 .tabs {
   gap: 32px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--d-rule);
 }
 .tabs button {
   height: 55px;
   font-size: 15px;
   gap: 8px;
   position: relative;
-  color: #54677a;
-  letter-spacing: -0.2px;
+  color: var(--d-gray);
+  font-weight: 400;
 }
+/* The open tab: bold navy with a navy rule under it. */
 .tabs button[aria-selected='true'] {
-  color: var(--blue);
-  font-weight: 720;
+  color: var(--d-navy);
+  font-weight: 700;
 }
 .tabs [aria-selected='true']:after {
   content: '';
   position: absolute;
   bottom: -1px;
-  height: 3px;
+  height: 2px;
   width: 100%;
-  border-radius: 3px;
-  background: var(--blue);
+  border-radius: 0;
+  background: var(--d-navy);
 }
 [role='tabpanel'] {
   padding-top: 26px;
   line-height: 1.55;
 }
 [role='tabpanel'] p {
-  color: var(--w-muted);
+  color: var(--d-black);
   text-wrap: pretty;
 }
 [role='tabpanel'] h2 {
   font-size: 21px;
-  letter-spacing: -0.6px;
+  letter-spacing: -0.02em;
+  color: var(--d-navy);
 }
 [role='tabpanel'] h3 {
   font-size: 17px;
   margin-top: 16px;
+  color: var(--d-navy);
 }
 #story {
   display: grid;
@@ -452,31 +464,21 @@ figcaption p {
   align-items: start;
   gap: 14px;
 }
+/* S, T, A, R markers: a small square outlined in navy, one style for all four. */
 .letter {
-  background: #eaf2ff;
-  color: var(--blue);
+  background: var(--d-white);
+  border: 1px solid var(--d-navy);
+  color: var(--d-navy);
   font-size: 21px;
-  line-height: 39px;
-  font-weight: 730;
+  line-height: 37px;
+  font-weight: 700;
   text-align: center;
-  border-radius: 10px;
-}
-.part:nth-child(2) .letter {
-  color: #8e501e;
-  background: #fff0db;
-}
-.part:nth-child(3) .letter {
-  color: #554da3;
-  background: #f0edff;
-}
-.part:nth-child(4) .letter {
-  color: #0c715a;
-  background: #dff6ec;
+  border-radius: 2px;
 }
 #story h2 {
   font-size: 18px;
   margin: 1px 0 4px;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.02em;
 }
 #story p {
   font-size: 15.5px;
@@ -501,9 +503,9 @@ figcaption p {
 .field {
   display: grid;
   gap: 5px;
-  color: #3a5064;
+  color: var(--d-gray);
   font-size: 14px;
-  font-weight: 620;
+  font-weight: 700;
   flex: 1;
   min-width: min(100%, 116px);
 }
@@ -514,14 +516,15 @@ select,
   height: 43px;
   min-width: 0;
   width: 100%;
-  background: white;
-  border: 1px solid #aabac9;
+  /* Fields and buttons: white, gray 1px border (3:1 on white), square-ish corners. */
+  background: var(--d-white);
+  border: 1px solid var(--d-gray);
   font-size: 15px;
-  font-weight: 470;
-  color: var(--w-navy);
-  border-radius: 8px;
+  font-weight: 400;
+  color: var(--d-black);
+  border-radius: 2px;
   padding: 7px 10px;
-  accent-color: var(--blue);
+  accent-color: var(--d-navy);
 }
 textarea {
   resize: vertical;
@@ -533,20 +536,24 @@ input[type='range'] {
 .controls button {
   width: auto;
   padding: 0 17px;
-  font-weight: 640;
-  border-color: #cbd6e2;
+  font-weight: 700;
+  color: var(--d-navy);
+  border-color: var(--d-navy);
 }
+/* The main action is the one navy-filled control. */
 .controls button.primary {
-  color: white;
-  background: var(--blue);
-  border-color: transparent;
+  color: var(--d-white);
+  background: var(--d-navy);
+  border-color: var(--d-navy);
 }
+/* Result box: white with a hairline border and a navy rule on the left. */
 .outcome {
-  border-left: 3px solid var(--blue);
-  background: var(--bg);
+  border: 1px solid var(--d-rule);
+  border-left: 2px solid var(--d-navy);
+  background: var(--d-white);
   padding: 14px 18px;
   margin: 18px 0;
-  border-radius: 0 10px 10px 0;
+  border-radius: 0;
   font-size: 15px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -557,13 +564,14 @@ input[type='range'] {
 .outcome strong {
   display: block;
   margin-bottom: 4px;
+  color: var(--d-navy);
 }
 .refs {
   margin-top: 20px;
 }
 [role='tabpanel'] a {
   text-decoration: underline;
-  color: var(--blue);
+  color: var(--d-navy);
   text-underline-offset: 4px;
 }
 .hashes {
@@ -572,7 +580,7 @@ input[type='range'] {
   gap: 6px 12px;
 }
 code {
-  font-family: var(--w-mono);
+  font-family: var(--d-mono);
   font-size: 13px;
   overflow-wrap: anywhere;
 }
@@ -587,21 +595,23 @@ code {
   align-items: center;
   gap: 12px;
   padding: 8px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--d-rule);
   counter-increment: entry;
   font-size: 15px;
   overflow-wrap: anywhere;
 }
 .ledger li:before {
   content: counter(entry);
-  color: var(--blue);
+  color: var(--d-navy);
   font-weight: 700;
 }
 .ledger code {
   margin-left: auto;
 }
+/* The comparison chart: white with a hairline border. */
 .graph {
-  background: var(--bg);
+  background: var(--d-white);
+  border: 1px solid var(--d-rule);
   padding: 14px;
 }
 .series {
@@ -622,14 +632,17 @@ code {
   gap: 2px;
 }
 .bar b {
-  font: 12px var(--w-mono);
+  font: 400 12px var(--d-mono);
 }
+/* Bars: a pale bar with a gray edge for ordinary readings, solid navy for shared ones. */
 .bar i {
-  border-radius: 4px 4px 0 0;
-  background: #447bd7;
+  border-radius: 0;
+  background: var(--d-rule);
+  border: 1px solid var(--d-gray);
 }
 .bar.shared i {
-  background: var(--bright);
+  background: var(--d-navy);
+  border-color: var(--d-navy);
 }
 .level-0 {
   height: 2px;
@@ -658,10 +671,10 @@ code {
 .maptext {
   text-anchor: middle;
   font-size: 19px;
-  fill: var(--w-navy);
-  font-weight: 720;
+  fill: var(--d-navy);
+  font-weight: 700;
   paint-order: stroke;
-  stroke: #f0f7ff;
+  stroke: var(--d-white);
   stroke-width: 5px;
 }
 .wave,
@@ -770,21 +783,25 @@ code {
     transform: translateX(95px);
   }
 }
+/* Mouse hover only: small controls fill navy, links and tabs turn navy. */
 @media (hover: hover) and (pointer: fine) {
-  #ideas a:hover,
   .step a:hover,
   .tools button:hover,
   .controls button:not(.primary):hover {
-    background: var(--light);
-    color: var(--blue);
+    background: var(--d-navy);
+    color: var(--d-white);
   }
+  #ideas a:hover,
   .mast a:hover,
   .tabs button:hover,
   .event:hover {
-    color: var(--blue);
+    color: var(--d-navy);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .controls button.primary:hover {
-    background: #134fa8;
+    background: var(--d-black);
+    border-color: var(--d-black);
   }
 }
 @media (max-width: 1060px) {
@@ -838,7 +855,7 @@ code {
     height: 66px;
   }
   .logo {
-    font-size: 20px;
+    font-size: 15px;
   }
   .theme,
   .index {
@@ -851,15 +868,15 @@ code {
     display: flex;
     align-items: center;
     gap: 15px;
-    font-weight: 620;
+    font-weight: 700;
     font-size: 14px;
-    color: var(--w-muted);
+    color: var(--d-gray);
   }
   .picker select {
     width: auto;
     flex: auto;
-    font-weight: 640;
-    border-color: #ccd9e6;
+    font-weight: 700;
+    border-color: var(--d-gray);
   }
   aside {
     min-height: 0;
@@ -889,8 +906,8 @@ code {
   }
   .logo {
     gap: 6px;
-    font-size: 18px;
-    letter-spacing: -0.8px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
   }
   .logo img {
     width: 26px;
@@ -930,7 +947,7 @@ code {
   }
   figure {
     margin: 19px 0 11px;
-    border-radius: 13px;
+    border-radius: 0;
   }
   .board {
     padding: 42px 0 15px;
@@ -1028,7 +1045,7 @@ code {
     font-size: 12px;
   }
   .logo {
-    font-size: 16px;
+    font-size: 12px;
   }
   .meta .divider,
   #topic {
@@ -1057,8 +1074,11 @@ code {
 }
 .demoing .offset .second .wave {
   animation-duration: 2.65s;
-  stroke: #687f9c;
+  stroke: var(--d-gray);
 }
+/* The key under the picture. Each of the three labels gets a small marker that matches the
+   drawing. The Network picture is told apart by outline and fill, not by colour:
+   on device = white, app services = pale gray, third party = heavy outline. */
 #labels:is(.ads-b, .network) span:before {
   content: '';
   display: inline-block;
@@ -1066,25 +1086,31 @@ code {
   margin: 0 6px 2px 0;
   width: 10px;
   height: 10px;
-  border: 1px solid #204467;
-  border-radius: 50%;
-  background: #3ec9b2;
+  border: 1px solid var(--d-navy);
+  border-radius: 0;
+  background: var(--d-white);
 }
 #labels.network span:nth-child(2):before {
-  background: #478fff;
+  background: var(--d-rule);
 }
-#labels:is(.ads-b, .network) span:nth-child(3):before {
-  background: #fa702b;
+#labels.network span:nth-child(3):before {
+  border-width: 3px;
 }
+/* The Flight picture: dashed gray line = planned route, solid navy line = reported track,
+   filled navy dot = a point over the limit. */
 #labels.ads-b span:not(:last-child):before {
   width: 17px;
   height: 0;
   border: 0;
-  border-top: 3px dashed #143658;
+  border-top: 3px dashed var(--d-gray);
   border-radius: 0;
+  background: none;
 }
 #labels.ads-b span:nth-child(2):before {
-  border-top: 3px solid #2b76ee;
+  border-top: 3px solid var(--d-navy);
+}
+#labels.ads-b span:nth-child(3):before {
+  background: var(--d-navy);
 }
 @media (max-width: 520px) {
   #labels:is(.ads-b, .network) span:before {
