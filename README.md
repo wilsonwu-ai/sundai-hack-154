@@ -107,7 +107,7 @@ The demo has one made-up surgeon who moved hospitals in July 2025, and three mad
 | Hernia privileges: at least 40 inguinal hernia repairs, Dec 2024 to Nov 2026 | 9 and 21, so 30 | No proof can be made. The phone sends nothing. |
 
 - **Circuit:** 27,735 constraints, 11 public and 56 private inputs. It fits the same public powers-of-tau file as Over18 Proof (2^15).
-- **Speed:** about 2.8 s to make a proof in Chrome on an Apple M4 Max, measured with real clicks and run single-threaded as the page runs it. Checking a proof takes under 50 ms. The 13.5 MB proving key and 5.1 MB circuit file download once.
+- **Speed:** about 2.8 s to make a proof in Chrome on an Apple M4 Max, measured with real clicks and run single-threaded as the page runs it. Checking a proof took 9 ms once the verification key was loaded, and 42 to 104 ms for a first check, which also loads it. The 13.5 MB proving key and 5.1 MB circuit file download once.
 - **Cheating attempts that fail, each tested against the real circuit and proving key** (either no proof can be made, or the proof is rejected): using one hospital's record twice, editing one month's count, using another surgeon's record, using another procedure's record, replaying a proof with a different one-time number, claiming a higher number than the proof was made for, and naming a hospital the requester does not trust. In the browser, sending a proof again and showing it to another hospital are both rejected.
 
 ## What Case Count Proof does not do
