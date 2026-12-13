@@ -1,0 +1,188 @@
+# Over18 Proof
+
+Prove you are over 18 without showing a website your birthdate, your ID or your face.
+
+**Live demo:** https://wilsonwu-ai.github.io/sundai-hack-154/
+
+Built at [Sundai Hack 154: AI, Security and Privacy](https://www.sundai.club/events/boston/ai-security-privacy-hack-154) (MIT, 2026-12-13). Built solo so far; anyone is welcome to join. Open an issue or a pull request.
+
+> **Demo, not production.** The issuer key is public on purpose, so anyone can make a credential for any birthdate. Read [Limits](#limits) before you rely on any of this.
+
+## Why
+
+More websites now ask for a face scan or an ID upload to check age, and those uploads leak.
+
+- Age checks and ID uploads were the second-largest security topic on Hacker News in our research pull: 20,084 points over 40 stories. The most-argued one was [Discord's face scan or ID rule](https://news.ycombinator.com/item?id=46945663), with 2,046 points and 2,041 comments.
+- A VPN vendor's report, [summarised by Security Affairs](https://securityaffairs.com/197855/reports/88-id-verification-breaches-show-the-cost-of-collecting-identity-data.html), counts 88 ID-verification breaches since 2011. In 41 of them, ID scans or selfies leaked.
+
+A website that sells to adults needs one fact: is this person over 18? This demo shows a check that sends that one fact and nothing else.
+
+## How it works
+
+1. **Once:** an issuer (in real life a DMV or a bank) signs your birthdate. Your phone keeps the signed credential. In the demo, "Demo DMV" has already signed four made-up people.
+2. **Each visit:** the website sends a challenge: its own name, a one-time number, and a cutoff date (today minus 18 years).
+3. **On your phone:** a zero-knowledge proof shows that the issuer signed a birthdate on or before the cutoff, for this website and this one-time number. The birthdate and the signature never leave the phone.
+4. **The website** checks the proof against its own challenge and the issuer key it trusts. It learns yes or no.
+
+| The website receives | The website never receives |
+|---|---|
+| The proof: about 720 bytes of numbers (Groth16) | Your birthdate |
+| The issuer's public key | Your name, photo or ID number |
+| The cutoff date it asked for | The issuer's signature over your birthdate |
+| A hash of its own name | Anything in the proof that could tie this visit to your other visits |
+| The one-time number it sent | |
+
+The page shows the raw proof, so anyone can see exactly what was sent.
+
+## What the demo lets you try
+
+- **Alex** (born 1998) proves "over 18". The website says yes.
+- **Sam** turns 18 on 2026-12-13, the day of the hack. The proof works from that day on.
+- **Jordan** turns 18 one day later, so no proof is possible yet.
+- **Riley** is 14. No proof is possible, and nothing is sent.
+- **Replay a proof** on another website, or send it to the same website twice. Both are rejected, and the page says why.
+
+## Security design
+
+### The circuit (`circuits/over18.circom`)
+
+One small circuit holds every rule. It uses audited [circomlib](https://github.com/iden3/circomlib) parts only.
+
+- **Signature:** an EdDSA check over a Poseidon hash of `(credential type, birthdate)`. The credential type ("over18-v1") stops a signature made for some other purpose from being reused here.
+- **Date rule:** `birthdate <= cutoff` with `LessEqThan(32)`. Both dates first pass a 32-bit range check (`Num2Bits(32)`). Without it, a huge number could wrap around the field and pass the comparison; there is a test for exactly that.
+- **Binding:** the website's name (hashed) and the one-time number are public inputs, so a proof made for one website and one visit fails anywhere else.
+- **Size:** 8,708 constraints (7,721 non-linear, 987 linear); 5 public inputs and 4 private ones.
+- **Static analysis:** [circomspect](https://github.com/trailofbits/circomspect) 0.9.0 by Trail of Bits reports 4 findings. All 4 are on two lines that square the website and one-time number so the compiler keeps them in a constraint, which is intended. None are on the range checks, the comparison or the signature.
+
+### The website check
+
+- The website builds the public values it expects from **its own** challenge and **its own** list of trusted issuers, then verifies the proof against those. It never trusts values the phone sends; it reads them only to explain a rejection in plain words.
+- Each one-time number works once. After a successful check the website marks it spent and makes a new one.
+
+### The page
+
+- **Nothing leaves your browser.** A strict Content Security Policy allows files from this site only: no outside scripts, fonts, analytics or network calls.
+- **No HTML injection.** The page writes text with `textContent` only. [Trusted Types](https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API) is enforced in browsers that support it, such as Chrome and Edge, and its one policy allows exactly two scripts: the prover and verifier workers.
+- **Proofs run in background workers**, so the page stays responsive.
+- **Where things are kept:** the credential in this browser's IndexedDB (the "Forget it" button deletes it); the website's challenge and used one-time numbers in this tab's session storage.
+- **Known gap:** GitHub Pages cannot send HTTP headers, so the policy is a `<meta>` tag, and that does not cover the workers. The workers load files from this site only (snarkjs, the circuit and the keys), and every one is listed with its hash in `docs/manifest.json` (see [Check it yourself](#check-it-yourself)).
+
+### Supply chain
+
+- Exact versions only: `snarkjs` 0.7.6, `circomlib` 2.0.5, `circomlibjs` 0.1.7, installed with `--ignore-scripts`.
+- `npm audit signatures`: all 96 installed packages have verified registry signatures (2 also have provenance attestations).
+- [OSV](https://osv.dev) lists no advisories for the three pinned packages.
+- `npm audit` lists 19 advisories (4 high) in **Node-side tooling only**: the snarkjs command-line tool's dependencies (`bfj`, `jsonpath`, `underscore`) and `ethers`/`ws` under `circomlibjs`. None of these packages is in the browser bundle; a search of `docs/vendor/snarkjs.min.js` finds none of them. They run only on the build machine.
+- The browser loads one third-party file, `snarkjs.min.js`, copied byte for byte from the pinned npm package and served from this site, not a CDN.
+- circom 2.2.3 is built from source at tag `v2.2.3` (commit `ad44e915a12bb047b05745c2884aad9cc8326bc6`). The `circom` package on npm is the old 1.x compiler and is never used.
+
+## Tests
+
+`npm test` makes real proofs from the files the website serves, and tries each cheat we know:
+
+| Promise or attack | Result |
+|---|---|
+| An adult proves; the website accepts; public values come in the agreed order | accepted |
+| The same proof on another website | rejected |
+| The same proof with a new one-time number (a replay) | rejected |
+| A tampered proof | rejected |
+| Someone who turns 18 tomorrow | no proof possible |
+| What the website receives contains no birthdate and no signature | checked |
+| Someone who turns 18 today | accepted |
+| A 14-year-old | no proof possible |
+| A signed credential with a different birthdate swapped in | no proof possible |
+| A credential from an attacker's own issuer key | rejected by the website |
+| A softer cutoff chosen by the phone | rejected by the website |
+| A birthdate that wraps around the field (`p - 1`) | blocked by the range check |
+| The cutoff is today minus 18 years; on Feb 29 it is Feb 28 of that earlier year | checked |
+
+The first five run for both Groth16 and PLONK. Last run: 15 of 15 tests passed (41 s).
+
+Speed on an Apple silicon laptop, one thread: Groth16 proves in about 1.5 s and PLONK in about 16 s. Checking a proof takes well under a second.
+
+## Two proof systems
+
+| | Groth16 (default) | PLONK |
+|---|---|---|
+| Proving key | 4.8 MB | 72 MB |
+| Proof time (laptop) | about 1.5 s | about 16 s |
+| Setup | needs a circuit-specific secret. One person made it with one contribution and cannot prove the secret was destroyed: trust that person or use PLONK | no setup secret: anyone can rebuild the key and get the same bytes |
+
+Both use the public Hermez powers-of-tau file (`powersOfTau28_hez_final_15.ptau`), checked against the BLAKE2b-512 hash in the snarkjs README.
+
+## Limits
+
+- **The issuer key is public.** Anyone can make a credential for any birthdate. That is on purpose, so anyone can try the demo, and it is the biggest gap between this demo and a real age check.
+- **The issuer still saw the birthdate,** once, when it signed. The website never does.
+- **Credentials can be lent.** A proof shows that someone holds an over-18 credential, not that the person holding the phone is that person.
+- **Groth16 needs trust in its setup** (see above). PLONK does not.
+- **The website is a panel on the page.** It shows what a real site would learn. Its memory of used one-time numbers lasts for one browser tab.
+- **No revocation:** a stolen or wrongly issued credential cannot be cancelled.
+- **Not audited.** Built in one day. It does not replace the [EU age verification blueprint](https://ageverification.dev), Google's [longfellow-zk](https://github.com/longfellow-zk/longfellow-zk) or [Self](https://github.com/selfxyz/self).
+
+## Check it yourself
+
+- **On the page:** the "Hash the files this page uses" button re-hashes every file the page loaded and compares each with `docs/manifest.json`. (It skips the 72 MB PLONK key; rebuild that one, below.)
+- **Reproducible build:** rebuilding the circuit gives a byte-identical `over18.wasm` and PLONK key. The Groth16 key cannot be rebuilt (it holds a random contribution), but `snarkjs zkey verify` confirms it matches this circuit and the public ptau file.
+- **Hashes (SHA-256) of the cryptographic files:**
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `docs/zk/over18.wasm` | 2,574,706 | `37226d31bc50927599d182c90362ab1b570bb321419022460c754f733e076085` |
+| `docs/zk/over18_plonk.zkey` | 71,553,228 | `ce0456f5a2fb81741a0f77e7e86beac4b3e30dc8329501d7e97d82d85f07b8a2` |
+| `docs/zk/verification_key_plonk.json` | 2,050 | `c3afbfe5e6efce960051554a83a81c16646df42caa092653fbe2bddb2e251ae7` |
+| `docs/zk/over18_groth16.zkey` | 4,832,140 | `d80e676f905cfae6d93d3766ed0fbc1597930349244ccdfbfeff6e7946eaa823` |
+| `docs/zk/verification_key_groth16.json` | 3,660 | `622e8d6488c71bf5b4e4abd4956d6cd26f1c80397a2361abfecd0bd57a72b7d3` |
+| `docs/vendor/snarkjs.min.js` | 688,758 | `3f61bbd9ac0a10173902eaef65b510fa4e9a2c057f759c7f18a6d0446b20fd06` |
+
+## Build it yourself
+
+You need Rust (`cargo`), Node 20 or newer, and Python 3.
+
+```sh
+# 1. circom 2.2.3 and circomspect 0.9.0, built from source
+git clone --depth 1 --branch v2.2.3 https://github.com/iden3/circom.git circom-src
+git -C circom-src rev-parse HEAD      # expect ad44e915a12bb047b05745c2884aad9cc8326bc6
+cargo install --locked --path circom-src/circom --root ./toolchain
+cargo install --locked circomspect --version 0.9.0 --root ./toolchain
+
+# 2. JavaScript packages: exact versions, no install scripts
+npm ci --ignore-scripts
+
+# 3. Compile the circuit, check the ptau hash, make the PLONK key
+CIRCOM=./toolchain/bin/circom npm run build:circuit
+shasum -a 256 docs/zk/over18.wasm docs/zk/over18_plonk.zkey   # compare with the table above
+
+# 4. Static analysis
+./toolchain/bin/circomspect -L node_modules circuits/over18.circom
+
+# 5. Confirm the Groth16 key matches the circuit and the ptau file
+npx --no-install snarkjs zkey verify build/over18.r1cs build/powersOfTau28_hez_final_15.ptau docs/zk/over18_groth16.zkey
+
+# 6. Tests, then the site at http://127.0.0.1:8154
+npm test
+npm run serve
+```
+
+To make your own Groth16 setup instead of trusting ours, run `bash scripts/groth16-setup.sh --replace`. After any change under `docs/`, run `npm run manifest` to refresh the hash list.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `circuits/over18.circom` | the circuit: every rule the proof enforces |
+| `scripts/build-circuit.sh` | compile, check the ptau hash, make the PLONK key |
+| `scripts/groth16-setup.sh` | the one-time Groth16 setup |
+| `scripts/issue.mjs` | Demo DMV: signs the made-up people with the public test key |
+| `scripts/manifest.mjs` | writes `docs/manifest.json` (hash of every served file) |
+| `test/over18.test.mjs` | the tests above |
+| `docs/` | the website (GitHub Pages serves this folder) |
+| `docs/js/app.js` | the four steps on the page |
+| `docs/js/prover.worker.js`, `docs/js/verifier.worker.js` | proof and check, in background workers |
+| `docs/js/fields.js` | dates, cutoff, website hash and public values, shared by the page and the tests |
+
+## Credits and license
+
+Built on [circom](https://github.com/iden3/circom), [circomlib](https://github.com/iden3/circomlib), [circomlibjs](https://github.com/iden3/circomlibjs) and [snarkjs](https://github.com/iden3/snarkjs) by iden3, the Hermez powers-of-tau ceremony, and [circomspect](https://github.com/trailofbits/circomspect) by Trail of Bits.
+
+GPL-3.0-only, because snarkjs, circomlib and circomlibjs are GPL-3.0. See `LICENSE`.

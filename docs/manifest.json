@@ -1,0 +1,90 @@
+{
+  "note": "SHA-256 of every file this site serves. Written by scripts/manifest.mjs.",
+  "files": [
+    {
+      "path": "css/app.css",
+      "bytes": 5412,
+      "sha256": "23b988292a92ea17dc31a7de2ceb3af2bee09d4b73e00bd447c62473b3ecddd5"
+    },
+    {
+      "path": "css/wilson.css",
+      "bytes": 8757,
+      "sha256": "6c975770a20cecb5ee7b9d727a6f9c9271ae8b25e6d2e045134c52747fb1cfa2"
+    },
+    {
+      "path": "img/favicon.svg",
+      "bytes": 249,
+      "sha256": "3879a3abd79bf0647285f4579205b69ca0f07a9d6388ee676394c3d294eacfc9"
+    },
+    {
+      "path": "index.html",
+      "bytes": 8693,
+      "sha256": "6bb7fb2aa9e2dc81aca461fdd911808ea90d57990956cb04b1ee19172cd4d301"
+    },
+    {
+      "path": "issuer/credentials.json",
+      "bytes": 3201,
+      "sha256": "2dca4a85007e40653b2bbebfa52f223802f26890348659827897ae0e6ed4285d"
+    },
+    {
+      "path": "js/app.js",
+      "bytes": 17792,
+      "sha256": "7a0eb2a58a320bdd07dba92a9563b5a2b8d223112023841325afa48f28e3983f"
+    },
+    {
+      "path": "js/fields.js",
+      "bytes": 3276,
+      "sha256": "855aa15d63425b4551e991a0c2bbdd7ecbcc29bcef1506a4f2ccc378f75fd3eb"
+    },
+    {
+      "path": "js/issuer-key.js",
+      "bytes": 568,
+      "sha256": "e1f856f2a06af4b75b2a74bfe8957d2854f109232f3ad9e75a8d481b4e8e2169"
+    },
+    {
+      "path": "js/prover.worker.js",
+      "bytes": 1934,
+      "sha256": "5c19adc4da7d8a61a76a257680d225b29d7b22c6b636e4ac67138870886cea45"
+    },
+    {
+      "path": "js/verifier.worker.js",
+      "bytes": 2720,
+      "sha256": "6cca5d9bcb90a8ddee8525ce5fc0dfbda60ef7cc963f4b7385123e66c3dd4fea"
+    },
+    {
+      "path": "vendor/COPYING-snarkjs.txt",
+      "bytes": 35130,
+      "sha256": "d95c74a62d14f13ebfbc8c1783c315e2ed2389e80048b264bdeddb8114dee945"
+    },
+    {
+      "path": "vendor/snarkjs.min.js",
+      "bytes": 688758,
+      "sha256": "3f61bbd9ac0a10173902eaef65b510fa4e9a2c057f759c7f18a6d0446b20fd06"
+    },
+    {
+      "path": "zk/over18.wasm",
+      "bytes": 2574706,
+      "sha256": "37226d31bc50927599d182c90362ab1b570bb321419022460c754f733e076085"
+    },
+    {
+      "path": "zk/over18_groth16.zkey",
+      "bytes": 4832140,
+      "sha256": "d80e676f905cfae6d93d3766ed0fbc1597930349244ccdfbfeff6e7946eaa823"
+    },
+    {
+      "path": "zk/over18_plonk.zkey",
+      "bytes": 71553228,
+      "sha256": "ce0456f5a2fb81741a0f77e7e86beac4b3e30dc8329501d7e97d82d85f07b8a2"
+    },
+    {
+      "path": "zk/verification_key_groth16.json",
+      "bytes": 3660,
+      "sha256": "622e8d6488c71bf5b4e4abd4956d6cd26f1c80397a2361abfecd0bd57a72b7d3"
+    },
+    {
+      "path": "zk/verification_key_plonk.json",
+      "bytes": 2050,
+      "sha256": "c3afbfe5e6efce960051554a83a81c16646df42caa092653fbe2bddb2e251ae7"
+    }
+  ]
+}

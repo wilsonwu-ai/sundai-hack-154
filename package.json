@@ -1,0 +1,23 @@
+{
+  "name": "over18-proof",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prove you are over 18 without showing a site your birthdate, ID or face. A zero-knowledge teaching demo built at Sundai Hack 154.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "build:circuit": "bash scripts/build-circuit.sh",
+    "issue": "node scripts/issue.mjs",
+    "manifest": "node scripts/manifest.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "serve": "python3 -m http.server 8154 --bind 127.0.0.1 --directory docs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "snarkjs": "0.7.6"
+  }
+}

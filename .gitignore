@@ -1,0 +1,9 @@
+# Installed packages: rebuilt from package-lock.json with `npm ci --ignore-scripts`.
+node_modules/
+
+# Circuit build outputs and the downloaded powers-of-tau file.
+# scripts/build-circuit.sh recreates them; only the files the website needs are copied to docs/zk/.
+build/
+
+# macOS folder metadata.
+.DS_Store
