@@ -8,13 +8,13 @@
     },
     {
       "path": "caselog/css/caselog.css",
-      "bytes": 2716,
-      "sha256": "e0765531c21bfbbc07ff6a22bb4327f3b2f0a0b1b8ce81aca40bac8b97bde834"
+      "bytes": 3269,
+      "sha256": "32015f9ea1a00ac715c380224c49ffaf47b0cece1db3a99961f3aa7f9d760929"
     },
     {
       "path": "caselog/index.html",
-      "bytes": 12771,
-      "sha256": "a8cdb622271f5c29087a0cde18fa4c958449d63e7c31cc85e7ebc664a12996be"
+      "bytes": 12828,
+      "sha256": "d6ef9c70064162ff89aad9c9d2cf20367990fc3b7bb36ad011029d3e3c613df2"
     },
     {
       "path": "caselog/issuer/records.json",
@@ -23,8 +23,8 @@
     },
     {
       "path": "caselog/js/app.js",
-      "bytes": 22787,
-      "sha256": "4bcd61e984fd97b26a9fe3142da157dfb59492b0a2ed0a5b5b28618134b043d3"
+      "bytes": 23013,
+      "sha256": "4b961f6ff8d1416997b546886a55f58a113c102f91f0762b2245a290940a0003"
     },
     {
       "path": "caselog/js/caselog-core.js",
@@ -63,28 +63,43 @@
     },
     {
       "path": "css/app.css",
-      "bytes": 5412,
-      "sha256": "23b988292a92ea17dc31a7de2ceb3af2bee09d4b73e00bd447c62473b3ecddd5"
+      "bytes": 7874,
+      "sha256": "6779fe24dcdca8a57bba09aef82d98165da53fabfff112a794c37665e66cef2d"
     },
     {
-      "path": "css/wilson.css",
+      "path": "css/dubbs.css",
       "bytes": 8757,
-      "sha256": "6c975770a20cecb5ee7b9d727a6f9c9271ae8b25e6d2e045134c52747fb1cfa2"
+      "sha256": "2d976f0b50af637d60c4e390d1a52bfcd71a5bc98a73557a665db57cfc238e92"
+    },
+    {
+      "path": "fonts/libre-franklin/OFL.txt",
+      "bytes": 4451,
+      "sha256": "ea80c9fcfc279cc306910cf5a21133320276ced31d3929e3c025519f3ed28b50"
+    },
+    {
+      "path": "fonts/libre-franklin/SOURCE.txt",
+      "bytes": 355,
+      "sha256": "b5109ab2717371693eb2c9799f4737ac0b3aae5d4943b12e6671e0ee7cfd7728"
+    },
+    {
+      "path": "fonts/libre-franklin/libre-franklin-400.woff2",
+      "bytes": 53956,
+      "sha256": "c03cff64814be0c0401b5bdf20da1ca0a6eff48bade23ea2afeb6efbc4d2475e"
+    },
+    {
+      "path": "fonts/libre-franklin/libre-franklin-700.woff2",
+      "bytes": 54392,
+      "sha256": "5f43e6bbc7a0d3882e295916f7446b10a45ce87c683fb5f26993a036f1db0933"
     },
     {
       "path": "img/favicon.svg",
-      "bytes": 249,
-      "sha256": "3879a3abd79bf0647285f4579205b69ca0f07a9d6388ee676394c3d294eacfc9"
-    },
-    {
-      "path": "img/sun.svg",
-      "bytes": 326,
-      "sha256": "fae9bcdf159b8275bbece8c02ca301691b1e38c0316027aa3b6555cbdeb85218"
+      "bytes": 295,
+      "sha256": "dc29805339497ce579f3da2b25e3b1bd3533bb74d4182312208a9e620b19b548"
     },
     {
       "path": "index.html",
-      "bytes": 5332,
-      "sha256": "fcfd417586a1b1de1d1ed87802b2dbf3c2f79a1271f82d75cdd606cfdf7d9de8"
+      "bytes": 5343,
+      "sha256": "9c3819f5f2da5f0a7bc022b58f50c3aad9d186d1f8f92031e8e529e0767fde57"
     },
     {
       "path": "issuer/credentials.json",
@@ -118,8 +133,8 @@
     },
     {
       "path": "lab/art.svg",
-      "bytes": 9304,
-      "sha256": "0c93cbc2be1de55f205d628ffdebeea9072f40bb955c1b2b90b27723d854527c"
+      "bytes": 11444,
+      "sha256": "2d39188a6319bde13487cd9abd4c77dc3411224f3d9d1be97ca35799819dd527"
     },
     {
       "path": "lab/crypto.js",
@@ -128,8 +143,8 @@
     },
     {
       "path": "lab/demo.js",
-      "bytes": 13497,
-      "sha256": "20700dc37bcbfcc0c9aac9326e549b40ae30829954de11552fcd5da43fc125e5"
+      "bytes": 13528,
+      "sha256": "6c4fa073e0d9c3cd56667bbf4eeaa808ea266f99a66057e20c8fc937f953ed72"
     },
     {
       "path": "lab/ideas.js",
@@ -142,14 +157,19 @@
       "sha256": "4b288b61fda17d72dba4eabb96db44c24ed9d0bb7805832e27bd9805ef3b7a29"
     },
     {
+      "path": "lab/mark.svg",
+      "bytes": 470,
+      "sha256": "0beee3d76127baafbcd4afdb121b2255714d69443e1a44ac783882b45a9fb358"
+    },
+    {
       "path": "lab/models.js",
       "bytes": 4379,
       "sha256": "45ecd685fe8b4e2d0d16203ef6f8dfa81cb95057e8a27a030b2675ceaf693564"
     },
     {
       "path": "lab/scene.js",
-      "bytes": 8212,
-      "sha256": "3d1105a79822fe1c1dc34ed01dcaa98c3be665f56e8580b7916526b002a6b0c3"
+      "bytes": 8707,
+      "sha256": "c2c4701b743c6fba94078f8b61a2304e32447b3d36d871332984dd9d011c5b61"
     },
     {
       "path": "lab/sha256.wasm",
@@ -158,8 +178,8 @@
     },
     {
       "path": "lab/style.css",
-      "bytes": 17035,
-      "sha256": "eef95466ecdfd96f8307a9c63e7be05faa18371fe5c3a093fa8752471ca295d0"
+      "bytes": 19631,
+      "sha256": "a2d172aed72e715962086cd21bb874285a5197195c12fc414ab85e0876c8ae81"
     },
     {
       "path": "lab/ui.js",
@@ -218,8 +238,8 @@
     },
     {
       "path": "over18.html",
-      "bytes": 11644,
-      "sha256": "f328d00a98b2ec2729a9a7c99a8a6bd47c0424bca0e4efe3d577dcceff3bdb10"
+      "bytes": 11701,
+      "sha256": "c1c6f282b7a6701baa44cc8c60343d21912bed8e5cb3d6b981188c674c04f4ab"
     },
     {
       "path": "vendor/COPYING-snarkjs.txt",

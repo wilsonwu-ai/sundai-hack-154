@@ -442,8 +442,16 @@ async function sha256Hex(buffer) {
   return Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/** The shared files this page loads from outside its own folder. */
-const SHARED_FILES = new Set(["css/wilson.css", "css/app.css", "img/favicon.svg", "vendor/snarkjs.min.js"]);
+/** The shared files this page loads from outside its own folder: the Dubbs stylesheet and
+ *  its two Libre Franklin font files, the shared demo stylesheet, the icon and snarkjs. */
+const SHARED_FILES = new Set([
+  "css/dubbs.css",
+  "fonts/libre-franklin/libre-franklin-400.woff2",
+  "fonts/libre-franklin/libre-franklin-700.woff2",
+  "css/app.css",
+  "img/favicon.svg",
+  "vendor/snarkjs.min.js",
+]);
 
 /** Re-hashes the files this page uses and compares them with ../manifest.json. */
 async function onHashFiles() {

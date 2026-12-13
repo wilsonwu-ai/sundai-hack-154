@@ -1,8 +1,0 @@
-<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-  <g fill="#fa692d" stroke="#fa692d" stroke-width="3.5">
-    <circle cx="20" cy="20" r="8"/>
-    <path id="ray" d="M20 1v7m0 24v7M1 20h7m24 0h7"/>
-    <use href="#ray" transform="rotate(30 20 20)"/>
-    <use href="#ray" transform="rotate(60 20 20)"/>
-  </g>
-</svg>
