@@ -8,13 +8,38 @@
     },
     {
       "path": "caselog/css/caselog.css",
-      "bytes": 3269,
-      "sha256": "32015f9ea1a00ac715c380224c49ffaf47b0cece1db3a99961f3aa7f9d760929"
+      "bytes": 8567,
+      "sha256": "fb2a2596ff3db1efe84d25f50b229805dc3790226a58a4a58da5e630a42dec34"
+    },
+    {
+      "path": "caselog/img/barton-case-logs.png",
+      "bytes": 18679,
+      "sha256": "bc371fce4d10315f5f8221590e512479c5c4d2ab99853dc62a5c509dab8dc2fd"
+    },
+    {
+      "path": "caselog/img/flow-proof.png",
+      "bytes": 89394,
+      "sha256": "4d3e1152bc81e66ff478635e685f5ccf2b4a1e7496a799d8fe1dbb70e74ac161"
+    },
+    {
+      "path": "caselog/img/flow-today.png",
+      "bytes": 99256,
+      "sha256": "9e80e70c81b316403bb51a64b353c2b0a1c067a928096d8111e2e9dfbf23c83d"
+    },
+    {
+      "path": "caselog/img/umass-count-listing.png",
+      "bytes": 23720,
+      "sha256": "ccaa6ad62e0feb277f9f06b80abf568a3c17585eba91cdb00884d417f85a3abb"
+    },
+    {
+      "path": "caselog/img/umass-email-release.png",
+      "bytes": 20040,
+      "sha256": "9fd8596c0cf2ff9aaf6940a9f648b0fc9624b270c6b66339bca51b06f4692dd5"
     },
     {
       "path": "caselog/index.html",
-      "bytes": 12828,
-      "sha256": "d6ef9c70064162ff89aad9c9d2cf20367990fc3b7bb36ad011029d3e3c613df2"
+      "bytes": 20790,
+      "sha256": "487d2413853bd6b87dcd3db8171f8eb6275eb4576070d3c3843394826da3ca25"
     },
     {
       "path": "caselog/issuer/records.json",
