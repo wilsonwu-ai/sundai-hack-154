@@ -402,6 +402,8 @@ async function onHashFiles() {
     const manifest = await (await fetch("manifest.json", { cache: "no-store" })).json();
     const items = [];
     for (const file of manifest.files) {
+      // The Case Count Proof demo has its own page and button; Over18 never downloads its key.
+      if (file.path.startsWith("caselog/")) continue;
       if (file.path === "zk/over18_plonk.zkey") {
         // 72 MB: not downloaded just to hash it. The README shows how to rebuild it.
         items.push(el("li", {}, [el("span", { text: "Rebuild to check: " }), el("code", { text: `${file.path} ${file.sha256}` })]));

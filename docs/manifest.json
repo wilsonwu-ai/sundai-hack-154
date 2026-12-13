@@ -7,6 +7,61 @@
       "sha256": "1cefc1bb1db7862a34ab75663f513f4721479f39d86ce4b5ef89c9f92938d804"
     },
     {
+      "path": "caselog/css/caselog.css",
+      "bytes": 2716,
+      "sha256": "e0765531c21bfbbc07ff6a22bb4327f3b2f0a0b1b8ce81aca40bac8b97bde834"
+    },
+    {
+      "path": "caselog/index.html",
+      "bytes": 12771,
+      "sha256": "a8cdb622271f5c29087a0cde18fa4c958449d63e7c31cc85e7ebc664a12996be"
+    },
+    {
+      "path": "caselog/issuer/records.json",
+      "bytes": 5319,
+      "sha256": "7d94ef248d5ee142040f523ef98892558d039061d0a1a9e1509878089a83bdb1"
+    },
+    {
+      "path": "caselog/js/app.js",
+      "bytes": 22787,
+      "sha256": "4bcd61e984fd97b26a9fe3142da157dfb59492b0a2ed0a5b5b28618134b043d3"
+    },
+    {
+      "path": "caselog/js/caselog-core.js",
+      "bytes": 7104,
+      "sha256": "a3743100e3504d1dab7751561a3772f9a83dc50474ff0947a7d5ec2badc44f10"
+    },
+    {
+      "path": "caselog/js/issuer-keys.js",
+      "bytes": 884,
+      "sha256": "fcf1167c29731ae8b7ace517409f403dee486869ef20429585c59a56250b43e0"
+    },
+    {
+      "path": "caselog/js/prover.worker.js",
+      "bytes": 1727,
+      "sha256": "80c99c8d66c51d85773cd573e5f65ae868d827e5f2859c9ae95ce8aedae6352d"
+    },
+    {
+      "path": "caselog/js/verifier.worker.js",
+      "bytes": 2350,
+      "sha256": "332cf914bf6bc77faa568f5d164dde4ff49c7e7c4b77c808bcf79a27bede68dc"
+    },
+    {
+      "path": "caselog/zk/caselog.wasm",
+      "bytes": 5108979,
+      "sha256": "3e56e86c31cae7d14417f9b15c185ca08c7375721d13b68e19f1b9b1bb52321e"
+    },
+    {
+      "path": "caselog/zk/caselog_groth16.zkey",
+      "bytes": 13451123,
+      "sha256": "0714aa2bc6f7a8a9e539a65f41beb741a908240ef70e7e92b7c4c0adfbdfc6f2"
+    },
+    {
+      "path": "caselog/zk/verification_key_groth16.json",
+      "bytes": 4758,
+      "sha256": "c6c942bdba3577d639c86da9210c0ca6f957dcaabcd14e832b0073f4ee170473"
+    },
+    {
       "path": "css/app.css",
       "bytes": 5412,
       "sha256": "23b988292a92ea17dc31a7de2ceb3af2bee09d4b73e00bd447c62473b3ecddd5"
@@ -28,8 +83,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 5204,
-      "sha256": "b8e592f63d6581241a5aea55514dd1bbb3b4ffcfe0401ee1e433643743a6f04b"
+      "bytes": 5332,
+      "sha256": "fcfd417586a1b1de1d1ed87802b2dbf3c2f79a1271f82d75cdd606cfdf7d9de8"
     },
     {
       "path": "issuer/credentials.json",
@@ -38,8 +93,8 @@
     },
     {
       "path": "js/app.js",
-      "bytes": 20223,
-      "sha256": "3127e239845640d31467c58d5b187523e48f3ed95c999e43177f866e2dab4b8d"
+      "bytes": 20373,
+      "sha256": "b7b0d8fe9c52c667e9fcea1c004b2de8776acc81ab52af348fe865146e03a43d"
     },
     {
       "path": "js/fields.js",

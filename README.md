@@ -1,10 +1,10 @@
 # Sundai Hack 154 · AI, Security & Privacy
 
-[Explore the eleven ideas](https://wilsonwu-ai.github.io/sundai-hack-154/) · [Open the original Over18 Proof](https://wilsonwu-ai.github.io/sundai-hack-154/over18.html) · [Event board](https://sundai.club/events/boston/ai-security-privacy-hack-154?tab=ideas)
+[Explore the eleven ideas](https://wilsonwu-ai.github.io/sundai-hack-154/) · [Open the original Over18 Proof](https://wilsonwu-ai.github.io/sundai-hack-154/over18.html) · [Open Case Count Proof](https://wilsonwu-ai.github.io/sundai-hack-154/caselog/) · [Event board](https://sundai.club/events/boston/ai-security-privacy-hack-154?tab=ideas)
 
 Pick an idea to see an animated diagram and a plain-language explanation. **STAR overview** walks through the problem, goal, approach and observed result. **Try demo** runs the experiment. **Build notes** describes the assumptions and limits. You can bookmark any view, pause the graphics or move between ideas with the arrow buttons.
 
-The original project code and all eleven prototypes are available under the [MIT License](LICENSE). See [License](#license) for the separate Over18 distribution and third-party notices.
+The original project code and all eleven prototypes are available under the [MIT License](LICENSE). See [License](#license) for the separate Over18 Proof and Case Count Proof distributions and third-party notices.
 
 ## The collection in STAR format
 
@@ -52,9 +52,99 @@ npm run test:browser
 npm test
 ```
 
-The browser checks cover 320, 390, 820, 1024 and 1366 CSS pixels, plus desktop and phone interactions, motion preferences and the original proof and replay flow. To check a deployment, run `npm run test:browser -- https://wilsonwu-ai.github.io/sundai-hack-154/`. The Node suite has eleven explorer tests alongside the seventeen proof tests.
+The browser checks cover 320, 390, 820, 1024 and 1366 CSS pixels, plus desktop and phone interactions, motion preferences and the original proof and replay flow. To check a deployment, run `npm run test:browser -- https://wilsonwu-ai.github.io/sundai-hack-154/`. The Node suite has eleven explorer tests alongside the seventeen Over18 Proof tests and thirty-two [Case Count Proof](#case-count-proof) tests.
 
 To refresh the pinned font and crypto bundles, run `npm run build:lab`. The WebAssembly hash is built separately using the [Rust instructions](prototypes/rust/). Run `npm run manifest` after any change in `docs/`.
+
+---
+
+# Case Count Proof
+
+A new hospital can check a surgeon's case numbers for itself, signed by the hospitals where the cases happened, and never receives a patient record.
+
+*I want to be able to* prove my case numbers to a new hospital *without having to trust* my inbox, a spreadsheet or the new hospital *with* my patients' records.
+
+[Open Case Count Proof](https://wilsonwu-ai.github.io/sundai-hack-154/caselog/)
+
+Built at Sundai Hack 154 from a practicing surgeon's idea. It reuses Over18 Proof's circuit parts (EdDSA signatures over Poseidon hashes) with a sum and a threshold in place of a date check.
+
+> **Demo, not production.** The hospital keys are public on purpose, and the hospitals, the surgeon and every count are made up. Read [What Case Count Proof does not do](#what-case-count-proof-does-not-do) before you rely on any of this.
+
+## Situation
+
+Medicare's hospital rules say medical staff are selected on "individual character, competence, training, experience, and judgment" ([42 CFR 482.12(a)(6)](https://www.ecfr.gov/current/title-42/section-482.12)), and case volume is one way to show experience. One health system's surgery privileges form asks for "at least 50 general surgical procedures during the past 24 months" ([form](https://www.healthpartners.com/content/dam/brand-identity/pdfs/care/surgery-delineation-of-privileges.pdf)).
+
+The surgeon who brought this idea to the hack described how that proof travels today. The old hospital exports a PDF or spreadsheet of the surgeon's cases, it arrives by regular email, and the surgeon is told to delete the rows with patient data before passing it on. There is no standard format, and the new hospital cannot check that the file is real.
+
+Deleting names is not enough. HIPAA's de-identification rule lists "All elements of dates (except year) for dates directly related to an individual" among the identifiers to remove ([45 CFR 164.514(b)(2)(i)(C)](https://www.ecfr.gov/current/title-45/section-164.514)), and a case log is a list of surgery dates.
+
+## Task
+
+Let the new hospital check one fact, "at least N cases of this procedure in these months", signed where the cases happened. No patient name, record number or surgery date leaves the old hospital, and only that one fact leaves the surgeon's phone.
+
+## Action
+
+1. **Once, at each past hospital:** the hospital signs the surgeon's monthly case counts for each procedure, 24 months per record (EdDSA over a Poseidon hash). Patient names, record numbers and dates of surgery never go into the record.
+2. **Each request:** the new hospital picks the procedure, the months it counts and the number it needs, and sends its own name and a fresh one-time number.
+3. **On the surgeon's phone:** a Groth16 zero-knowledge proof shows that the signed counts inside those months add up to at least that number, across up to two hospitals, each hospital counted once.
+4. **The new hospital** checks the proof against its own request and the hospital keys it trusts. It accepts or rejects, and learns which hospitals signed.
+
+| The new hospital receives | The new hospital never receives |
+|---|---|
+| The proof, about 720 bytes | Patient names or record numbers |
+| Which hospitals signed (their public keys) | Dates of surgery, or which months had cases |
+| The procedure, months and number it asked for | The exact count |
+| A hash of its own name, and its one-time number | How many cases came from each hospital |
+
+## Result
+
+The demo has one made-up surgeon who moved hospitals in July 2025, and three made-up requests:
+
+| Request | Cases in the window | Outcome |
+|---|---|---|
+| General surgery privileges: at least 60 laparoscopic gallbladder removals, Dec 2024 to Nov 2026 | 20 at the first hospital and 50 at the second | Accepted. Neither hospital alone reaches 60, so the proof needs both records. |
+| A staffing agency: at least 15 laparoscopic appendix removals, Dec 2025 to Nov 2026 | 0 at the first hospital and 20 at the second | Accepted, with or without the first hospital's record |
+| Hernia privileges: at least 40 inguinal hernia repairs, Dec 2024 to Nov 2026 | 9 and 21, so 30 | No proof can be made. The phone sends nothing. |
+
+- **Circuit:** 27,735 constraints, 11 public and 56 private inputs. It fits the same public powers-of-tau file as Over18 Proof (2^15).
+- **Speed:** about 2.8 s to make a proof in Chrome on an Apple M4 Max, measured with real clicks and run single-threaded as the page runs it. Checking a proof takes under 50 ms. The 13.5 MB proving key and 5.1 MB circuit file download once.
+- **Cheating attempts that fail, each tested against the real circuit and proving key** (either no proof can be made, or the proof is rejected): using one hospital's record twice, editing one month's count, using another surgeon's record, using another procedure's record, replaying a proof with a different one-time number, claiming a higher number than the proof was made for, and naming a hospital the requester does not trust. In the browser, sending a proof again and showing it to another hospital are both rejected.
+
+## What Case Count Proof does not do
+
+- **The hospital keys are public on purpose,** so anyone can sign a record for any count. That is the biggest gap between this demo and a real credential.
+- **A signature is not an audit.** The proof shows that a hospital signed these counts, not that the counts are right.
+- **The old hospital has to be willing to sign.** It does the work and the new hospital gets the benefit.
+- **One record per hospital, surgeon and procedure.** The circuit counts each hospital once, and a proof combines at most two hospitals and 24 months from each.
+- **Asking again and again can narrow down the count.** A real wallet should limit how often it answers.
+- **The new hospital learns which hospitals signed.** It needs that to trust the proof.
+- **Case numbers screen a surgeon; they do not prove skill.** The new hospital still reviews and observes new surgeons.
+- **The same proof-system limits as Over18 Proof apply:** see [The BN254 warning](#the-bn254-warning) and [Two proof systems](#two-proof-systems). The Groth16 key here was made by one person, who could in principle forge proofs.
+- **Not legal advice.** Whether a given case log is covered by HIPAA is a question for counsel.
+
+## Will hospitals sign?
+
+The cryptography is the easy part; adoption is the open question. Signed health records have been offered at scale before. On November 17, 2021, Epic announced its "COVID vaccine passport tool now available to around 70 million patients", which can "display a QR code that businesses and event organizers can scan with the SMART Health Card Verifier app" ([Epic](https://www.epic.com/epic/post/epic-covid-vaccine-passport-tool-now-available-to-around-70-million-patients)). A likely first user is the locum staffing industry, which moves physicians between hospitals all year: CHG's 2024 report says about "52,000 physicians work temporary locum tenens assignments" in the U.S. each year ([report](https://www.chghealthcare.com/images/locums-report/pdf/2024-state-of-locums-report.pdf)).
+
+## Build and test Case Count Proof
+
+```sh
+# circom 2.2.3 as in "Build it yourself" below; point CIRCOM at it if it is not on PATH
+CIRCOM=/path/to/circom npm run build:caselog   # compile, check the ptau hash, Groth16 setup with one contribution
+npm run issue:caselog                          # sign the made-up records with the public demo keys
+npm test                                       # every suite, with real proofs
+npm run serve                                  # then open http://127.0.0.1:8154/caselog/
+```
+
+`build:caselog` refuses to replace an existing key; pass `-- --replace` to make a new one. Its hash will change, because each setup has a fresh random contribution.
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `docs/caselog/zk/caselog.wasm` | 5,108,979 | `3e56e86c31cae7d14417f9b15c185ca08c7375721d13b68e19f1b9b1bb52321e` |
+| `docs/caselog/zk/caselog_groth16.zkey` | 13,451,123 | `0714aa2bc6f7a8a9e539a65f41beb741a908240ef70e7e92b7c4c0adfbdfc6f2` |
+| `docs/caselog/zk/verification_key_groth16.json` | 4,758 | `c6c942bdba3577d639c86da9210c0ca6f957dcaabcd14e832b0073f4ee170473` |
+
+Files: [`circuits/caselog.circom`](circuits/caselog.circom), [`scripts/build-caselog.sh`](scripts/build-caselog.sh), [`scripts/issue-caselog.mjs`](scripts/issue-caselog.mjs), [`docs/caselog/`](docs/caselog/) and [`test/caselog.test.mjs`](test/caselog.test.mjs).
 
 ---
 
@@ -296,5 +386,7 @@ Copyright © 2026 Wilson Wu. The [MIT License](LICENSE) covers the original sour
 
 - [Over18 browser source](docs/js/), [circuit](circuits/over18.circom), [build scripts](scripts/), [locked packages](package-lock.json) and [build instructions](#check-it-yourself).
 - GPL-3.0 dependency sources at the versions used here include [snarkjs 0.7.6](https://github.com/iden3/snarkjs/tree/9a8f1c0083d18b9b5e18f526cfd729e7259423be), [circomlib 2.0.5](https://github.com/iden3/circomlib/tree/cff5ab6288b55ef23602221694a6a38a0239dcc0) and [circomlibjs 0.1.7](https://github.com/iden3/circomlibjs/tree/4f094c5be05c1f0210924a3ab204d8fd8da69f49).
+
+**Case Count Proof.** The same arrangement as Over18 Proof. The original source is available under MIT. The combined [Case Count Proof demo](docs/caselog/), including its bundled proof library and compiled circuit, is distributed under [GPL-3.0](docs/vendor/COPYING-snarkjs.txt). Its source is the [page and scripts](docs/caselog/), the [circuit](circuits/caselog.circom), the [build](scripts/build-caselog.sh) and [issue](scripts/issue-caselog.mjs) scripts and the [tests](test/caselog.test.mjs).
 
 **Third-party materials** retain their own terms. The explorer bundles [Microsoft SEAL](docs/lab/vendor/SEAL-LICENSE.txt), [node-seal](docs/lab/vendor/node-seal-LICENSE.txt), [noble-post-quantum](docs/lab/vendor/noble-post-quantum-LICENSE.txt) and [noble-hashes](docs/lab/vendor/noble-hashes-LICENSE.txt) under their respective MIT notices. [Public Sans](docs/lab/vendor/public-sans-LICENSE.txt) uses the SIL Open Font License 1.1.
