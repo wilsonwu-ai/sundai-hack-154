@@ -9,7 +9,7 @@
 //
 // Security notes, in plain words:
 //   - Nothing is sent to any server. Every file comes from this site, and the security
-//     policy in index.html blocks everything else.
+//     policy in over18.html blocks everything else.
 //   - The page writes text with textContent only, never as HTML, so nothing it shows can
 //     run as code. Trusted Types enforces this in Chrome and Edge.
 //   - The website panel decides with ITS OWN challenge values and its hard-coded issuer

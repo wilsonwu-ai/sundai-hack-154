@@ -17,9 +17,14 @@
       "sha256": "3879a3abd79bf0647285f4579205b69ca0f07a9d6388ee676394c3d294eacfc9"
     },
     {
+      "path": "img/sun.svg",
+      "bytes": 326,
+      "sha256": "fae9bcdf159b8275bbece8c02ca301691b1e38c0316027aa3b6555cbdeb85218"
+    },
+    {
       "path": "index.html",
-      "bytes": 11257,
-      "sha256": "2f5595645ebdef505ce8b8c48b3aa52486c7ea5bfea9dc87eeceedc1c41204b2"
+      "bytes": 4936,
+      "sha256": "51de9cacd0faa3605b133853d1e7093345a535a98e8e255cb42b38bb781d36c4"
     },
     {
       "path": "issuer/credentials.json",
@@ -28,8 +33,8 @@
     },
     {
       "path": "js/app.js",
-      "bytes": 20222,
-      "sha256": "844fd95fe19f82454845f6b9dd70462bd66a4d7edc55dc62a3821cd64969e7c5"
+      "bytes": 20223,
+      "sha256": "3127e239845640d31467c58d5b187523e48f3ed95c999e43177f866e2dab4b8d"
     },
     {
       "path": "js/fields.js",
@@ -50,6 +55,111 @@
       "path": "js/verifier.worker.js",
       "bytes": 2720,
       "sha256": "6cca5d9bcb90a8ddee8525ce5fc0dfbda60ef7cc963f4b7385123e66c3dd4fea"
+    },
+    {
+      "path": "lab/art.svg",
+      "bytes": 9304,
+      "sha256": "0c93cbc2be1de55f205d628ffdebeea9072f40bb955c1b2b90b27723d854527c"
+    },
+    {
+      "path": "lab/crypto.js",
+      "bytes": 5315,
+      "sha256": "2386e08bb57c6d8b06ed7b70bb7acf52e0c4272393503351a5e91e107cbfafd2"
+    },
+    {
+      "path": "lab/demo.js",
+      "bytes": 13497,
+      "sha256": "20700dc37bcbfcc0c9aac9326e549b40ae30829954de11552fcd5da43fc125e5"
+    },
+    {
+      "path": "lab/ideas.js",
+      "bytes": 15064,
+      "sha256": "32995bf20b9f8f76335c55017224aff31a858324d53f5415cd0a2634a6eb49cd"
+    },
+    {
+      "path": "lab/main.js",
+      "bytes": 5175,
+      "sha256": "4b288b61fda17d72dba4eabb96db44c24ed9d0bb7805832e27bd9805ef3b7a29"
+    },
+    {
+      "path": "lab/models.js",
+      "bytes": 4379,
+      "sha256": "45ecd685fe8b4e2d0d16203ef6f8dfa81cb95057e8a27a030b2675ceaf693564"
+    },
+    {
+      "path": "lab/scene.js",
+      "bytes": 8212,
+      "sha256": "3d1105a79822fe1c1dc34ed01dcaa98c3be665f56e8580b7916526b002a6b0c3"
+    },
+    {
+      "path": "lab/sha256.wasm",
+      "bytes": 4483,
+      "sha256": "67965222ea1fc705f51d292a652e4b2012011a5cf4390e59b98a1ee32916ca36"
+    },
+    {
+      "path": "lab/style.css",
+      "bytes": 16825,
+      "sha256": "0dcdcfd19a5ae7672f18620f59bf27dfa35423001d0df1c15d4dfc8dee92a845"
+    },
+    {
+      "path": "lab/ui.js",
+      "bytes": 1010,
+      "sha256": "f211e5df2fe75cdee156fd1790ca4aff9b1f504b223e727e781b309677bf2faa"
+    },
+    {
+      "path": "lab/vendor/SEAL-LICENSE.txt",
+      "bytes": 1162,
+      "sha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0"
+    },
+    {
+      "path": "lab/vendor/noble-hashes-LICENSE.txt",
+      "bytes": 1109,
+      "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec"
+    },
+    {
+      "path": "lab/vendor/noble-post-quantum-LICENSE.txt",
+      "bytes": 1109,
+      "sha256": "0dea4b70b40ca57e3cfe30186e3dbd245147fe4d83ac566e92e70203aac59034"
+    },
+    {
+      "path": "lab/vendor/node-seal-LICENSE.txt",
+      "bytes": 1069,
+      "sha256": "6cb08d521620bf40990b06349642cae7e77f83697019e23fb9c2924ef7710b67"
+    },
+    {
+      "path": "lab/vendor/public-sans-LICENSE.txt",
+      "bytes": 4503,
+      "sha256": "705a497c781f6463ff819abb513bb495f3fb05256f1d20321e3275813c0bafa5"
+    },
+    {
+      "path": "lab/vendor/public-sans.woff2",
+      "bytes": 26832,
+      "sha256": "5ed4d31c988e73b258894244f209069ebe77dc7e564861954b21198b6de90d68"
+    },
+    {
+      "path": "lab/vendor/seal_throws.js",
+      "bytes": 124846,
+      "sha256": "f074a221aff02d779a572624290b67b5ef7c1188914717221ada3dc5c2c4a855"
+    },
+    {
+      "path": "lab/vendor/seal_throws.wasm",
+      "bytes": 1416432,
+      "sha256": "6a727a57a86a75ad9e84d7800755ef7fb55056b517ac333666993d2d284c3071"
+    },
+    {
+      "path": "lab/vendor/slh.js",
+      "bytes": 23802,
+      "sha256": "6e78521d833acfde54e8c82dda14a6ec08db6f3ce015c6ef9c743c3f60dd2c6c"
+    },
+    {
+      "path": "lab/worker.js",
+      "bytes": 380,
+      "sha256": "48fd94b249e1515fc742b0ab8c6e702b829f23c7105817b218b10c41f8752df6"
+    },
+    {
+      "path": "over18.html",
+      "bytes": 11263,
+      "sha256": "a33712fd97fb09dde39328055fc937952b59a4cbc3ec39e8d0cbbd1870d3ea24"
     },
     {
       "path": "vendor/COPYING-snarkjs.txt",

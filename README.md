@@ -1,10 +1,68 @@
+# Sundai Hack 154 · AI, Security & Privacy
+
+[Explore the eleven ideas](https://wilsonwu-ai.github.io/sundai-hack-154/) · [Open the original Over18 Proof](https://wilsonwu-ai.github.io/sundai-hack-154/over18.html) · [Event board](https://sundai.club/events/boston/ai-security-privacy-hack-154?tab=ideas)
+
+Pick an idea to see an animated diagram and a plain-language explanation. **STAR overview** walks through the problem, goal, approach and observed result. **Try demo** runs the experiment. **Build notes** describes the assumptions and limits. You can bookmark any view, pause the graphics or move between ideas with the arrow buttons.
+
+## The collection in STAR format
+
+| Stage | What happened |
+| --- | --- |
+| **Situation** | Eleven ideas at the Boston hack asked how to spot unexpected behaviour, protect personal details or check a claim. |
+| **Task** | Give someone new to the subject a way to try each idea and see what the result means. |
+| **Action** | Built a browser experiment for every pitch, with fictional examples, animated diagrams and a separate explanation of each experiment’s limits. |
+| **Result** | Visitors can change one input at a time and see what changes. An altered log fails verification, a private handoff stops at the gate and a signed age answer fails if it is flipped. |
+
+The names credit the people who proposed the ideas. The implementations, illustrations and test results here are independent teaching prototypes. Some titles have been shortened for the index. Each link below opens a working example.
+
+| Experiment | Idea by | What to try |
+| --- | --- | --- |
+| [BlueSecret](https://wilsonwu-ai.github.io/sundai-hack-154/#bluesecret/try) | Nash Gadre | Compare two synthetic Bluetooth activity logs. |
+| [SQLite Ledger](https://wilsonwu-ai.github.io/sundai-hack-154/#sqlite-ledger/try) | Thomas Barrasso | Edit a row or truncate a chain. Also try the [native extension](prototypes/sqlite/). |
+| [ToneCom](https://wilsonwu-ai.github.io/sundai-hack-154/#tonecom/try) | Nash Gadre | Compare fictional audio levels and move the peak threshold. |
+| [Private Forms](https://wilsonwu-ai.github.io/sundai-hack-154/#private-forms/try) | Gabriel Montague | Select one encrypted field or present an ambiguous label. |
+| [3D Network Inspector](https://wilsonwu-ai.github.io/sundai-hack-154/#network/try) | Hunter Harris | Rotate a sample network and follow a third-party data route. |
+| [Family Anonymizer](https://wilsonwu-ai.github.io/sundai-hack-154/#anonymizer/try) | Nilli Martinez | Mask names and common contact patterns locally. Check what the filter missed. |
+| [ADS-B Route Check](https://wilsonwu-ai.github.io/sundai-hack-154/#ads-b/try) | Christian Clay | Compare simulated aircraft reports with a route line. |
+| [OpenSSL in Rust](https://wilsonwu-ai.github.io/sundai-hack-154/#rust/try) | Gabriel Montague | Compare [Rust SHA-256](prototypes/rust/) with Web Crypto and inspect two solver proofs. |
+| [QuantaVeil](https://wilsonwu-ai.github.io/sundai-hack-154/#quantaveil/try) | Tejas Vishe | Change a signed age answer and check a hash-based signature. |
+| [Encrypted Keywords](https://wilsonwu-ai.github.io/sundai-hack-154/#keywords/try) | Ted Schwartz | Search four encrypted dictionary words and return one bit. |
+| [BabelGuard](https://wilsonwu-ai.github.io/sundai-hack-154/#babelguard/try) | Eduardo Baena | Check a proposed handoff against two explicit permissions. |
+
+## What runs locally
+
+- **Signals, routes and networks** use synthetic data. The two signal exhibits teach defensive review. Neither accesses hardware or sends a signal. The spatial inspector is a browser projection of a 3D graph. The flight example measures geometry only.
+- **Encrypted examples** run the client, evaluator and key holder in a disposable worker on the same device. [Microsoft SEAL](https://github.com/microsoft/SEAL) via [node-seal](https://github.com/s0l0ist/node-seal) computes over BFV ciphertexts. The form experiment uses a label rule in place of a trained browser agent. The keyword calculation runs on four encrypted one-hot rows, computing `1 − ∏(1 − bit)` and masking all but the requested slot. These examples illustrate the roles. They provide no isolation from the person running the browser.
+- **QuantaVeil** uses [SLH-DSA-SHA2-128f](https://csrc.nist.gov/pubs/fips/205/final) from [noble-post-quantum](https://github.com/paulmillr/noble-post-quantum). A sample issuer learns the example age and signs a predicate. A signature alone does not supply zero knowledge. The independent Over18 project below demonstrates a different proof system. Neither implements a complete post-quantum zero-knowledge identity service.
+- **Privacy tools** use literal names, patterns and fixed permission lists. Keep examples fictional. The page makes no model calls or uploads. Results reset when you leave the idea.
+
+The editable illustrations are in [art.svg](docs/lab/art.svg), with the animation and data-driven diagrams in [scene.js](docs/lab/scene.js) and [style.css](docs/lab/style.css). The STAR copy and credits live in [ideas.js](docs/lab/ideas.js). The static files include local font and library licenses under [vendor](docs/lab/vendor/).
+
+## Run and verify the explorer
+
+Use Node 20.19+ and Python 3. GitHub Pages serves the checked-in `docs/` directory directly from `main`.
+
+```sh
+npm ci --ignore-scripts
+npm run serve
+# In another terminal, with Chrome installed
+npm run test:browser
+npm test
+```
+
+The browser checks cover 320, 390, 820, 1024 and 1366 CSS pixels, plus desktop and phone interactions, motion preferences and the original proof and replay flow. To check a deployment, run `npm run test:browser -- https://wilsonwu-ai.github.io/sundai-hack-154/`. The Node suite has eleven explorer tests alongside the seventeen proof tests.
+
+To refresh the pinned font and crypto bundles, run `npm run build:lab`. The WebAssembly hash is built separately using the [Rust instructions](prototypes/rust/). Run `npm run manifest` after any change in `docs/`.
+
+---
+
 # Over18 Proof
 
 Prove you are old enough without showing a website your birthdate, your ID or your face. The website picks the age (21 for a bar, 18 for a game store) and learns one fact: yes or no.
 
 *I want to be able to* prove I am old enough *without having to trust* the website *with* my birthdate. (The fill-in sentence is from the Hack 154 kickoff talk.)
 
-**Live demo:** https://wilsonwu-ai.github.io/sundai-hack-154/
+[Launch Over18 Proof](https://wilsonwu-ai.github.io/sundai-hack-154/over18.html)
 
 Built at [Sundai Hack 154: AI, Security and Privacy](https://www.sundai.club/events/boston/ai-security-privacy-hack-154) (MIT, 2026-12-13). Built solo so far; anyone is welcome to join. Open an issue or a pull request. Also from this hack: [Hidden Prompt Finder](https://wilsonwu-ai.github.io/sundai-hack-154-prompt-finder/), which shows what an AI agent would read on a page that you cannot see.
 
@@ -110,10 +168,10 @@ One small circuit holds every rule. It uses audited [circomlib](https://github.c
 ### Supply chain
 
 - Exact versions only: `snarkjs` 0.7.6, `circomlib` 2.0.5, `circomlibjs` 0.1.7, installed with `--ignore-scripts`.
-- `npm audit signatures`: all 96 installed packages have verified registry signatures (2 also have provenance attestations).
+- `npm audit signatures`: 107 packages had verified registry signatures and 12 had verified attestations in the local check.
 - [OSV](https://osv.dev) lists no advisories for the three pinned packages.
 - `npm audit` lists 19 advisories (4 high) in **Node-side tooling only**: the snarkjs command-line tool's dependencies (`bfj`, `jsonpath`, `underscore`) and `ethers`/`ws` under `circomlibjs`. None of these packages is in the browser bundle; a search of `docs/vendor/snarkjs.min.js` finds none of them. They run only on the build machine.
-- The browser loads one third-party file, `snarkjs.min.js`, copied byte for byte from the pinned npm package and served from this site, not a CDN.
+- The Over18 page loads one third-party file, `snarkjs.min.js`, copied byte for byte from the pinned npm package and served from this site, not a CDN.
 - circom 2.2.3 is built from source at tag `v2.2.3` (commit `ad44e915a12bb047b05745c2884aad9cc8326bc6`). The `circom` package on npm is the old 1.x compiler and is never used.
 
 ## Tests
@@ -138,7 +196,7 @@ One small circuit holds every rule. It uses audited [circomlib](https://github.c
 | A birthdate that wraps around the field (`p - 1`) | blocked by the range check |
 | The cutoff is today minus 18 years (21 for the bar); on Feb 29 it is Feb 28 of that earlier year | checked |
 
-The first five run for both Groth16 and PLONK. Last run: 17 of 17 tests passed (45 s).
+The first five run for both Groth16 and PLONK. All 17 Over18 tests passed.
 
 Speed on an Apple silicon laptop, one thread: Groth16 proves in about 1.5 s and PLONK in about 16 s. Checking a proof takes well under a second.
 
@@ -180,7 +238,7 @@ Both use the public Hermez powers-of-tau file (`powersOfTau28_hez_final_15.ptau`
 
 ## Build it yourself
 
-You need Rust (`cargo`), Node 20 or newer, and Python 3.
+You need Rust (`cargo`), Node 20.19 or newer, and Python 3.
 
 ```sh
 # 1. circom 2.2.3 and circomspect 0.9.0, built from source
@@ -202,7 +260,7 @@ shasum -a 256 docs/zk/over18.wasm docs/zk/over18_plonk.zkey   # compare with the
 # 5. Confirm the Groth16 key matches the circuit and the ptau file
 npx --no-install snarkjs zkey verify build/over18.r1cs build/powersOfTau28_hez_final_15.ptau docs/zk/over18_groth16.zkey
 
-# 6. Tests, then the site at http://127.0.0.1:8154
+# 6. Tests, then the proof at http://127.0.0.1:8154/over18.html
 npm test
 npm run serve
 ```

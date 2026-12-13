@@ -1,147 +1,109 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Security policy. GitHub Pages cannot send headers, so it lives in this tag.
-     Every file must come from this site: no CDNs, no analytics, no outside fonts.
-     Trusted Types (Chrome, Edge) blocks HTML-string injection and lets the page start
-     only the two worker scripts named in js/app.js. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types over18-workers">
-<meta name="referrer" content="no-referrer">
-<title>Over18 Proof: age, not your ID</title>
-<meta name="description" content="Prove you are old enough (21 for a bar, 18 for a game store) without showing a site your birthdate, ID or face. A zero-knowledge teaching demo, with its limits listed.">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/wilson.css">
-<link rel="stylesheet" href="css/app.css">
-<script type="module" src="js/app.js"></script>
-</head>
-<body class="w-article">
-
-<header class="hero">
-  <p class="kicker">Sundai Hack 154 · AI, Security and Privacy</p>
-  <h1>Over18 Proof</h1>
-  <p class="standfirst">Prove you are old enough without showing a site your birthdate, ID or face. The website picks the age (21 for the bar, 18 for the game store) and learns one fact: yes or no. This page shows you exactly what it received.</p>
-  <p class="demo-flag"><strong>Demo:</strong> made-up people and a public test key. Nothing you do here leaves your browser. <a href="#limits">Read the limits.</a></p>
-</header>
-
-<main class="flow">
-
-  <section class="panel" id="issuer" aria-labelledby="issuer-h">
-    <p class="step">Step 1 · The issuer</p>
-    <h2 id="issuer-h">Get a test credential</h2>
-    <p class="who">Issued by <strong>Demo DMV</strong>, a stand-in for a real issuer. It signs a birthdate once.</p>
-    <fieldset class="choices" id="people">
-      <legend>Pick a made-up person</legend>
-    </fieldset>
-    <div class="actions">
-      <button type="button" class="btn" id="get-credential" disabled>Get a test credential</button>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; font-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types lab-worker"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Sundai Hack 154 · AI, Security &amp; Privacy</title>
+    <meta
+      name="description"
+      content="Explore eleven ideas from Sundai Hack 154. Follow the illustrated explanations and run the browser experiments."
+    />
+    <link rel="icon" href="img/sun.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/wilson.css" />
+    <link rel="stylesheet" href="lab/style.css" />
+    <script type="module" src="lab/main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#idea">Skip to idea</a>
+    <header class="mast">
+      <div class="wrap">
+        <a class="logo" href="./"><img src="img/sun.svg" alt="" width="34" height="34" />Sundai Hack 154</a>
+        <span class="theme">AI, Security &amp; Privacy</span>
+        <nav aria-label="Related resources">
+          <a href="over18.html"
+            >Over18 Proof <svg class="icon"><use href="lab/art.svg#up" /></svg
+          ></a>
+          <a href="https://github.com/wilsonwu-ai/sundai-hack-154" aria-label="GitHub repository"
+            ><svg class="icon github"><use href="lab/art.svg#git" /></svg><span>GitHub</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <div class="wrap page">
+      <aside>
+        <div class="index">
+          <h2>Idea index <span id="total"></span></h2>
+          <nav id="ideas" aria-label="Hack 154 ideas"></nav>
+          <a class="event" href="https://sundai.club/events/boston/ai-security-privacy-hack-154?tab=ideas"
+            >Sundai event <svg class="icon"><use href="lab/art.svg#up" /></svg
+          ></a>
+        </div>
+        <label class="picker">Idea index<select id="picker" aria-label="Choose an idea"></select></label>
+      </aside>
+      <main id="idea" tabindex="-1">
+        <div class="heading">
+          <div class="copy">
+            <div class="meta">
+              <span id="position"></span><span class="divider"></span><span id="topic"></span>
+            </div>
+            <h1 id="title"></h1>
+            <div class="by">
+              <svg class="icon"><use href="lab/art.svg#person" /></svg>Idea by <strong id="author"></strong>
+            </div>
+          </div>
+          <div class="step">
+            <a id="prev" aria-label="Previous idea"
+              ><svg class="icon"><use href="lab/art.svg#left" /></svg
+            ></a>
+            <a id="next" aria-label="Next idea"
+              ><svg class="icon"><use href="lab/art.svg#right" /></svg
+            ></a>
+          </div>
+        </div>
+        <figure>
+          <div class="board" id="board">
+            <div class="tools">
+              <button id="motion" type="button">
+                <svg class="icon"><use href="lab/art.svg#pause" /></svg>
+              </button>
+              <button id="reset" type="button" title="Replay animation" aria-label="Replay animation">
+                <svg class="icon"><use href="lab/art.svg#replay" /></svg>
+              </button>
+            </div>
+            <svg id="scene" viewBox="0 0 900 260" role="img"></svg>
+            <div id="labels" aria-hidden="true"></div>
+          </div>
+          <figcaption>
+            <span
+              ><svg class="icon"><use href="lab/art.svg#bulb" /></svg> ELI5</span
+            >
+            <p id="simple"></p>
+          </figcaption>
+        </figure>
+        <div class="tabs" role="tablist" aria-label="Explore this idea">
+          <button id="overview" role="tab" aria-controls="story">
+            <svg class="icon"><use href="lab/art.svg#star" /></svg>STAR overview
+          </button>
+          <button id="try" role="tab" aria-controls="demo">
+            <svg class="icon"><use href="lab/art.svg#play" /></svg>Try demo
+          </button>
+          <button id="details" role="tab" aria-controls="notes">
+            <svg class="icon"><use href="lab/art.svg#code" /></svg>Build notes
+          </button>
+        </div>
+        <section id="story" role="tabpanel" tabindex="0" aria-labelledby="overview"></section>
+        <section id="demo" role="tabpanel" tabindex="0" aria-labelledby="try" hidden></section>
+        <section id="notes" role="tabpanel" tabindex="0" aria-labelledby="details" hidden></section>
+        <noscript
+          >Turn on JavaScript for the interactive exhibits.
+          <a href="https://github.com/wilsonwu-ai/sundai-hack-154">Read the project guide on GitHub.</a></noscript
+        >
+      </main>
     </div>
-    <div class="wallet" id="wallet" hidden>
-      <p class="wallet-title">Saved on this device</p>
-      <p class="wallet-line" id="wallet-line"></p>
-      <p class="fine">Stored in this browser's local database (IndexedDB). Only the proof step reads it.
-        <button type="button" class="link-btn" id="forget">Forget it</button></p>
-    </div>
-  </section>
-
-  <section class="panel" id="site" aria-labelledby="site-h">
-    <p class="step">Step 2 · The website</p>
-    <h2 id="site-h">A website asks: are you <span id="site-age">21</span> or older?</h2>
-    <fieldset class="choices" id="sites">
-      <legend>Pick the website</legend>
-      <label class="choice"><input type="radio" name="site" value="bar-tab.example" checked>
-        <span><strong>bar-tab.example</strong> · a bar · asks for 21 or older</span></label>
-      <label class="choice"><input type="radio" name="site" value="games.example">
-        <span><strong>games.example</strong> · a game store · asks for 18 or older</span></label>
-    </fieldset>
-    <dl class="facts">
-      <dt>Website</dt><dd id="site-domain">bar-tab.example</dd>
-      <dt>Rule</dt><dd id="site-rule">born on or before …</dd>
-      <dt>One-time number</dt><dd class="mono" id="site-nonce">…</dd>
-      <dt>Trusts</dt><dd id="site-issuer">…</dd>
-    </dl>
-    <p class="fine">The website picks the age, not you. A new one-time number is made for every check, so an old proof cannot be reused.</p>
-  </section>
-
-  <section class="panel" id="phone" aria-labelledby="phone-h">
-    <p class="step">Step 3 · Your phone</p>
-    <h2 id="phone-h">Make the proof on this device</h2>
-    <fieldset class="choices" id="system">
-      <legend>Proof system</legend>
-      <label class="choice"><input type="radio" name="system" value="groth16" checked>
-        <span><strong>Groth16, fast.</strong> <span id="size-groth16">4.8 MB</span> key, about 1.5 s on a laptop. One person made its setup, so in principle that person could forge proofs.</span></label>
-      <label class="choice"><input type="radio" name="system" value="plonk">
-        <span><strong>PLONK, no setup secret.</strong> <span id="size-plonk">72 MB</span> key, about 16 s on a laptop. Best on wifi.</span></label>
-    </fieldset>
-    <div class="actions">
-      <button type="button" class="btn btn-primary" id="prove" disabled>Prove I am 21 or older</button>
-    </div>
-    <p class="status" id="prove-status" role="status" aria-live="polite">Get a test credential first.</p>
-  </section>
-
-  <section class="panel" id="result" aria-labelledby="result-h">
-    <p class="step">Step 4 · The website checks</p>
-    <h2 id="result-h">What the website received</h2>
-    <div id="verdicts" aria-live="polite">
-      <p class="fine" id="result-empty">Nothing yet. Make a proof in step 3.</p>
-    </div>
-    <ul class="received" id="received" hidden></ul>
-    <p class="not-received" id="not-received" hidden><strong>Not received:</strong> birthdate, name, photo, ID number or the issuer's signature.</p>
-    <div class="actions replays" id="replays" hidden>
-      <button type="button" class="btn btn-secondary" id="replay-other">Try this proof on the other website</button>
-      <button type="button" class="btn btn-secondary" id="replay-same">Send it to the same website again</button>
-    </div>
-    <details id="raw-box" hidden>
-      <summary>Show the raw proof</summary>
-      <pre id="raw"></pre>
-    </details>
-  </section>
-
-</main>
-
-<article class="explain">
-  <h2 id="how">How it works</h2>
-  <ol>
-    <li><strong>Once:</strong> an issuer, such as a DMV or a bank, signs your birthdate. Your phone keeps the signed credential.</li>
-    <li><strong>Each visit:</strong> the website sends a challenge: its name, a one-time number, and a cutoff date: today minus the age it asks for (21 for the bar, 18 for the game store).</li>
-    <li><strong>On your phone:</strong> a zero-knowledge proof shows that the issuer signed a birthdate on or before the cutoff, for this website and this one-time number. The birthdate and the signature never leave the phone.</li>
-    <li><strong>The website</strong> checks the proof against its own challenge and the issuer key it trusts. It learns yes or no, and nothing else.</li>
-  </ol>
-  <p>The rules live in one small circuit, <a href="https://github.com/wilsonwu-ai/sundai-hack-154/blob/main/circuits/over18.circom">over18.circom</a>, built from audited <a href="https://github.com/iden3/circomlib">circomlib</a> parts: an EdDSA signature check, a Poseidon hash and a date comparison with range checks.</p>
-
-  <h2 id="wrong">When something goes wrong</h2>
-  <p>The Hack 154 kickoff talk asked every team to "show us what still works when it goes wrong." Here is what still holds for this demo, and what does not.</p>
-  <ul class="limits">
-    <li><strong>The website's records leak, even years later.</strong> It kept a proof, a cutoff date, a hash of its own name and a spent one-time number. None of it reveals your birthdate: a Groth16 proof (the default) carries no information about it, so even a future attacker with unlimited computing power cannot read it from the proof.</li>
-    <li><strong>The curve under the proofs breaks.</strong> Both proof systems here run on the BN254 curve, and on December 6, 2026 the <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">Ethereum Foundation</a> said BN254 "should now be treated as insecure". A break would let someone forge a proof without any credential, so a website could be fooled into a yes. Your birthdate would stay private, for the reason above.</li>
-    <li><strong>The issuer is hacked.</strong> The attacker learns birthdates the issuer already had, but not where anyone used them, because no website ever contacts the issuer. With the issuer's key, though, they could sign false birthdates until websites switch to a new key.</li>
-    <li><strong>Someone copies your proof.</strong> It is useless to them: each proof answers one website and one one-time number. Try the two buttons under step 4.</li>
-  </ul>
-
-  <h2 id="limits">What this demo does not do</h2>
-  <ul class="limits">
-    <li><strong>The issuer key is public.</strong> Anyone can make a credential for any birthdate. That is on purpose, so anyone can try it, and it is the biggest gap between this demo and a real age check.</li>
-    <li><strong>The curve is BN254,</strong> which the <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">Ethereum Foundation</a> now says to treat as insecure. A real age check should move to a stronger curve such as BLS12-381, and that also means a new credential format, because the signature and hash parts used here are built for BN254.</li>
-    <li><strong>The issuer still saw the birthdate.</strong> The website does not; the issuer did, once, when it signed.</li>
-    <li><strong>Credentials can be lent.</strong> A proof shows that someone holds a credential that meets the rule, not that the person holding the phone is that person.</li>
-    <li><strong>Groth16 needs trust in its setup.</strong> One person made it and cannot prove the secret was destroyed. The PLONK option needs no setup secret.</li>
-    <li><strong>The website here is a panel on this page.</strong> It shows what a real site would learn. Its memory of used one-time numbers lasts for this tab only.</li>
-    <li><strong>Not production grade.</strong> No audit, no real issuer, built in one day. It does not replace the <a href="https://ageverification.dev">EU age verification app</a>, <a href="https://github.com/longfellow-zk/longfellow-zk">Google's longfellow-zk</a> or <a href="https://github.com/selfxyz/self">Self</a>.</li>
-    <li><strong>The page's security policy is a meta tag,</strong> because GitHub Pages cannot send headers, so the two background workers run without one. Instead the files they load are pinned and hashed, below.</li>
-  </ul>
-
-  <h2 id="check">Check it yourself</h2>
-  <p>The circuit build and the PLONK key are reproducible: rebuild them from the repository and you get byte-identical files. The tests make real proofs and try every cheat we know (another website, a reused one-time number, a softer cutoff, a swapped birthdate, another issuer, a tampered proof, a wrapped-around number). Steps are in the <a href="https://github.com/wilsonwu-ai/sundai-hack-154#check-it-yourself">README</a>.</p>
-  <div class="actions">
-    <button type="button" class="btn btn-secondary" id="hash-files">Hash the files this page uses</button>
-  </div>
-  <ul class="hashes" id="hashes"></ul>
-</article>
-
-<footer class="foot">
-  <p>Built for <a href="https://www.sundai.club/events/boston/ai-security-privacy-hack-154">Sundai Hack 154</a> at MIT, 2026-12-13. Code: <a href="https://github.com/wilsonwu-ai/sundai-hack-154">github.com/wilsonwu-ai/sundai-hack-154</a> (GPL-3.0). Built on circom, circomlib and snarkjs by iden3, and the Hermez powers-of-tau ceremony.</p>
-</footer>
-
-</body>
+  </body>
 </html>
