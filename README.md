@@ -78,7 +78,7 @@ The surgeon who brought this idea to the hack described how that proof travels t
 
 Deleting names is not enough. HIPAA's de-identification rule lists "All elements of dates (except year) for dates directly related to an individual" among the identifiers to remove ([45 CFR 164.514(b)(2)(i)(C)](https://www.ecfr.gov/current/title-45/section-164.514)), and a case log is a list of surgery dates.
 
-**How the proof travels today.** Five hand-offs, and no signature a computer can check:
+**How the proof travels today.** Five steps, and no signature a computer can check:
 
 ![Flowchart of five steps. 1: The new hospital asks for a number, for example at least 50 cases in 24 months. 2: The old hospital pulls the cases, as a count or a list with dates and billing codes, each hospital in its own format. 3: The file travels by ordinary email or fax, through the surgeon and sometimes through a staffing agency. 4: Patient details are removed by hand, and nobody later can tell what was removed or changed. 5: The new hospital cannot check it, because there is no signature a computer can verify and only a phone call can confirm it.](docs/caselog/img/flow-today.png)
 

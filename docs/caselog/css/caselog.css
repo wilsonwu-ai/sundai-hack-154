@@ -182,3 +182,9 @@ fieldset.choices > legend { float: none; }
 /* The link down to the demo: small and navy. */
 .situation .jump { margin: 1em 0 0; font-size: 15px; }
 .situation .jump a { color: var(--d-navy); font-weight: 700; }
+
+/* The screenshots get the wider grid so the text inside them stays readable: each figure
+   shrinks to its widest image and sits in the middle, and its caption keeps reading width. */
+.situation > .evidence { grid-column: 1 / -1; }
+.evidence figure { width: fit-content; max-width: 100%; margin: 0 auto 22px; }
+.evidence figcaption { max-width: 66ch; }
