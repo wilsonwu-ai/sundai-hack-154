@@ -2,6 +2,11 @@
   "note": "SHA-256 of every file this site serves. Written by scripts/manifest.mjs.",
   "files": [
     {
+      "path": "LICENSE.txt",
+      "bytes": 1066,
+      "sha256": "1cefc1bb1db7862a34ab75663f513f4721479f39d86ce4b5ef89c9f92938d804"
+    },
+    {
       "path": "css/app.css",
       "bytes": 5412,
       "sha256": "23b988292a92ea17dc31a7de2ceb3af2bee09d4b73e00bd447c62473b3ecddd5"
@@ -23,8 +28,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 4936,
-      "sha256": "51de9cacd0faa3605b133853d1e7093345a535a98e8e255cb42b38bb781d36c4"
+      "bytes": 5204,
+      "sha256": "b8e592f63d6581241a5aea55514dd1bbb3b4ffcfe0401ee1e433643743a6f04b"
     },
     {
       "path": "issuer/credentials.json",
@@ -98,8 +103,8 @@
     },
     {
       "path": "lab/style.css",
-      "bytes": 16825,
-      "sha256": "0dcdcfd19a5ae7672f18620f59bf27dfa35423001d0df1c15d4dfc8dee92a845"
+      "bytes": 17035,
+      "sha256": "eef95466ecdfd96f8307a9c63e7be05faa18371fe5c3a093fa8752471ca295d0"
     },
     {
       "path": "lab/ui.js",
@@ -158,8 +163,8 @@
     },
     {
       "path": "over18.html",
-      "bytes": 11263,
-      "sha256": "a33712fd97fb09dde39328055fc937952b59a4cbc3ec39e8d0cbbd1870d3ea24"
+      "bytes": 11644,
+      "sha256": "f328d00a98b2ec2729a9a7c99a8a6bd47c0424bca0e4efe3d577dcceff3bdb10"
     },
     {
       "path": "vendor/COPYING-snarkjs.txt",

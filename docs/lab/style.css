@@ -79,6 +79,17 @@ button:disabled {
   outline: 3px solid var(--blue);
   outline-offset: 3px;
 }
+.license {
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--w-muted);
+}
+.license a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .skip {
   position: absolute;
   left: 8px;

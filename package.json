@@ -4,7 +4,7 @@
   "private": true,
   "description": "Interactive AI, security and privacy experiments and Over18 Proof from Sundai Hack 154.",
   "type": "module",
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "scripts": {
     "build:circuit": "bash scripts/build-circuit.sh",
     "issue": "node scripts/issue.mjs",

@@ -4,6 +4,8 @@
 
 Pick an idea to see an animated diagram and a plain-language explanation. **STAR overview** walks through the problem, goal, approach and observed result. **Try demo** runs the experiment. **Build notes** describes the assumptions and limits. You can bookmark any view, pause the graphics or move between ideas with the arrow buttons.
 
+The original project code and all eleven prototypes are available under the [MIT License](LICENSE). See [License](#license) for the separate Over18 distribution and third-party notices.
+
 ## The collection in STAR format
 
 | Stage | What happened |
@@ -282,8 +284,17 @@ To make your own Groth16 setup instead of trusting ours, run `bash scripts/groth
 | `docs/js/prover.worker.js`, `docs/js/verifier.worker.js` | proof and check, in background workers |
 | `docs/js/fields.js` | dates, cutoff, website hash and public values, shared by the page and the tests |
 
-## Credits and license
+## Over18 credits
 
 Built on [circom](https://github.com/iden3/circom), [circomlib](https://github.com/iden3/circomlib), [circomlibjs](https://github.com/iden3/circomlibjs) and [snarkjs](https://github.com/iden3/snarkjs) by iden3, the Hermez powers-of-tau ceremony, and [circomspect](https://github.com/trailofbits/circomspect) by Trail of Bits.
 
-GPL-3.0-only, because snarkjs, circomlib and circomlibjs are GPL-3.0. See `LICENSE`.
+## License
+
+Copyright © 2026 Wilson Wu. The [MIT License](LICENSE) covers the original source code, documentation and illustrations, including the eleven interactive prototypes and the native SQLite and Rust examples. Keep the copyright and permission notice with copies or substantial portions of this material.
+
+**Over18 Proof.** The original source is available separately under MIT. The combined [Over18 demo](docs/over18.html), including its bundled proof library and compiled circuit, is distributed under [GPL-3.0](docs/vendor/COPYING-snarkjs.txt). The eleven-idea explorer links to that separate page and does not load its proof libraries.
+
+- [Over18 browser source](docs/js/), [circuit](circuits/over18.circom), [build scripts](scripts/), [locked packages](package-lock.json) and [build instructions](#check-it-yourself).
+- GPL-3.0 dependency sources at the versions used here include [snarkjs 0.7.6](https://github.com/iden3/snarkjs/tree/9a8f1c0083d18b9b5e18f526cfd729e7259423be), [circomlib 2.0.5](https://github.com/iden3/circomlib/tree/cff5ab6288b55ef23602221694a6a38a0239dcc0) and [circomlibjs 0.1.7](https://github.com/iden3/circomlibjs/tree/4f094c5be05c1f0210924a3ab204d8fd8da69f49).
+
+**Third-party materials** retain their own terms. The explorer bundles [Microsoft SEAL](docs/lab/vendor/SEAL-LICENSE.txt), [node-seal](docs/lab/vendor/node-seal-LICENSE.txt), [noble-post-quantum](docs/lab/vendor/noble-post-quantum-LICENSE.txt) and [noble-hashes](docs/lab/vendor/noble-hashes-LICENSE.txt) under their respective MIT notices. [Public Sans](docs/lab/vendor/public-sans-LICENSE.txt) uses the SIL Open Font License 1.1.

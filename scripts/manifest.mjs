@@ -8,10 +8,12 @@
 // Run: node scripts/manifest.mjs   (after any change under docs/)
 
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 const ROOT = "docs";
+// Pages only serves docs/. Keep the site's MIT notice identical to the repository license.
+copyFileSync("LICENSE", join(ROOT, "LICENSE.txt"));
 const SKIP = new Set(["manifest.json", ".nojekyll"]);
 
 /** Every file under `dir`, depth first, skipping macOS folder metadata. */
