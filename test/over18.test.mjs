@@ -89,8 +89,9 @@ after(async () => {
   await globalThis.curve_bn128?.terminate();
 });
 
-test("the cutoff on the hack day is 2008-12-13, and Feb 29 maps to Feb 28", () => {
+test("the cutoffs on the hack day are 2008-12-13 (18+) and 2005-12-13 (21+), and Feb 29 maps to Feb 28", () => {
   assert.equal(CUTOFF, 20081213);
+  assert.equal(cutoffFor(HACK_DAY, 21), 20051213);
   assert.equal(cutoffFor(new Date(2028, 1, 29)), 20100228);
 });
 
@@ -181,6 +182,25 @@ for (const system of ["groth16", "plonk"]) {
     const { proof } = await prove(system, circuitInput(riley, { ...site, cutoff: overThirteen }));
     assert.equal(await siteAccepts(system, proof, { ...site, cutoff: overThirteen }), true);
     assert.equal(await siteAccepts(system, proof, site), false);
+  });
+
+  test(`[${system}] the bar asks for 21 or older: Alex gets through, Sam (18 today) cannot make a proof`, async () => {
+    const bar = { ...(await challenge("bar-tab.example")), cutoff: cutoffFor(HACK_DAY, 21) };
+    const alex = await issueCredential(person("alex"));
+    const { proof } = await prove(system, circuitInput(alex, bar));
+    assert.equal(await siteAccepts(system, proof, bar), true);
+    const sam = await issueCredential(person("sam"));
+    await assert.rejects(() => prove(system, circuitInput(sam, bar)));
+  });
+
+  test(`[${system}] an 18+ proof is refused where 21+ is required`, async () => {
+    const bar = { ...(await challenge("bar-tab.example")), cutoff: cutoffFor(HACK_DAY, 21) };
+    const sam = await issueCredential(person("sam"));
+    // Sam really is 18 today, so a proof against the 18+ cutoff works...
+    const { proof } = await prove(system, circuitInput(sam, { ...bar, cutoff: CUTOFF }));
+    assert.equal(await siteAccepts(system, proof, { ...bar, cutoff: CUTOFF }), true);
+    // ...but the bar checks against its own 21+ cutoff.
+    assert.equal(await siteAccepts(system, proof, bar), false);
   });
 
   test(`[${system}] the 32-bit range check blocks a wrapped-around birthdate`, async () => {

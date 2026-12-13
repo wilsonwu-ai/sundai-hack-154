@@ -18,8 +18,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 8693,
-      "sha256": "6bb7fb2aa9e2dc81aca461fdd911808ea90d57990956cb04b1ee19172cd4d301"
+      "bytes": 11257,
+      "sha256": "2f5595645ebdef505ce8b8c48b3aa52486c7ea5bfea9dc87eeceedc1c41204b2"
     },
     {
       "path": "issuer/credentials.json",
@@ -28,8 +28,8 @@
     },
     {
       "path": "js/app.js",
-      "bytes": 17792,
-      "sha256": "7a0eb2a58a320bdd07dba92a9563b5a2b8d223112023841325afa48f28e3983f"
+      "bytes": 20222,
+      "sha256": "844fd95fe19f82454845f6b9dd70462bd66a4d7edc55dc62a3821cd64969e7c5"
     },
     {
       "path": "js/fields.js",

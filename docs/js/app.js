@@ -2,7 +2,8 @@
 //
 // What this file is for: running the four-step demo on this page.
 //   Step 1  the issuer panel hands a made-up person's signed credential to this browser
-//   Step 2  the website panel shows its challenge (domain, cutoff date, one-time number)
+//   Step 2  the visitor picks a website (a 21+ bar or an 18+ game store), and the website
+//           panel shows its challenge (domain, cutoff date, one-time number)
 //   Step 3  the phone panel makes a zero-knowledge proof in a background worker
 //   Step 4  the website panel checks the proof in its own worker and shows what it received
 //
@@ -17,8 +18,24 @@
 import { cutoffFor, domainToField, expectedPublicSignals, randomNonce } from "./fields.js";
 import { TRUSTED_ISSUER } from "./issuer-key.js";
 
-const SITE_DOMAIN = "bar-tab.example";
-const OTHER_DOMAIN = "games.example";
+/**
+ * The two made-up websites and the minimum age each one asks for. The website picks the
+ * age, not the visitor: the same credential can prove 21 or older to the bar and 18 or older
+ * to the game store, and each proof says yes to that one website's rule only.
+ */
+const SITES = {
+  "bar-tab.example": { minAge: 21, what: "a bar" },
+  "games.example": { minAge: 18, what: "a game store" },
+};
+const DEFAULT_SITE = "bar-tab.example";
+
+/** The demo website that is not `domain`: where the "try this proof" button sends a proof. */
+const otherSite = (domain) => Object.keys(SITES).find((d) => d !== domain);
+
+/** A fresh challenge from `domain`: its own cutoff for today and a new one-time number. */
+function freshChallenge(domain) {
+  return { domain, cutoff: cutoffFor(new Date(), SITES[domain].minAge), nonce: randomNonce().toString() };
+}
 
 // ---------- small helpers ----------
 
@@ -110,6 +127,7 @@ const state = {
   issuerDoc: null,   // issuer/credentials.json: the demo issuer and its test credentials
   credential: null,  // the credential saved in this browser's wallet
   lastPacket: null,  // the last proof the phone sent: {system, proof, publicSignals}
+  lastMadeFor: null, // the website that proof answered; kept on this device for the replay buttons
 };
 
 // ---------- step 1: the wallet, kept in IndexedDB ----------
@@ -215,19 +233,24 @@ function saveSite() {
   } catch { /* storage off: the memory lasts until the page closes */ }
 }
 
-/** Makes a fresh challenge: today's cutoff and a new one-time number. */
-function newChallenge() {
-  site.challenge = { domain: SITE_DOMAIN, cutoff: cutoffFor(new Date()), nonce: randomNonce().toString() };
+/** Makes a fresh challenge for `domain` (by default the website on screen) and shows it. */
+function newChallenge(domain = site.challenge?.domain ?? DEFAULT_SITE) {
+  site.challenge = freshChallenge(domain);
   saveSite();
   renderChallenge();
 }
 
+/** Shows the current website's challenge, the age it asks for, and the matching button text. */
 function renderChallenge() {
   const c = site.challenge;
-  $("site-domain").textContent = c.domain;
-  $("site-rule").textContent = `born on or before ${numberToDate(c.cutoff)} (today minus 18 years)`;
+  const { minAge, what } = SITES[c.domain];
+  $("site-age").textContent = String(minAge);
+  $("site-domain").textContent = `${c.domain} (${what})`;
+  $("site-rule").textContent = `${minAge} or older: born on or before ${numberToDate(c.cutoff)} (today minus ${minAge} years)`;
   $("site-nonce").textContent = shortHex(c.nonce);
   $("site-issuer").textContent = `${TRUSTED_ISSUER.name}, key ${shortHex(TRUSTED_ISSUER.Ax)}`;
+  $("prove").textContent = `Prove I am ${minAge} or older`;
+  for (const input of document.querySelectorAll('input[name="site"]')) input.checked = input.value === c.domain;
 }
 
 // ---------- step 3: the phone makes the proof ----------
@@ -263,7 +286,7 @@ async function onProve() {
   if (!reply.ok) {
     // An unmet rule makes the circuit unsatisfiable: snarkjs reports a failed assert.
     if (/assert|template|constraint/i.test(reply.error)) {
-      setStatus(`No proof is possible: ${cred.name}'s credential does not meet the rule (born on or before ${numberToDate(challenge.cutoff)}). Nothing was sent to the website.`, true);
+      setStatus(`No proof is possible: ${cred.name}'s credential does not meet ${challenge.domain}'s rule (${SITES[challenge.domain].minAge} or older: born on or before ${numberToDate(challenge.cutoff)}). Nothing was sent to the website.`, true);
     } else {
       setStatus(`The proof could not be made: ${reply.error}`, true);
     }
@@ -271,7 +294,8 @@ async function onProve() {
   }
   setStatus(`Proof made in ${(reply.ms / 1000).toFixed(1)} s on this device, then sent to ${challenge.domain}.`);
   state.lastPacket = { system, proof: reply.proof, publicSignals: reply.publicSignals };
-  await deliver(state.lastPacket, SITE_DOMAIN, "first");
+  state.lastMadeFor = challenge.domain;
+  await deliver(state.lastPacket, challenge.domain, "first");
 }
 
 // ---------- step 4: the website checks ----------
@@ -283,35 +307,39 @@ async function onProve() {
  * which has its own challenge).
  */
 async function deliver(packet, domain, attempt) {
-  const isMainSite = domain === SITE_DOMAIN;
-  const challenge = isMainSite
-    ? site.challenge
-    : { domain, cutoff: cutoffFor(new Date()), nonce: randomNonce().toString() };
+  // The website on screen answers with its current challenge. Any other website has never
+  // talked to this visitor, so it makes a fresh challenge with its own age rule.
+  const isCurrent = domain === site.challenge.domain;
+  const challenge = isCurrent ? site.challenge : freshChallenge(domain);
   const domainField = (await domainToField(domain)).toString();
   const expected = expectedPublicSignals({
     issuer: TRUSTED_ISSUER, cutoff: challenge.cutoff, domainField, nonce: challenge.nonce,
   });
 
-  const reasons = explain(packet.publicSignals, expected, isMainSite);
+  const reasons = explain(packet.publicSignals, expected, domain === state.lastMadeFor);
   const result = await verify({ system: packet.system, proof: packet.proof, expectedSignals: expected });
   const accepted = result.valid === true && !site.used.has(challenge.nonce);
 
-  if (accepted && isMainSite) {
+  if (accepted && isCurrent) {
     site.used.add(challenge.nonce); // this one-time number is now spent
-    newChallenge(); // and the next check gets a fresh one
+    newChallenge(domain); // and the next check gets a fresh one
   }
   renderVerdict({ accepted, reasons, domain, system: packet.system, ms: result.ms, attempt });
   if (attempt === "first") renderReceived(packet);
 }
 
-/** Plain-language reasons a proof does not fit a website's challenge. Never used to accept. */
-function explain(sent = [], expected, isMainSite) {
+/**
+ * Plain-language reasons a proof does not fit a website's challenge. Never used to accept.
+ * `sameSite` is true when the proof goes back to the website it was made for: only that
+ * website remembers which one-time numbers it has already spent.
+ */
+function explain(sent = [], expected, sameSite) {
   const reasons = [];
   if (sent[3] !== expected[3]) reasons.push("It was made for a different website.");
-  if (isMainSite && site.used.has(sent[4])) reasons.push("Its one-time number was already used, so this is a replay.");
+  if (sameSite && site.used.has(sent[4])) reasons.push("Its one-time number was already used, so this is a replay.");
   else if (sent[4] !== expected[4]) reasons.push("It does not answer the one-time number this website sent.");
   if (sent[0] !== expected[0] || sent[1] !== expected[1]) reasons.push("It names an issuer this website does not trust.");
-  if (sent[2] !== expected[2]) reasons.push("It uses a different cutoff date.");
+  if (sent[2] !== expected[2]) reasons.push("It proves a different age rule (another cutoff date).");
   return reasons;
 }
 
@@ -321,7 +349,7 @@ function renderVerdict({ accepted, reasons, domain, system, ms, attempt }) {
   const label = system === "plonk" ? "PLONK" : "Groth16";
   const prefix = attempt === "again" ? `${domain}, sent again` : domain;
   const box = el("div", { cls: `verdict ${accepted ? "ok" : "bad"}` }, [
-    el("p", { cls: "headline", text: accepted ? `${prefix}: over 18, yes` : `${prefix}: rejected` }),
+    el("p", { cls: "headline", text: accepted ? `${prefix}: ${SITES[domain].minAge} or older, yes` : `${prefix}: rejected` }),
   ]);
   if (!accepted) {
     const list = el("ul");
@@ -332,6 +360,10 @@ function renderVerdict({ accepted, reasons, domain, system, ms, attempt }) {
   box.append(el("p", { cls: "meta", text: `Checked with ${label} in ${Math.round(ms)} ms.` }));
   $("verdicts").prepend(box);
   $("replays").hidden = !state.lastPacket;
+  if (state.lastMadeFor) {
+    $("replay-other").textContent = `Try this proof on ${otherSite(state.lastMadeFor)}`;
+    $("replay-same").textContent = `Send it to ${state.lastMadeFor} again`;
+  }
 }
 
 /** Lists exactly what the website received, and shows the raw proof. */
@@ -400,10 +432,15 @@ async function init() {
   }
   renderPeople();
 
-  // Reuse this tab's challenge unless it is from another day or already used.
+  // Reuse this tab's challenge unless it names an unknown website, is from another day,
+  // or was already used.
   const c = site.challenge;
-  if (!c || c.cutoff !== cutoffFor(new Date()) || site.used.has(c.nonce)) newChallenge();
-  else renderChallenge();
+  const known = Boolean(c && SITES[c.domain]);
+  if (!known || c.cutoff !== cutoffFor(new Date(), SITES[c.domain].minAge) || site.used.has(c.nonce)) {
+    newChallenge(known ? c.domain : DEFAULT_SITE);
+  } else {
+    renderChallenge();
+  }
 
   state.credential = await walletLoad();
   renderWallet();
@@ -415,8 +452,12 @@ async function init() {
     renderWallet();
   });
   $("prove").addEventListener("click", onProve);
-  $("replay-other").addEventListener("click", () => state.lastPacket && deliver(state.lastPacket, OTHER_DOMAIN, "other"));
-  $("replay-same").addEventListener("click", () => state.lastPacket && deliver(state.lastPacket, SITE_DOMAIN, "again"));
+  $("replay-other").addEventListener("click", () => state.lastPacket && deliver(state.lastPacket, otherSite(state.lastMadeFor), "other"));
+  $("replay-same").addEventListener("click", () => state.lastPacket && deliver(state.lastPacket, state.lastMadeFor, "again"));
+  // Switching websites starts a new check with that website's own age rule.
+  for (const input of document.querySelectorAll('input[name="site"]')) {
+    input.addEventListener("change", () => { if (input.checked) newChallenge(input.value); });
+  }
   $("hash-files").addEventListener("click", onHashFiles);
 
   // Warm the browser cache with the fast option's files, so the first proof starts sooner.

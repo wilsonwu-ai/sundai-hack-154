@@ -1,6 +1,8 @@
 # Over18 Proof
 
-Prove you are over 18 without showing a website your birthdate, your ID or your face.
+Prove you are old enough without showing a website your birthdate, your ID or your face. The website picks the age (21 for a bar, 18 for a game store) and learns one fact: yes or no.
+
+*I want to be able to* prove I am old enough *without having to trust* the website *with* my birthdate. (The fill-in sentence is from the Hack 154 kickoff talk.)
 
 **Live demo:** https://wilsonwu-ai.github.io/sundai-hack-154/
 
@@ -15,12 +17,12 @@ More websites now ask for a face scan or an ID upload to check age, and those up
 - Age checks and ID uploads were the second-largest security topic on Hacker News in our research pull: 20,084 points over 40 stories. The most-argued one was [Discord's face scan or ID rule](https://news.ycombinator.com/item?id=46945663), with 2,046 points and 2,041 comments.
 - A VPN vendor's report, [summarised by Security Affairs](https://securityaffairs.com/197855/reports/88-id-verification-breaches-show-the-cost-of-collecting-identity-data.html), counts 88 ID-verification breaches since 2011. In 41 of them, ID scans or selfies leaked.
 
-A website that sells to adults needs one fact: is this person over 18? This demo shows a check that sends that one fact and nothing else.
+A website that sells to adults needs one fact: is this person old enough (18, or 21 for a bar)? This demo shows a check that sends that one fact and nothing else.
 
 ## How it works
 
 1. **Once:** an issuer (in real life a DMV or a bank) signs your birthdate. Your phone keeps the signed credential. In the demo, "Demo DMV" has already signed four made-up people.
-2. **Each visit:** the website sends a challenge: its own name, a one-time number, and a cutoff date (today minus 18 years).
+2. **Each visit:** the website sends a challenge: its own name, a one-time number, and a cutoff date: today minus the age it asks for (21 for the bar, 18 for the game store).
 3. **On your phone:** a zero-knowledge proof shows that the issuer signed a birthdate on or before the cutoff, for this website and this one-time number. The birthdate and the signature never leave the phone.
 4. **The website** checks the proof against its own challenge and the issuer key it trusts. It learns yes or no.
 
@@ -36,11 +38,49 @@ The page shows the raw proof, so anyone can see exactly what was sent.
 
 ## What the demo lets you try
 
-- **Alex** (born 1998) proves "over 18". The website says yes.
-- **Sam** turns 18 on 2026-12-13, the day of the hack. The proof works from that day on.
-- **Jordan** turns 18 one day later, so no proof is possible yet.
+- **Pick the website.** bar-tab.example asks for 21 or older; games.example asks for 18 or older. The same credential works for both, and each proof answers only its own website's rule.
+- **Alex** (born 1998) proves 21+ to the bar and 18+ to the game store.
+- **Sam** turns 18 on 2026-12-13, the day of the hack. The game store says yes; for the bar, no proof is possible.
+- **Jordan** turns 18 one day later, so no proof is possible yet for either website.
 - **Riley** is 14. No proof is possible, and nothing is sent.
-- **Replay a proof** on another website, or send it to the same website twice. Both are rejected, and the page says why.
+- **Replay a proof** on the other website, or send it to the same website twice. Both are rejected, and the page says why.
+
+## Threat model
+
+Written with the questions from the Hack 154 kickoff talk: who is in the system, whom do you have to trust, and what still holds when something goes wrong.
+
+**System model.** Three parties. The issuer signs a birthdate once. Your browser (the wallet) keeps the credential and makes proofs. The website sends a challenge and checks the proof. There is no line from the website to the issuer: the website never contacts it, so the issuer never learns where a credential is used.
+
+**Whom you have to trust**
+
+| Part | Trusted with | If it fails |
+|---|---|---|
+| The issuer | your birthdate, and its own signing key | it can sign false birthdates; it still cannot see where you use them |
+| BN254 and the proof system | the website's yes | proofs can be forged (see [The BN254 warning](#the-bn254-warning)) |
+| The Groth16 setup (one person) | the website's yes | that person could forge proofs; PLONK has no setup secret |
+| This page's code | everything on your device | check it against `docs/manifest.json` (see [Check it yourself](#check-it-yourself)) |
+| The website | nothing about you | it learns yes or no, for its own rule |
+
+**Goals.** Keep the birthdate confidential. Keep the yes honest: no proof without a real credential that meets the rule. Keep visits unlinkable: two websites comparing records cannot tell from the proofs whether the same person visited both, because every proof is made fresh. (Tracking by IP address or cookies is a separate problem.)
+
+**When something goes wrong**
+
+| Even if | This still holds | This breaks |
+|---|---|---|
+| The website's records leak, years later | Your birthdate stays private: a Groth16 proof carries no information about it, even for an attacker with unlimited computing power | Nothing new |
+| BN254 is broken | Your birthdate stays private, for the same reason | Someone could forge a proof without a credential, so a website could be fooled into a yes |
+| The issuer is hacked | Where you used your credential stays private: no website contacts the issuer | The attacker can sign false birthdates until websites switch to a new key |
+| Someone copies your proof | It is useless to them: one website, one one-time number | Nothing |
+
+## The BN254 warning
+
+On December 6, 2026, the Ethereum Foundation [wrote](https://blog.ethereum.org/2026/12/06/bn254-security-warning) that BN254 "should now be treated as insecure, including against classical, non-quantum attackers." It was on the Hack 154 kickoff slides.
+
+Both proof systems in this demo (Groth16 and PLONK, through circom and snarkjs) run on BN254, and the EdDSA signature and Poseidon hash from circomlib are built for its number field.
+
+- **What a break would mean here:** someone could make a valid-looking proof without any credential, so a website could be fooled into a yes.
+- **What it would not mean:** a Groth16 proof (the default) carries no information about the birthdate, so stored proofs stay private.
+- **The way out:** move to a stronger curve such as BLS12-381. circom can compile for it (`--prime bls12381`) and snarkjs can prove on it, but the signature and hash parts used here would need versions built for that curve's field, which changes the credential format. That is more than a hack day allows safely, so this demo stays on BN254 and says so.
 
 ## Security design
 
@@ -93,10 +133,12 @@ One small circuit holds every rule. It uses audited [circomlib](https://github.c
 | A signed credential with a different birthdate swapped in | no proof possible |
 | A credential from an attacker's own issuer key | rejected by the website |
 | A softer cutoff chosen by the phone | rejected by the website |
+| The bar asks for 21 or older: Alex proves it; Sam, who turns 18 that day, cannot make a proof | accepted; no proof possible |
+| Sam's 18+ proof sent where 21+ is required | rejected by the website |
 | A birthdate that wraps around the field (`p - 1`) | blocked by the range check |
-| The cutoff is today minus 18 years; on Feb 29 it is Feb 28 of that earlier year | checked |
+| The cutoff is today minus 18 years (21 for the bar); on Feb 29 it is Feb 28 of that earlier year | checked |
 
-The first five run for both Groth16 and PLONK. Last run: 15 of 15 tests passed (41 s).
+The first five run for both Groth16 and PLONK. Last run: 17 of 17 tests passed (45 s).
 
 Speed on an Apple silicon laptop, one thread: Groth16 proves in about 1.5 s and PLONK in about 16 s. Checking a proof takes well under a second.
 
@@ -113,8 +155,9 @@ Both use the public Hermez powers-of-tau file (`powersOfTau28_hez_final_15.ptau`
 ## Limits
 
 - **The issuer key is public.** Anyone can make a credential for any birthdate. That is on purpose, so anyone can try the demo, and it is the biggest gap between this demo and a real age check.
+- **The curve is BN254,** which the Ethereum Foundation now says to treat as insecure. See [The BN254 warning](#the-bn254-warning).
 - **The issuer still saw the birthdate,** once, when it signed. The website never does.
-- **Credentials can be lent.** A proof shows that someone holds an over-18 credential, not that the person holding the phone is that person.
+- **Credentials can be lent.** A proof shows that someone holds a credential that meets the rule, not that the person holding the phone is that person.
 - **Groth16 needs trust in its setup** (see above). PLONK does not.
 - **The website is a panel on the page.** It shows what a real site would learn. Its memory of used one-time numbers lasts for one browser tab.
 - **No revocation:** a stolen or wrongly issued credential cannot be cancelled.
