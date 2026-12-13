@@ -335,7 +335,7 @@ test("every caselog file in manifest.json matches what is on disk (rerun scripts
     const data = readFileSync(`docs/${f.path}`);
     assert.equal(createHash("sha256").update(data).digest("hex"), f.sha256, f.path);
   }
-  for (const needed of ["css/wilson.css", "css/app.css", "img/favicon.svg", "vendor/snarkjs.min.js"]) {
+  for (const needed of ["css/dubbs.css", "fonts/libre-franklin/libre-franklin-400.woff2", "fonts/libre-franklin/libre-franklin-700.woff2", "css/app.css", "img/favicon.svg", "vendor/snarkjs.min.js"]) {
     assert.ok(manifest.files.some((f) => f.path === needed), needed);
   }
   assert.ok(existsSync("docs/caselog/css/caselog.css"));

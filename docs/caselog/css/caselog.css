@@ -1,42 +1,48 @@
 /* caselog.css
    What this file is for: the parts of the Case Count Proof page that Over18's app.css does
    not cover: the 24-month bar strips, the legend, and a few text blocks. Colors come only
-   from the brand tokens in ../../css/wilson.css, so light and dark mode both work.
-   Contrast was computed in code (WCAG 2.x): bars on the shaded band and on the card are at
-   least 3:1 in light and dark mode, and text pairs are above 4.5:1. In-window bars are
-   filled and out-of-window bars are outlined, so the difference never rests on color alone. */
+   from the Dubbs tokens in ../../css/dubbs.css: navy for the main series, gray for
+   de-emphasis and #CED3D8 (--d-rule) for hairlines. There is no dark mode.
+   In-window bars are filled navy and out-of-window bars are outlined, so the difference
+   never rests on color alone. The window itself is a white band with a hairline outline. */
 
 /* The strips. The SVG scales to its card; positions and heights are plain attributes. */
 .hospital { margin: 12px 0 18px; }
 .hospital-name { margin: 0 0 4px; font-size: 16px; }
 .strip { display: block; width: 100%; height: auto; max-height: 96px; }
-.strip .band { fill: var(--w-accent-tint); }
-.strip .bar.in { fill: var(--w-d1); }
-.strip .bar.out { fill: var(--w-surface); stroke: var(--w-d0); stroke-width: 1.5; }
-.strip .base { stroke: var(--w-line-strong); stroke-width: 1; }
-.axis { display: flex; justify-content: space-between; margin: 2px 0 0; font-size: 13px; color: var(--w-muted); }
+/* The window: white with a thin outline (the stroke keeps its width when the SVG scales). */
+.strip .band { fill: var(--d-white); stroke: var(--d-rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+/* Months inside the window: solid navy. */
+.strip .bar.in { fill: var(--d-navy); }
+/* Months outside the window: white with a gray outline. */
+.strip .bar.out { fill: var(--d-white); stroke: var(--d-gray); stroke-width: 1.5; }
+/* The baseline under the bars. */
+.strip .base { stroke: var(--d-rule); stroke-width: 1; }
+.axis { display: flex; justify-content: space-between; margin: 2px 0 0; font-size: 13px; color: var(--d-gray); }
 
-/* The legend under the strips. */
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--w-muted); }
+/* The legend under the strips. Each swatch copies how its bar is drawn. */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--d-gray); }
 .legend li { display: flex; align-items: center; gap: 6px; }
-.swatch { display: inline-block; width: 14px; height: 14px; flex: none; border-radius: 2px; }
-.swatch.in { background: var(--w-d1); }
-.swatch.out { background: var(--w-surface); border: 1.5px solid var(--w-d0); }
-.swatch.band { background: var(--w-accent-tint); border: 1px solid var(--w-line-strong); }
+.swatch { display: inline-block; width: 14px; height: 14px; flex: none; border-radius: 0; }
+.swatch.in { background: var(--d-navy); }
+.swatch.out { background: var(--d-white); border: 1.5px solid var(--d-gray); }
+.swatch.band { background: var(--d-white); border: 1px solid var(--d-rule); }
 
-/* The demo banner and the kickoff sentence in the hero. */
+/* The demo banner: white, a hairline box and a thin black rule on the left. It is a
+   notice, not a warning, so it takes no warning color. The kickoff sentence in the hero
+   has a thin navy rule on the left. */
 .demo-banner {
   margin: 14px 0 0; padding: 10px 14px; font-size: 15px;
-  background: var(--w-caution-tint); color: var(--w-ink);
-  border-left: 5px solid var(--w-caution); border-radius: 6px;
+  background: var(--d-white); color: var(--d-black);
+  border: 1px solid var(--d-rule); border-left: 2px solid var(--d-black); border-radius: 0;
 }
 .demo-banner p { margin: 0; }
-.fill-in { margin: 14px 0 0; padding: 0 0 0 14px; border-left: 3px solid var(--w-accent); font-size: 16px; color: var(--w-ink); }
+.fill-in { margin: 14px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--d-navy); font-size: 16px; color: var(--d-black); }
 
-/* Quotes in "Why this exists". */
-.explain blockquote { margin: 10px 0; padding: 4px 0 4px 14px; border-left: 3px solid var(--w-line-strong); color: var(--w-ink); }
+/* Quotes in "Why this exists": a thin navy rule on the left, black text, gray source line. */
+.explain blockquote { margin: 10px 0; padding: 4px 0 4px 14px; border-left: 2px solid var(--d-navy); color: var(--d-black); font-size: 1em; }
 .explain blockquote p { margin: 0 0 4px; }
-.explain blockquote cite { font-style: normal; font-size: 15px; color: var(--w-muted); }
+.explain blockquote cite { font-style: normal; font-size: 15px; color: var(--d-gray); }
 
 /* Steps 3 and 4 hold fieldsets whose first child is a legend built by the script. */
 fieldset.choices > legend { float: none; }

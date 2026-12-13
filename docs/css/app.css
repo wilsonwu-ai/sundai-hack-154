@@ -1,8 +1,11 @@
 /* app.css
-   What this file is for: the layout of the four-step demo. Colors and type come from the
-   brand tokens in wilson.css (--w-*), so light and dark mode both work.
-   Status colors (green, red) always come with a word ("Over 18: yes", "Rejected"),
-   never color alone. */
+   What this file is for: the layout of the four-step demo, shared by Over18 Proof and
+   Case Count Proof. Colors and type come from the Dubbs tokens in dubbs.css: white
+   backgrounds, navy for titles and small controls, black body text, gray labels and
+   hairline rules. There is no dark mode and no shaded panel.
+   Status never rests on color. An accepted result is a small navy tag with a check mark
+   and a rejected one is a white tag with a black border and a cross; the headline words
+   ("accepted", "rejected", "yes") say the same thing in grayscale. */
 
 /* The hidden attribute must win over the display rules below (for example .actions is flex). */
 [hidden] { display: none !important; }
@@ -22,90 +25,115 @@
 .hero, .explain, .foot { max-width: 66ch; margin: 0 auto; padding: 0 20px; }
 .hero { padding-top: 48px; padding-bottom: 8px; }
 .w-article .hero h1 { margin-top: .2em; }
-.demo-flag { font-size: 15px; color: var(--w-muted); }
+.demo-flag { font-size: 15px; color: var(--d-gray); }
 .explain { padding-top: 24px; padding-bottom: 32px; }
-.foot { padding-bottom: 56px; font-size: 15px; color: var(--w-muted); border-top: 1px solid var(--w-line); padding-top: 16px; }
+.foot { padding-bottom: 56px; font-size: 15px; color: var(--d-gray); border-top: 1px solid var(--d-rule); padding-top: 16px; }
 
-/* One panel per step. */
+/* One panel per step: white with a hairline rule, square corners, no fill. */
 .panel {
-  background: var(--w-surface);
-  border: 1px solid var(--w-line);
-  border-radius: 12px;
+  background: var(--d-white);
+  border: 1px solid var(--d-rule);
+  border-radius: 0;
   padding: 18px 20px 20px;
   min-width: 0; /* lets long numbers wrap inside grid cells */
 }
 .w-article .panel h2 { font-size: 24px; margin: .2em 0 .5em; }
-.step { margin: 0; font: 700 13px/1.3 var(--w-font); letter-spacing: .12em; text-transform: uppercase; color: var(--w-accent); }
-.who, .fine { font-size: 15px; line-height: 1.5; color: var(--w-muted); }
+.step { margin: 0; font: 700 13px/1.3 var(--d-font); letter-spacing: .08em; text-transform: uppercase; color: var(--d-gray); }
+.who, .fine { font-size: 15px; line-height: 1.5; color: var(--d-gray); }
 .fine { margin: .6em 0 0; }
 
-/* Radio lists: big tap targets for phones. */
+/* Radio lists: big tap targets for phones. A chosen option gets a navy border (the radio
+   dot also shows it), so the choice never depends on a fill. */
 .choices { border: 0; margin: 0 0 12px; padding: 0; }
-.choices legend { font-weight: 500; font-size: 15px; color: var(--w-muted); margin-bottom: 6px; padding: 0; }
+.choices legend { font-weight: 400; font-size: 15px; color: var(--d-gray); margin-bottom: 6px; padding: 0; }
 .choice {
   display: flex; gap: 10px; align-items: flex-start;
   padding: 10px 12px; margin: 6px 0;
-  border: 1px solid var(--w-line-strong); border-radius: 8px;
+  border: 1px solid var(--d-rule); border-radius: 2px;
   font-size: 16px; line-height: 1.45; cursor: pointer;
 }
-.choice input { margin-top: .3em; accent-color: var(--w-navy); flex: none; }
-.choice:has(input:checked) { border-color: var(--w-navy); background: var(--w-navy-tint); }
-.choice .age { color: var(--w-muted); }
+.choice input { margin-top: .3em; accent-color: var(--d-navy); flex: none; }
+.choice:has(input:checked) { border-color: var(--d-navy); }
+.choice .age { color: var(--d-gray); }
 
-/* Buttons. */
+/* Buttons. The main button is a small navy-filled control with white text. The second
+   kind is white with a gray border and navy text. A disabled button turns gray and white
+   so it reads as off without any opacity trick. */
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
 .btn {
-  font: 600 16px/1.2 var(--w-font);
+  font: 700 16px/1.2 var(--d-font);
   min-height: 48px; padding: 12px 18px;
-  border-radius: 8px; border: 2px solid var(--w-navy-fill);
-  background: var(--w-navy-fill); color: #FFFFFF;
+  border-radius: 2px; border: 1px solid var(--d-navy);
+  background: var(--d-navy); color: var(--d-white);
   cursor: pointer;
 }
-.btn-primary { border-color: var(--w-accent); background: var(--w-accent); }
-.btn-secondary { background: transparent; color: var(--w-navy); border-color: var(--w-line-strong); }
-.btn:disabled { opacity: .45; cursor: not-allowed; }
-.link-btn { font: inherit; color: var(--w-navy); background: none; border: 0; padding: 0; text-decoration: underline; text-decoration-color: var(--w-accent); cursor: pointer; }
+.btn-primary { border-color: var(--d-navy); background: var(--d-navy); }
+.btn-secondary { background: var(--d-white); color: var(--d-navy); border-color: var(--d-gray); }
+.btn:disabled { background: var(--d-white); color: var(--d-gray); border-color: var(--d-rule); cursor: not-allowed; }
+.link-btn { font: inherit; color: var(--d-navy); background: none; border: 0; padding: 0; text-decoration: underline; text-decoration-color: var(--d-navy); cursor: pointer; }
 
-/* The stored credential. */
-.wallet { margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: var(--w-navy-tint); }
-.wallet-title { margin: 0; font: 700 13px/1.3 var(--w-font); letter-spacing: .08em; text-transform: uppercase; color: var(--w-navy); }
+/* The stored credential: white, a hairline rule and a thin navy rule on the left. */
+.wallet { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--d-rule); border-left: 2px solid var(--d-navy); border-radius: 0; background: var(--d-white); }
+.wallet-title { margin: 0; font: 700 13px/1.3 var(--d-font); letter-spacing: .08em; text-transform: uppercase; color: var(--d-navy); }
 .wallet-line { margin: .3em 0 0; font-size: 16px; }
 
 /* Key-value facts for the website's challenge. */
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; font-size: 16px; }
-.facts dt { color: var(--w-muted); }
+.facts dt { color: var(--d-gray); }
 .facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.mono, .received code, .hashes code { font-family: var(--w-mono); font-size: 14px; }
+.mono, .received code, .hashes code { font-family: var(--d-mono); font-size: 14px; }
 
-.status { font-size: 16px; margin: .6em 0 0; min-height: 1.5em; }
-.status.bad { color: var(--w-negative); }
+/* The line under the Prove button. Waiting or info text is plain gray. A problem (the
+   script adds the class "bad") is black and bold with a cross before it, so it reads
+   without color. The second content value is the empty alt text, so a screen reader
+   does not read the symbol aloud; the first is the fallback for older browsers. */
+.status { font-size: 16px; margin: .6em 0 0; min-height: 1.5em; color: var(--d-gray); }
+.status.bad { color: var(--d-black); font-weight: 700; }
+.status.bad::before { content: "\2715\00a0"; content: "\2715\00a0" / ""; }
 
-/* Verdicts: a word first, then color. */
-.verdict { border-radius: 8px; padding: 12px 14px; margin: 0 0 10px; border-left: 5px solid; }
+/* Verdicts: a white block with a rule on top and no fill. The headline words say the
+   result. A small tag before them repeats it with a symbol: accepted is navy-filled with
+   a white check mark, rejected (or no proof) is white with a 1px black border and a
+   cross. The ::before content is symbol only, so no copy is added to the page. */
+.verdict { background: var(--d-white); border-radius: 0; padding: 12px 0 4px; margin: 0 0 10px; border-top: 1px solid var(--d-black); }
+.verdict.ok { border-top: 2px solid var(--d-navy); }
 .verdict p { margin: 0; }
-.verdict .headline { font-weight: 700; font-size: 18px; }
+.verdict .headline { font-weight: 700; font-size: 18px; color: var(--d-black); }
+.verdict.ok .headline { color: var(--d-navy); }
+.verdict .headline::before {
+  display: inline-block; min-width: 1.6em; margin-right: .5em; padding: 0 .35em;
+  font-size: .8em; line-height: 1.6; text-align: center; vertical-align: .08em;
+  border: 1px solid var(--d-black); border-radius: 2px;
+  background: var(--d-white); color: var(--d-black);
+  content: "\2715"; content: "\2715" / "";
+}
+.verdict.ok .headline::before {
+  border-color: var(--d-navy); background: var(--d-navy); color: var(--d-white);
+  content: "\2713"; content: "\2713" / "";
+}
 .verdict ul { margin: .4em 0 0; padding-left: 1.2em; font-size: 15px; }
-.verdict.ok { background: var(--w-positive-tint); border-color: var(--w-positive); }
-.verdict.ok .headline { color: var(--w-positive); }
-.verdict.bad { background: var(--w-negative-tint); border-color: var(--w-negative); }
-.verdict.bad .headline { color: var(--w-negative); }
-.verdict .meta { font-size: 14px; color: var(--w-muted); margin-top: .3em; }
+.verdict .meta { font-size: 14px; color: var(--d-gray); margin-top: .3em; }
 
 /* What the website received. */
 .received { list-style: none; padding: 0; margin: 8px 0; font-size: 15px; }
-.received li { padding: 6px 0; border-bottom: 1px solid var(--w-line); overflow-wrap: anywhere; }
-.received .label { display: block; color: var(--w-muted); font-size: 13px; }
+.received li { padding: 6px 0; border-bottom: 1px solid var(--d-rule); overflow-wrap: anywhere; }
+.received .label { display: block; color: var(--d-gray); font-size: 13px; }
 .not-received { font-size: 15px; margin: 8px 0 0; }
 
 details { margin-top: 12px; font-size: 15px; }
-details summary { cursor: pointer; color: var(--w-navy); }
+details summary { cursor: pointer; color: var(--d-navy); }
 .w-article details pre { max-height: 320px; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .limits li, .explain ol li { margin: .35em 0; }
 .hashes { list-style: none; padding: 0; font-size: 14px; }
-.hashes li { padding: 6px 0; border-bottom: 1px solid var(--w-line); overflow-wrap: anywhere; }
-.hashes .ok { color: var(--w-positive); font-weight: 700; }
-.hashes .bad { color: var(--w-negative); font-weight: 700; }
+.hashes li { padding: 6px 0; border-bottom: 1px solid var(--d-rule); overflow-wrap: anywhere; }
+/* File-check results use the same two tags as the verdicts: "Match" is a navy tag with a
+   check mark, "Different" is a white tag with a black border and a cross. */
+.hashes .ok, .hashes .bad { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 2px; font-weight: 700; }
+.hashes .ok { background: var(--d-navy); border: 1px solid var(--d-navy); color: var(--d-white); }
+.hashes .bad { background: var(--d-white); border: 1px solid var(--d-black); color: var(--d-black); }
+.hashes .ok::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; }
+.hashes .bad::before { content: "\2715\00a0"; content: "\2715\00a0" / ""; }
 
 @media (max-width: 640px) {
   .hero { padding-top: 32px; }
