@@ -24,6 +24,7 @@ import {
 } from "../docs/js/fields.js";
 import { DEMO_KEY_SEED, TEST_PEOPLE, issueCredential, keyFromSeed, publicKey, signBirthdate } from "../scripts/issue.mjs";
 import { TRUSTED_ISSUER } from "../docs/js/issuer-key.js";
+import { CHALLENGE_LIFETIME_MS, expiredReason, expiryText, isExpired } from "../docs/js/challenge.js";
 
 const WASM = "docs/zk/over18.wasm";
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -214,3 +215,31 @@ for (const system of ["groth16", "plonk"]) {
     await assert.rejects(() => prove(system, circuitInput(cred, { ...site, birthdate: wrapped.toString() })));
   });
 }
+
+// ---------- request expiry (an idea from Sealed Message, another Hack 154 project) ----------
+
+test("Over18: a request expires after 10 minutes: fresh, just under, just over, and no issuedAt", () => {
+  const t0 = Date.UTC(2026, 11, 13, 18, 0, 0); // a fixed clock, so the test never waits
+  const c = { domain: "bar-tab.example", nonce: "1", issuedAt: t0 };
+  assert.equal(CHALLENGE_LIFETIME_MS, 10 * 60 * 1000);
+  assert.equal(isExpired(c, t0), false, "fresh");
+  assert.equal(isExpired(c, t0 + CHALLENGE_LIFETIME_MS - 1), false, "just under 10 minutes");
+  assert.equal(isExpired(c, t0 + CHALLENGE_LIFETIME_MS), false, "exactly 10 minutes is still valid");
+  assert.equal(isExpired(c, t0 + CHALLENGE_LIFETIME_MS + 1), true, "just over 10 minutes");
+  assert.equal(isExpired({ domain: "bar-tab.example", nonce: "1" }, t0), true, "no issuedAt (saved by an older page)");
+  assert.equal(isExpired({ ...c, issuedAt: String(t0) }, t0), true, "issuedAt that is not a number");
+  assert.equal(isExpired({ ...c, issuedAt: t0 + 1 }, t0), true, "issuedAt in the future");
+  assert.equal(isExpired(null, t0), true, "no request at all");
+  assert.equal(expiredReason("The website"),
+    "This request expired: it is more than 10 minutes old. The website made a fresh one, so make the proof again.");
+  assert.equal(expiryText(c, (d) => d.toISOString().slice(11, 16)), "Expires 10 minutes after it was made, at 18:10");
+  // The page uses all of this: new requests carry issuedAt, delivery refuses an expired
+  // one with the reason above, a stored one is replaced on load, and the expiry is on screen.
+  const app = readFileSync("docs/js/app.js", "utf8");
+  assert.match(app, /issuedAt: Date\.now\(\)/);
+  assert.match(app, /const expired = isCurrent && isExpired\(challenge\)/);
+  assert.match(app, /valid && !expired && !site\.used\.has\(challenge\.nonce\)/);
+  assert.match(app, /expiredReason\("The website"\)/);
+  assert.match(app, /\|\| isExpired\(c\)\)/);
+  assert.ok(readFileSync("docs/over18.html", "utf8").includes('id="site-expires"'));
+});

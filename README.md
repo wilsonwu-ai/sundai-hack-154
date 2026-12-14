@@ -52,9 +52,40 @@ npm run test:browser
 npm test
 ```
 
-The browser checks cover 320, 390, 820, 1024 and 1366 CSS pixels, plus desktop and phone interactions, motion preferences and the original proof and replay flow. To check a deployment, run `npm run test:browser -- https://wilsonwu-ai.github.io/sundai-hack-154/`. The Node suite has eleven explorer tests alongside the seventeen Over18 Proof tests and thirty-two [Case Count Proof](#case-count-proof) tests.
+The browser checks cover 320, 390, 820, 1024 and 1366 CSS pixels, plus desktop and phone interactions, motion preferences and the original proof and replay flow. To check a deployment, run `npm run test:browser -- https://wilsonwu-ai.github.io/sundai-hack-154/`. The Node suite has twelve explorer tests alongside the eighteen Over18 Proof tests, thirty-four [Case Count Proof](#case-count-proof) tests and four tests for its stamped-log page, [What the old hospital keeps](docs/caselog/ledger.html).
 
 To refresh the pinned font and crypto bundles, run `npm run build:lab`. The WebAssembly hash is built separately using the [Rust instructions](prototypes/rust/). Run `npm run manifest` after any change in `docs/`.
+
+## Ideas from other Hack 154 teams
+
+Other teams built their own projects at the same hack. We read their repositories and took three ideas. Each one is the idea only, no code copied: the code and words here are ours.
+
+| Idea we used | Where it is here | From | Licence of that project |
+| --- | --- | --- | --- |
+| A log where each entry's stamp depends on the one before, with the latest stamp kept outside: a full rewrite is caught only by that outside copy | [What the old hospital keeps](https://wilsonwu-ai.github.io/sundai-hack-154/caselog/ledger.html) ([source](docs/caselog/ledger.html)) | [SQLite Ledger](https://github.com/LastByteLLC/sqlite-ledger) ([demo](https://lastbytellc.github.io/sqlite-ledger/)) | Apache-2.0. Idea only, no code copied. |
+| Requests that expire: each challenge is refused after 10 minutes | Over18 Proof and Case Count Proof ([`docs/js/challenge.js`](docs/js/challenge.js)) | [Sealed Message](https://github.com/tedschw/sealed-message) | GPL-3.0. Idea only, no code copied. |
+| Record the hash of the circuit source | The hash tables in [Build and test Case Count Proof](#build-and-test-case-count-proof) and [Check it yourself](#check-it-yourself) | [Sealed Message](https://github.com/tedschw/sealed-message) | GPL-3.0. Idea only, no code copied. |
+
+### Built at Hack 154
+
+Seven of the eleven ideas in the explorer were also built for real by a team at the hack. Each idea's build notes link to that project.
+
+| Idea in the explorer | Built at Hack 154 | What it does |
+| --- | --- | --- |
+| BlueSecret, ToneCom | [MalCom](https://github.com/allnash/MalCom) | Shares data covertly over existing Bluetooth and sound channels |
+| SQLite Ledger | [SQLite Ledger](https://github.com/LastByteLLC/sqlite-ledger) ([demo](https://lastbytellc.github.io/sqlite-ledger/)) | A SQLite extension that can rewind changes, check integrity and catch tampering, with inclusion and consistency proofs |
+| 3D Network Inspector | [Vision Pro Quantum Lab](https://github.com/hunterh37/NullSpace) | Network traffic, code weaknesses and post-quantum lattices in 3D on Vision Pro, with a 15-step course |
+| OpenSSL in Rust | [verissl](https://github.com/big-help-ai/verissl) | Rust crypto building blocks proven correct in Lean 4 (posted on Sundai by a Hack 154 participant; not on the event's Projects tab) |
+| Encrypted Keywords | [Sealed Message](https://github.com/tedschw/sealed-message) | Checks encrypted messages for banned keywords with zero-knowledge proofs |
+| BabelGuard | [BabelGuard](https://github.com/ebaenamar/covert-channel-auditor) | Detects and stops covert communication between AI agents |
+
+Other projects at the hack:
+
+- [Agent Black Box](https://github.com/aldiyar3151-gif/agent-black-box) ([demo](https://aldiyar3151-gif.github.io/agent-black-box/))
+- [Safe Agent](https://github.com/wanggiya/safeAgent)
+- [DreamData](https://github.com/albus-xiao-03/dreamdata)
+- [Glass Street](https://github.com/vyahhi/glass-street)
+- [On-chain Mercor](https://compete.godiverge.com/)
 
 ---
 
@@ -111,7 +142,7 @@ Let the new hospital check one fact, "at least N cases of this procedure in thes
 ## Action
 
 1. **Once, at each past hospital:** the hospital signs the surgeon's monthly case counts for each procedure, 24 months per record (EdDSA over a Poseidon hash). Patient names, record numbers and dates of surgery never go into the record.
-2. **Each request:** the new hospital picks the procedure, the months it counts and the number it needs, and sends its own name and a fresh one-time number.
+2. **Each request:** the new hospital picks the procedure, the months it counts and the number it needs, and sends its own name and a fresh one-time number. The request expires 10 minutes after it is made (an idea from [Sealed Message](#ideas-from-other-hack-154-teams)).
 3. **On the surgeon's phone:** a Groth16 zero-knowledge proof shows that the signed counts inside those months add up to at least that number, across up to two hospitals, each hospital counted once.
 4. **The new hospital** checks the proof against its own request and the hospital keys it trusts. It accepts or rejects, and learns which hospitals signed.
 
@@ -134,7 +165,7 @@ The demo has one made-up surgeon who moved hospitals in July 2025, and three mad
 
 - **Circuit:** 27,735 constraints, 11 public and 56 private inputs. It fits the same public powers-of-tau file as Over18 Proof (2^15).
 - **Speed:** about 2.8 s to make a proof in Chrome on an Apple M4 Max, measured with real clicks and run single-threaded as the page runs it. Checking a proof took 9 ms once the verification key was loaded, and 42 to 104 ms for a first check, which also loads it. The 13.5 MB proving key and 5.1 MB circuit file download once.
-- **Cheating attempts that fail, each tested against the real circuit and proving key** (either no proof can be made, or the proof is rejected): using one hospital's record twice, editing one month's count, using another surgeon's record, using another procedure's record, replaying a proof with a different one-time number, claiming a higher number than the proof was made for, and naming a hospital the requester does not trust. In the browser, sending a proof again and showing it to another hospital are both rejected.
+- **Cheating attempts that fail, each tested against the real circuit and proving key** (either no proof can be made, or the proof is rejected): using one hospital's record twice, editing one month's count, using another surgeon's record, using another procedure's record, replaying a proof with a different one-time number, claiming a higher number than the proof was made for, and naming a hospital the requester does not trust. In the browser, sending a proof again and showing it to another hospital are both rejected, and so is a proof that answers a request more than 10 minutes old.
 
 ## What Case Count Proof does not do
 
@@ -169,6 +200,9 @@ npm run serve                                  # then open http://127.0.0.1:8154
 | `docs/caselog/zk/caselog.wasm` | 5,108,979 | `3e56e86c31cae7d14417f9b15c185ca08c7375721d13b68e19f1b9b1bb52321e` |
 | `docs/caselog/zk/caselog_groth16.zkey` | 13,451,123 | `0714aa2bc6f7a8a9e539a65f41beb741a908240ef70e7e92b7c4c0adfbdfc6f2` |
 | `docs/caselog/zk/verification_key_groth16.json` | 4,758 | `c6c942bdba3577d639c86da9210c0ca6f957dcaabcd14e832b0073f4ee170473` |
+| `circuits/caselog.circom` (the circuit source) | 9,201 | `968dae242110699aa86cd86264c6d1f14ad4d3cc1f0b5055198644b79567a96e` |
+
+Recording the circuit source's hash is an idea from [Sealed Message](#ideas-from-other-hack-154-teams). A source hash alone does not prove the proving key was made from that source: rebuild the circuit and run `snarkjs zkey verify` to check that.
 
 Files: [`circuits/caselog.circom`](circuits/caselog.circom), [`scripts/build-caselog.sh`](scripts/build-caselog.sh), [`scripts/issue-caselog.mjs`](scripts/issue-caselog.mjs), [`docs/caselog/`](docs/caselog/) and [`test/caselog.test.mjs`](test/caselog.test.mjs).
 
@@ -274,6 +308,7 @@ One small circuit holds every rule. It uses audited [circomlib](https://github.c
 
 - The website builds the public values it expects from **its own** challenge and **its own** list of trusted issuers, then verifies the proof against those. It never trusts values the phone sends; it reads them only to explain a rejection in plain words.
 - Each one-time number works once. After a successful check the website marks it spent and makes a new one.
+- Each challenge also expires 10 minutes after it is made (`CHALLENGE_LIFETIME_MS` in [`docs/js/challenge.js`](docs/js/challenge.js), shared with Case Count Proof). An answer to an older challenge is refused with a plain reason, and the website makes a fresh challenge. A challenge saved in the tab that is older than that, or has no time on it, is replaced when the page loads. The page shows when the current challenge expires. The idea comes from [Sealed Message](#ideas-from-other-hack-154-teams).
 
 ### The page
 
@@ -313,8 +348,9 @@ One small circuit holds every rule. It uses audited [circomlib](https://github.c
 | Sam's 18+ proof sent where 21+ is required | rejected by the website |
 | A birthdate that wraps around the field (`p - 1`) | blocked by the range check |
 | The cutoff is today minus 18 years (21 for the bar); on Feb 29 it is Feb 28 of that earlier year | checked |
+| A challenge expires after 10 minutes: fresh, just under, just over, and with no time on it (a fixed clock, no waiting) | checked |
 
-The first five run for both Groth16 and PLONK. All 17 Over18 tests passed.
+The first five run for both Groth16 and PLONK. All 18 Over18 tests passed.
 
 Speed on an Apple silicon laptop, one thread: Groth16 proves in about 1.5 s and PLONK in about 16 s. Checking a proof takes well under a second.
 
@@ -353,6 +389,9 @@ Both use the public Hermez powers-of-tau file (`powersOfTau28_hez_final_15.ptau`
 | `docs/zk/over18_groth16.zkey` | 4,832,140 | `d80e676f905cfae6d93d3766ed0fbc1597930349244ccdfbfeff6e7946eaa823` |
 | `docs/zk/verification_key_groth16.json` | 3,660 | `622e8d6488c71bf5b4e4abd4956d6cd26f1c80397a2361abfecd0bd57a72b7d3` |
 | `docs/vendor/snarkjs.min.js` | 688,758 | `3f61bbd9ac0a10173902eaef65b510fa4e9a2c057f759c7f18a6d0446b20fd06` |
+| `circuits/over18.circom` (the circuit source) | 4,158 | `ccba8a3bc195a9ca8a13045f80255895403ed66a6660e6e00beaaa626b33d7bd` |
+
+A source hash alone does not prove a key was made from that source; the rebuild and `snarkjs zkey verify` above check that. Recording it is an idea from [Sealed Message](#ideas-from-other-hack-154-teams).
 
 ## Build it yourself
 
@@ -399,6 +438,7 @@ To make your own Groth16 setup instead of trusting ours, run `bash scripts/groth
 | `docs/js/app.js` | the four steps on the page |
 | `docs/js/prover.worker.js`, `docs/js/verifier.worker.js` | proof and check, in background workers |
 | `docs/js/fields.js` | dates, cutoff, website hash and public values, shared by the page and the tests |
+| `docs/js/challenge.js` | the 10-minute expiry on each challenge, shared by both demos and the tests |
 
 ## Over18 credits
 

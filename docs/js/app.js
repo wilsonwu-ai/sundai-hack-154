@@ -14,9 +14,12 @@
 //     run as code. Trusted Types enforces this in Chrome and Edge.
 //   - The website panel decides with ITS OWN challenge values and its hard-coded issuer
 //     key. It reads the public values the phone sent only to explain a rejection.
+//   - Each challenge expires 10 minutes after it is made (js/challenge.js, an idea from
+//     Sealed Message, another Hack 154 project). An expired challenge is refused and replaced.
 
 import { cutoffFor, domainToField, expectedPublicSignals, randomNonce } from "./fields.js";
 import { TRUSTED_ISSUER } from "./issuer-key.js";
+import { expiredReason, expiryText, isExpired } from "./challenge.js";
 
 /**
  * The two made-up websites and the minimum age each one asks for. The website picks the
@@ -32,9 +35,12 @@ const DEFAULT_SITE = "bar-tab.example";
 /** The demo website that is not `domain`: where the "try this proof" button sends a proof. */
 const otherSite = (domain) => Object.keys(SITES).find((d) => d !== domain);
 
-/** A fresh challenge from `domain`: its own cutoff for today and a new one-time number. */
+/**
+ * A fresh challenge from `domain`: its own cutoff for today, a new one-time number, and
+ * the time it was made (issuedAt), which isExpired() in challenge.js uses to refuse old ones.
+ */
 function freshChallenge(domain) {
-  return { domain, cutoff: cutoffFor(new Date(), SITES[domain].minAge), nonce: randomNonce().toString() };
+  return { domain, cutoff: cutoffFor(new Date(), SITES[domain].minAge), nonce: randomNonce().toString(), issuedAt: Date.now() };
 }
 
 // ---------- small helpers ----------
@@ -248,6 +254,7 @@ function renderChallenge() {
   $("site-domain").textContent = `${c.domain} (${what})`;
   $("site-rule").textContent = `${minAge} or older: born on or before ${numberToDate(c.cutoff)} (today minus ${minAge} years)`;
   $("site-nonce").textContent = shortHex(c.nonce);
+  $("site-expires").textContent = expiryText(c);
   $("site-issuer").textContent = `${TRUSTED_ISSUER.name}, key ${shortHex(TRUSTED_ISSUER.Ax)}`;
   $("prove").textContent = `Prove I am ${minAge} or older`;
   for (const input of document.querySelectorAll('input[name="site"]')) input.checked = input.value === c.domain;
@@ -304,27 +311,34 @@ async function onProve() {
  * The website's whole decision. It builds the public values it expects from its OWN
  * challenge and its hard-coded issuer key, and asks the verifier worker whether the proof
  * matches them. `attempt` is "first", "again" (same website) or "other" (another website,
- * which has its own challenge).
+ * which has its own challenge). A challenge older than 10 minutes is refused even when the
+ * proof is valid, and the website makes a fresh one.
  */
 async function deliver(packet, domain, attempt) {
   // The website on screen answers with its current challenge. Any other website has never
   // talked to this visitor, so it makes a fresh challenge with its own age rule.
   const isCurrent = domain === site.challenge.domain;
   const challenge = isCurrent ? site.challenge : freshChallenge(domain);
+  // Only the current challenge can be old: another website's challenge is made just now.
+  const expired = isCurrent && isExpired(challenge);
   const domainField = (await domainToField(domain)).toString();
   const expected = expectedPublicSignals({
     issuer: TRUSTED_ISSUER, cutoff: challenge.cutoff, domainField, nonce: challenge.nonce,
   });
 
   const reasons = explain(packet.publicSignals, expected, domain === state.lastMadeFor);
+  if (expired) reasons.unshift(expiredReason("The website"));
   const result = await verify({ system: packet.system, proof: packet.proof, expectedSignals: expected });
-  const accepted = result.valid === true && !site.used.has(challenge.nonce);
+  const valid = result.valid === true;
+  const accepted = valid && !expired && !site.used.has(challenge.nonce);
 
   if (accepted && isCurrent) {
     site.used.add(challenge.nonce); // this one-time number is now spent
     newChallenge(domain); // and the next check gets a fresh one
+  } else if (expired) {
+    newChallenge(domain); // the old challenge is dropped; the phone answers the new one
   }
-  renderVerdict({ accepted, reasons, domain, system: packet.system, ms: result.ms, attempt });
+  renderVerdict({ accepted, valid, reasons, domain, system: packet.system, ms: result.ms, attempt });
   if (attempt === "first") renderReceived(packet);
 }
 
@@ -343,8 +357,12 @@ function explain(sent = [], expected, sameSite) {
   return reasons;
 }
 
-/** Adds a verdict box (newest on top). The words carry the meaning; color only repeats it. */
-function renderVerdict({ accepted, reasons, domain, system, ms, attempt }) {
+/**
+ * Adds a verdict box (newest on top). The words carry the meaning; color only repeats it.
+ * `valid` is the cryptographic result: a valid proof can still be rejected (an expired
+ * challenge), and then the box does not claim the cryptographic check failed.
+ */
+function renderVerdict({ accepted, valid, reasons, domain, system, ms, attempt }) {
   $("result-empty")?.remove();
   const label = system === "plonk" ? "PLONK" : "Groth16";
   const prefix = attempt === "again" ? `${domain}, sent again` : domain;
@@ -354,7 +372,7 @@ function renderVerdict({ accepted, reasons, domain, system, ms, attempt }) {
   if (!accepted) {
     const list = el("ul");
     for (const reason of reasons) list.append(el("li", { text: reason }));
-    list.append(el("li", { text: "The cryptographic check failed." }));
+    if (!valid) list.append(el("li", { text: "The cryptographic check failed." }));
     box.append(list);
   }
   box.append(el("p", { cls: "meta", text: `Checked with ${label} in ${Math.round(ms)} ms.` }));
@@ -435,10 +453,10 @@ async function init() {
   renderPeople();
 
   // Reuse this tab's challenge unless it names an unknown website, is from another day,
-  // or was already used.
+  // was already used, or is expired or has no issuedAt (saved by an older version).
   const c = site.challenge;
   const known = Boolean(c && SITES[c.domain]);
-  if (!known || c.cutoff !== cutoffFor(new Date(), SITES[c.domain].minAge) || site.used.has(c.nonce)) {
+  if (!known || c.cutoff !== cutoffFor(new Date(), SITES[c.domain].minAge) || site.used.has(c.nonce) || isExpired(c)) {
     newChallenge(known ? c.domain : DEFAULT_SITE);
   } else {
     renderChallenge();

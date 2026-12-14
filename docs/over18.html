@@ -60,9 +60,10 @@
       <dt>Website</dt><dd id="site-domain">bar-tab.example</dd>
       <dt>Rule</dt><dd id="site-rule">born on or before …</dd>
       <dt>One-time number</dt><dd class="mono" id="site-nonce">…</dd>
+      <dt>Expires</dt><dd id="site-expires">…</dd>
       <dt>Trusts</dt><dd id="site-issuer">…</dd>
     </dl>
-    <p class="fine">The website picks the age, not you. A new one-time number is made for every check, so an old proof cannot be reused.</p>
+    <p class="fine">The website picks the age, not you. A new one-time number is made for every check, so an old proof cannot be reused. Each challenge also expires after 10 minutes, so a proof cannot be made now and handed in much later.</p>
   </section>
 
   <section class="panel" id="phone" aria-labelledby="phone-h">
@@ -118,6 +119,7 @@
     <li><strong>The curve under the proofs breaks.</strong> Both proof systems here run on the BN254 curve, and on December 6, 2026 the <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">Ethereum Foundation</a> said BN254 "should now be treated as insecure". A break would let someone forge a proof without any credential, so a website could be fooled into a yes. Your birthdate would stay private, for the reason above.</li>
     <li><strong>The issuer is hacked.</strong> The attacker learns birthdates the issuer already had, but not where anyone used them, because no website ever contacts the issuer. With the issuer's key, though, they could sign false birthdates until websites switch to a new key.</li>
     <li><strong>Someone copies your proof.</strong> It is useless to them: each proof answers one website and one one-time number. Try the two buttons under step 4.</li>
+    <li><strong>A challenge is left open too long.</strong> After 10 minutes the website refuses any answer to it, makes a fresh challenge, and your phone has to make the proof again. The idea comes from <a href="https://github.com/tedschw/sealed-message">Sealed Message</a>, another Hack 154 project.</li>
   </ul>
 
   <h2 id="limits">What this demo does not do</h2>

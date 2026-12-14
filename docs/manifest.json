@@ -38,8 +38,8 @@
     },
     {
       "path": "caselog/index.html",
-      "bytes": 21847,
-      "sha256": "0e3d520e3316fbdecf1595786cff0fb4d2fe8e65112102bc60ca00cdb1fecfd5"
+      "bytes": 22306,
+      "sha256": "934681df133e68b060fa48830b3f0df768f19948725aa9342c588a42b2ca4962"
     },
     {
       "path": "caselog/issuer/records.json",
@@ -48,8 +48,8 @@
     },
     {
       "path": "caselog/js/app.js",
-      "bytes": 23013,
-      "sha256": "4b961f6ff8d1416997b546886a55f58a113c102f91f0762b2245a290940a0003"
+      "bytes": 24205,
+      "sha256": "996cc89d94d04b83855bcad1846efe029297a042094ddcfbf811a71270c10600"
     },
     {
       "path": "caselog/js/caselog-core.js",
@@ -148,8 +148,13 @@
     },
     {
       "path": "js/app.js",
-      "bytes": 20373,
-      "sha256": "b7b0d8fe9c52c667e9fcea1c004b2de8776acc81ab52af348fe865146e03a43d"
+      "bytes": 21538,
+      "sha256": "0fc31e364573b884993858f84cdab6aeb69894cae90ba1c246b5308452616fdc"
+    },
+    {
+      "path": "js/challenge.js",
+      "bytes": 2871,
+      "sha256": "65d55437e0d86e1167cc3e96c11daec98479a00f64511fece0fc953bf0cd9ca6"
     },
     {
       "path": "js/fields.js",
@@ -278,8 +283,8 @@
     },
     {
       "path": "over18.html",
-      "bytes": 11701,
-      "sha256": "c1c6f282b7a6701baa44cc8c60343d21912bed8e5cb3d6b981188c674c04f4ab"
+      "bytes": 12163,
+      "sha256": "d6ce34721b5b4c2d9d56696d8e54ec3f27f43678a1cb3ea8ccf86ac84371434f"
     },
     {
       "path": "vendor/COPYING-snarkjs.txt",

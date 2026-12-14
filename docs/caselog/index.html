@@ -129,9 +129,10 @@
       <dt>Rule</dt><dd id="ask-rule">…</dd>
       <dt>Window</dt><dd id="ask-window">…</dd>
       <dt>One-time number</dt><dd class="mono" id="ask-nonce">…</dd>
+      <dt>Expires</dt><dd id="ask-expires">…</dd>
       <dt>Trusts</dt><dd id="ask-trusts">…</dd>
     </dl>
-    <p class="fine">The new hospital picks the procedure, the window and the number, not the surgeon. A new one-time number is made for every check, so an old proof cannot be reused.</p>
+    <p class="fine">The new hospital picks the procedure, the window and the number, not the surgeon. A new one-time number is made for every check, so an old proof cannot be reused. Each request also expires after 10 minutes, so a proof cannot be made now and handed in much later.</p>
   </section>
 
   <section class="panel" id="phone" aria-labelledby="phone-h">
@@ -183,6 +184,7 @@
     <li><strong>Not enough cases.</strong> The phone cannot make a proof, and sends nothing. Pick the hernia request (Demo Valley Hospital, hernia privileges) to see it: both records together fall short.</li>
     <li><strong>A record from a hospital the new hospital does not trust.</strong> A proof can still be made, but the new hospital rejects it, because it accepts only the hospital keys it already trusts.</li>
     <li><strong>Someone replays a proof.</strong> It is rejected: each proof answers one hospital and one one-time number. Try the two buttons under step 4.</li>
+    <li><strong>A request is left open too long.</strong> After 10 minutes the new hospital refuses any answer to it, makes a fresh request, and the phone has to make the proof again. The idea comes from <a href="https://github.com/tedschw/sealed-message">Sealed Message</a>, another Hack 154 project.</li>
     <li><strong>A record is edited.</strong> An edited count no longer matches the hospital's signature, so no proof can be made from it.</li>
   </ul>
 

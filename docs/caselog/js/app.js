@@ -18,6 +18,8 @@
 //     hospital keys from the phone's proof, and accepts each one only if it is the empty
 //     slot or a hospital this requester trusts. It reads the other public values the phone
 //     sent only to explain a rejection.
+//   - Each request expires 10 minutes after it is made (js/challenge.js, an idea from
+//     Sealed Message, another Hack 154 project). An expired request is refused and replaced.
 
 import { domainToField, randomNonce } from "../../js/fields.js";
 import {
@@ -25,6 +27,7 @@ import {
   expectedPublicSignals, monthName, toSlots, windowTotal, MONTHS,
 } from "./caselog-core.js";
 import { TRUSTED_HOSPITALS } from "./issuer-keys.js";
+import { expiredReason, expiryText, isExpired } from "../../js/challenge.js";
 
 const DEFAULT_REQUESTER = REQUESTERS[0].id;
 const requesterById = (id) => REQUESTERS.find((r) => r.id === id);
@@ -137,8 +140,11 @@ function saveSite() {
   } catch { /* storage off: the memory lasts until the page closes */ }
 }
 
-/** A fresh challenge from one requester: its id and a new one-time number. */
-const freshChallenge = (id) => ({ id, nonce: randomNonce().toString() });
+/**
+ * A fresh challenge from one requester: its id, a new one-time number, and the time it
+ * was made (issuedAt), which isExpired() in js/challenge.js uses to refuse old requests.
+ */
+const freshChallenge = (id) => ({ id, nonce: randomNonce().toString(), issuedAt: Date.now() });
 
 /** The requester whose strips and record boxes are on screen (null before the first draw). */
 let shownId = null;
@@ -247,6 +253,7 @@ function renderRequest() {
   $("ask-rule").textContent = `${ruleText(r)}, counted as the primary surgeon`;
   $("ask-window").textContent = `${windowText(r)} (${r.windowEnd - r.windowStart + 1} months)`;
   $("ask-nonce").textContent = shortHex(site.challenge.nonce);
+  $("ask-expires").textContent = expiryText(site.challenge);
   $("ask-trusts").textContent = TRUSTED_HOSPITALS.map((h) => h.name).join(" and ");
 }
 
@@ -330,15 +337,20 @@ async function onProve() {
  * every other public value from its OWN request, and asks the verifier worker whether the
  * proof matches them. `attempt` is "first", "again" (same hospital) or "other" (another
  * hospital, which has its own request and has never talked to this phone).
+ * A request older than 10 minutes is refused even when the proof is valid, and the new
+ * hospital makes a fresh one.
  */
 async function deliver(packet, requesterId, attempt) {
   const isCurrent = requesterId === site.challenge.id;
   const challenge = isCurrent ? site.challenge : freshChallenge(requesterId);
+  // Only the current request can be old: another hospital's request is made just now.
+  const expired = isCurrent && isExpired(challenge);
   const request = requesterById(requesterId);
   const claimed = claimedKeysOf(packet.publicSignals);
   const keyCheck = checkClaimedKeys(claimed, TRUSTED_HOSPITALS);
   const domainField = (await domainToField(request.domain)).toString();
   const reasons = explain(packet.publicSignals, request, challenge, domainField, requesterId === state.lastMadeFor, keyCheck);
+  if (expired) reasons.unshift(expiredReason("The new hospital"));
 
   let valid = false;
   let ms = 0;
@@ -350,13 +362,15 @@ async function deliver(packet, requesterId, attempt) {
     valid = result.valid === true;
     ms = result.ms ?? 0;
   }
-  const accepted = valid && !site.used.has(challenge.nonce);
+  const accepted = valid && !expired && !site.used.has(challenge.nonce);
 
   if (accepted && isCurrent) {
     site.used.add(challenge.nonce); // this one-time number is now spent
     newChallenge(requesterId); // and the next check gets a fresh one
+  } else if (expired) {
+    newChallenge(requesterId); // the old request is dropped; the phone answers the new one
   }
-  renderVerdict({ accepted, reasons, request, ms, attempt });
+  renderVerdict({ accepted, valid, reasons, request, ms, attempt });
   if (attempt === "first") renderReceived(packet);
 }
 
@@ -379,8 +393,12 @@ function explain(sent = [], request, challenge, domainField, sameSite, keyCheck)
   return reasons;
 }
 
-/** Adds a verdict box (newest on top). The words carry the meaning; color only repeats it. */
-function renderVerdict({ accepted, reasons, request, ms, attempt }) {
+/**
+ * Adds a verdict box (newest on top). The words carry the meaning; color only repeats it.
+ * `valid` is the cryptographic result: a valid proof can still be rejected (an expired
+ * request), and then the box does not claim the cryptographic check failed.
+ */
+function renderVerdict({ accepted, valid, reasons, request, ms, attempt }) {
   $("result-empty")?.remove();
   const prefix = attempt === "again" ? `${request.name}, sent again` : request.name;
   const box = el("div", { cls: `verdict ${accepted ? "ok" : "bad"}` }, [
@@ -391,7 +409,7 @@ function renderVerdict({ accepted, reasons, request, ms, attempt }) {
   } else {
     const list = el("ul");
     for (const reason of reasons) list.append(el("li", { text: reason }));
-    list.append(el("li", { text: "The cryptographic check failed." }));
+    if (!valid) list.append(el("li", { text: "The cryptographic check failed." }));
     box.append(list);
   }
   box.append(el("p", { cls: "meta", text: `Checked with Groth16 in ${Math.round(ms)} ms.` }));
@@ -496,9 +514,10 @@ async function init() {
   }
   renderRequesterChoices();
 
-  // Reuse this tab's request unless it names an unknown requester or was already used.
+  // Reuse this tab's request unless it names an unknown requester, was already used, or
+  // is expired or has no issuedAt (saved by an older version of this page).
   const c = site.challenge;
-  if (!c || !requesterById(c.id) || site.used.has(c.nonce)) newChallenge(c && requesterById(c.id) ? c.id : DEFAULT_REQUESTER);
+  if (!c || !requesterById(c.id) || site.used.has(c.nonce) || isExpired(c)) newChallenge(c && requesterById(c.id) ? c.id : DEFAULT_REQUESTER);
   else renderAll();
 
   $("prove").addEventListener("click", onProve);

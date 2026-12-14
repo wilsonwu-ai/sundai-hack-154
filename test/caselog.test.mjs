@@ -23,6 +23,7 @@ import {
   claimedKeysOf, expectedPublicSignals, monthIndex, monthName, toSlots, windowTotal,
 } from "../docs/caselog/js/caselog-core.js";
 import { TRUSTED_HOSPITALS } from "../docs/caselog/js/issuer-keys.js";
+import { CHALLENGE_LIFETIME_MS, expiredReason, expiryText, isExpired } from "../docs/js/challenge.js";
 import { issueAll, keyFromSeed, publicKey, signRecord } from "../scripts/issue-caselog.mjs";
 
 const WASM = "docs/caselog/zk/caselog.wasm";
@@ -339,4 +340,40 @@ test("every caselog file in manifest.json matches what is on disk (rerun scripts
     assert.ok(manifest.files.some((f) => f.path === needed), needed);
   }
   assert.ok(existsSync("docs/caselog/css/caselog.css"));
+});
+
+// ---------- request expiry (an idea from Sealed Message, another Hack 154 project) ----------
+
+test("Case Count Proof: a request expires after 10 minutes: fresh, just under, just over, and no issuedAt", () => {
+  const t0 = Date.UTC(2026, 11, 13, 18, 0, 0); // a fixed clock, so the test never waits
+  const c = { id: "r1", nonce: "1", issuedAt: t0 };
+  assert.equal(CHALLENGE_LIFETIME_MS, 10 * 60 * 1000);
+  assert.equal(isExpired(c, t0), false, "fresh");
+  assert.equal(isExpired(c, t0 + CHALLENGE_LIFETIME_MS - 1), false, "just under 10 minutes");
+  assert.equal(isExpired(c, t0 + CHALLENGE_LIFETIME_MS), false, "exactly 10 minutes is still valid");
+  assert.equal(isExpired(c, t0 + CHALLENGE_LIFETIME_MS + 1), true, "just over 10 minutes");
+  assert.equal(isExpired({ id: "r1", nonce: "1" }, t0), true, "no issuedAt (saved by an older page)");
+  assert.equal(isExpired({ ...c, issuedAt: String(t0) }, t0), true, "issuedAt that is not a number");
+  assert.equal(isExpired({ ...c, issuedAt: t0 + 1 }, t0), true, "issuedAt in the future");
+  assert.equal(isExpired(null, t0), true, "no request at all");
+  assert.equal(expiredReason("The new hospital"),
+    "This request expired: it is more than 10 minutes old. The new hospital made a fresh one, so make the proof again.");
+  assert.equal(expiryText(c, (d) => d.toISOString().slice(11, 16)), "Expires 10 minutes after it was made, at 18:10");
+  // The page uses all of this: new requests carry issuedAt, delivery refuses an expired
+  // one with the reason above, a stored one is replaced on load, and the expiry is on screen.
+  const app = readFileSync("docs/caselog/js/app.js", "utf8");
+  assert.match(app, /issuedAt: Date\.now\(\)/);
+  assert.match(app, /const expired = isCurrent && isExpired\(challenge\)/);
+  assert.match(app, /valid && !expired && !site\.used\.has\(challenge\.nonce\)/);
+  assert.match(app, /expiredReason\("The new hospital"\)/);
+  assert.match(app, /\|\| isExpired\(c\)\)/);
+  assert.ok(readFileSync("docs/caselog/index.html", "utf8").includes('id="ask-expires"'));
+});
+
+test("README: the circuit source hashes it lists match circuits/caselog.circom and circuits/over18.circom", () => {
+  const readme = readFileSync("README.md", "utf8");
+  for (const file of ["circuits/caselog.circom", "circuits/over18.circom"]) {
+    const hex = createHash("sha256").update(readFileSync(file)).digest("hex");
+    assert.ok(readme.includes(`| \`${file}\` (the circuit source) | ${statSync(file).size.toLocaleString("en-US")} | \`${hex}\` |`), file);
+  }
 });
