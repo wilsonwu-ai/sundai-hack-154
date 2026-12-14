@@ -139,7 +139,7 @@ The demo has one made-up surgeon who moved hospitals in July 2025, and three mad
 ## What Case Count Proof does not do
 
 - **The hospital keys are public on purpose,** so anyone can sign a record for any count. That is the biggest gap between this demo and a real credential.
-- **A signature is not an audit.** The proof shows that a hospital signed these counts, not that the counts are right.
+- **A signature is not an audit.** The proof shows that a hospital signed these counts, not that the counts are right. A log nobody can quietly edit, with its latest stamp kept outside the hospital, shows the counts were not changed afterwards: try [What the old hospital keeps](https://wilsonwu-ai.github.io/sundai-hack-154/caselog/ledger.html) ([source](docs/caselog/ledger.html)), an idea from [SQLite Ledger](https://github.com/LastByteLLC/sqlite-ledger).
 - **The old hospital has to be willing to sign.** It does the work and the new hospital gets the benefit.
 - **One record per hospital, surgeon and procedure.** The circuit counts each hospital once, and a proof combines at most two hospitals and 24 months from each.
 - **Asking again and again can narrow down the count.** A real wallet should limit how often it answers.

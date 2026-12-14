@@ -189,6 +189,7 @@
   <h2 id="limits">What this demo does not do</h2>
   <ul class="limits">
     <li><strong>The hospital keys are public.</strong> Anyone can sign a record for any count. That is on purpose, so anyone can try it, and it is the biggest gap between this demo and a real credential. The hospitals, the surgeon and the counts are made up.</li>
+    <li><strong>A signature is not an audit.</strong> The proof shows which hospital signed the counts, not that the counts behind the signature were never changed. <a href="ledger.html">What the old hospital keeps</a> shows the other half: a log nobody can quietly edit, with its latest stamp kept outside the hospital.</li>
     <li><strong>The old hospital has to be willing to sign.</strong> It does the work and the new hospital gets the benefit. This demo shows what a signed record could do, not that hospitals will issue one.</li>
     <li><strong>One record per hospital, surgeon and procedure.</strong> A new record replaces the old one. The circuit makes each hospital count once, and a proof combines at most two hospitals and 24 months from each.</li>
     <li><strong>Asking again and again can narrow down the count.</strong> A new hospital that repeats the request with different numbers could close in on the exact total. A real wallet should limit how often it answers.</li>

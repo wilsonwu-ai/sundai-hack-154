@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security policy. GitHub Pages cannot send headers, so it lives in this tag.
+     Every file must come from this site: no CDNs, no analytics, no outside fonts.
+     This page starts no workers, so it has no worker-src and creates no Trusted Types
+     policy ('none'); require-trusted-types-for still blocks HTML-string injection. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<title>What the old hospital keeps: a log nobody can quietly edit</title>
+<meta name="description" content="A signature shows who signed. A stamped log, with its latest stamp kept outside the hospital, shows the counts were not changed afterwards. A teaching demo with made-up counts.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/dubbs.css">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="css/caselog.css">
+<script type="module" src="js/ledger.js"></script>
+</head>
+<body class="w-article">
+
+<header class="hero">
+  <p class="kicker"><a href="../">← Sundai Hack 154 · All ideas</a> · <a href="./">Case Count Proof</a></p>
+  <h1>What the old hospital keeps</h1>
+  <p class="standfirst">A signature shows who signed. It does not show that the counts behind it were never changed. For that, the old hospital needs a log nobody can quietly edit, with its latest stamp kept outside the hospital. This page shows why both parts matter.</p>
+  <div class="demo-banner"><p><strong>Demo, not production.</strong> One made-up hospital, one procedure and eight made-up monthly counts from this site's test records. No patient data and no case dates. Nothing you do here leaves your browser.</p></div>
+</header>
+
+<main class="flow">
+
+  <section class="panel ledger-panel" aria-labelledby="log-h">
+    <p class="step">The old hospital's log</p>
+    <h2 id="log-h">Eight months of counts, each with a stamp</h2>
+    <p class="who">Each entry holds a month, the hospital, the procedure and a count. Its stamp is SHA-256 over the stamp before it followed by the entry's text. The first entry starts from 64 zeros. Last month the hospital copied its latest stamp to a place it does not control.</p>
+    <p class="fine" id="ledger-for">Showing: …</p>
+    <div class="ledger-scroll">
+      <table class="ledger-table">
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">Month</th><th scope="col">Cases</th><th scope="col">Stored stamp</th><th scope="col">Hospital's check</th></tr>
+        </thead>
+        <tbody id="ledger-rows"></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="edit" disabled>Change one month's count</button>
+      <button type="button" class="btn btn-secondary" id="rewrite" disabled>Rewrite every stamp</button>
+      <button type="button" class="btn btn-secondary" id="reset" disabled>Start over</button>
+    </div>
+    <p class="status" id="ledger-status" role="status" aria-live="polite">Loading the made-up records…</p>
+  </section>
+
+  <section class="panel" aria-labelledby="inside-h">
+    <p class="step">Check 1 · Inside the hospital</p>
+    <h2 id="inside-h">Do the stamps still match?</h2>
+    <div id="inside-check" class="verdict" aria-live="polite"></div>
+    <p class="fine">The hospital recomputes every stamp from the first entry and compares it with the stored one. A quiet edit breaks the edited entry's stamp and every stamp after it.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="outside-h">
+    <p class="step">Check 2 · Outside the hospital</p>
+    <h2 id="outside-h">Does the copy saved last month match?</h2>
+    <div id="outside-check" class="verdict" aria-live="polite"></div>
+    <p class="fine">Someone who can edit the log can also rewrite every stamp after the edit. Then the log checks out on its own. Only a copy of the latest stamp that they cannot reach shows the change.</p>
+  </section>
+
+</main>
+
+<article class="explain">
+  <h2 id="why">Why this matters for Case Count Proof</h2>
+  <p>In <a href="./">Case Count Proof</a>, each old hospital signs a surgeon's monthly counts, and the new hospital checks that signature. A signature shows who signed. It cannot show that the counts the hospital signed from were never changed. A log nobody can quietly edit, with its latest stamp kept outside the hospital, shows the counts were not changed afterwards.</p>
+  <ul class="limits">
+    <li><strong>A quiet edit</strong> is caught by the hospital's own check: the first broken stamp is the edited month, and every stamp after it breaks too.</li>
+    <li><strong>A full rewrite</strong> passes the hospital's own check. Only the copy kept outside the hospital catches it.</li>
+    <li><strong>The outside copy has to be out of reach.</strong> If the same person can change both the log and the copy, the copy proves nothing.</li>
+    <li><strong>A stamp is not an audit either.</strong> It shows the log was not changed after the stamp was saved. It does not show the counts were right when they were written.</li>
+  </ul>
+
+  <h2 id="credit">Built for real at Hack 154</h2>
+  <p>The idea for this page comes from <a href="https://github.com/LastByteLLC/sqlite-ledger">SQLite Ledger</a>, another Sundai Hack 154 project. It builds this for real inside SQLite, as an extension that can rewind changes and check integrity, with inclusion and consistency proofs. Its design notes make the same point as this page: a full rewrite is caught only if the latest hashes are kept outside the database. <a href="https://lastbytellc.github.io/sqlite-ledger/">Try the SQLite Ledger demo</a>. This page shares the idea only; no code was copied. Our own stamp rule is the one in our <a href="https://github.com/wilsonwu-ai/sundai-hack-154/tree/main/prototypes/sqlite">SQLite prototype</a>.</p>
+</article>
+
+<footer class="foot">
+  <p>Built for <a href="https://www.sundai.club/events/boston/ai-security-privacy-hack-154">Sundai Hack 154</a> at MIT, 2026-12-13. This page is available under the <a href="../LICENSE.txt">MIT License</a>.</p>
+  <p><a href="https://github.com/wilsonwu-ai/sundai-hack-154/blob/main/docs/caselog/js/ledger-core.js">Source of the stamp rules</a> · <a href="https://github.com/wilsonwu-ai/sundai-hack-154/blob/main/test/ledger.test.mjs">Tests</a></p>
+</footer>
+
+</body>
+</html>

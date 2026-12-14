@@ -189,3 +189,17 @@ fieldset.choices > legend { float: none; }
 .situation > .evidence { grid-column: 1 / -1; }
 .evidence figure { width: fit-content; max-width: 100%; margin: 0 auto 22px; }
 .evidence figcaption { max-width: 66ch; }
+
+/* "What the old hospital keeps" page (ledger.html). The log panel spans both columns of the
+   demo grid. A broken stamp is shown with the word "Broken", bold black type and a cross;
+   a matching one with "Matches" in navy and a check mark, so the state never rests on
+   color alone. A changed count is bold. */
+.w-article main.flow .ledger-panel { grid-column: 1 / -1; }
+.ledger-scroll { overflow-x: auto; }
+.ledger-table td.check.ok { color: var(--d-navy); }
+.ledger-table td.check.ok::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; }
+.ledger-table td.check.bad { color: var(--d-black); font-weight: 700; }
+.ledger-table td.check.bad::before { content: "\2715\00a0"; content: "\2715\00a0" / ""; }
+.ledger-table td.changed { font-weight: 700; color: var(--d-black); }
+.ledger-table td.mono { white-space: nowrap; }
+.verdict + .verdict { margin-top: 14px; }
