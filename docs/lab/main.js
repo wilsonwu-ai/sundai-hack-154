@@ -1,5 +1,5 @@
 import { ideas } from './ideas.js';
-import { el, link } from './ui.js';
+import { el, link, builtLinks } from './ui.js';
 import { draw } from './scene.js';
 import { mount } from './demo.js';
 
@@ -107,6 +107,8 @@ function show() {
     const links = [
       idea.source,
       idea.ref,
+      // A project another team built at Hack 154 for this idea, if there is one.
+      ...builtLinks(idea.built),
       ['View source on GitHub', 'https://github.com/wilsonwu-ai/sundai-hack-154/tree/main/docs/lab'],
     ].filter(Boolean);
     $('notes').append(el('div', 'refs', ...links.map((args) => link(...args))));

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { ideas } from '../docs/lab/ideas.js';
+// ui.js only touches `document` inside its element helpers, so builtLinks loads fine in Node.
+import { builtLinks } from '../docs/lab/ui.js';
 import { digest, encrypted, attest } from '../docs/lab/crypto.js';
 import {
   append,
@@ -26,6 +28,25 @@ test('each of the eleven ideas has a distinct route and four STAR sections', () 
     assert.equal(idea.labels.length, 3);
     for (const icon of idea.picture ?? []) assert.ok(art.includes('id="' + icon + '"'));
   }
+});
+// Task: link each idea that another Hack 154 team built for real, and only those.
+test('seven ideas link to the project another Hack 154 team built, the rest link to none', () => {
+  const built = Object.fromEntries(ideas.filter((i) => i.built).map((i) => [i.id, i.built.name]));
+  assert.deepEqual(built, {
+    bluesecret: 'MalCom',
+    'sqlite-ledger': 'SQLite Ledger',
+    tonecom: 'MalCom',
+    network: 'Vision Pro Quantum Lab',
+    rust: 'verissl',
+    keywords: 'Sealed Message',
+    babelguard: 'BabelGuard',
+  });
+  for (const idea of ideas.filter((i) => i.built)) assert.match(idea.built.repo, /^https:\/\/github\.com\//);
+  assert.deepEqual(builtLinks(undefined), []);
+  assert.deepEqual(builtLinks(ideas.find((i) => i.id === 'sqlite-ledger').built), [
+    ['Built at Hack 154: SQLite Ledger', 'https://github.com/LastByteLLC/sqlite-ledger'],
+    ['SQLite Ledger demo', 'https://lastbytellc.github.io/sqlite-ledger/'],
+  ]);
 });
 test('both sample monitors distinguish shared peaks and background activity', () => {
   for (const [id, min, count] of [

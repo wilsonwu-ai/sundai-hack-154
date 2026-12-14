@@ -36,3 +36,15 @@ export function link(name, url) {
   a.href = url;
   return a;
 }
+/**
+ * Turns an idea's `built` entry (a project another team made at Hack 154) into
+ * [label, url] pairs that link() accepts: one for the repo and, when the team published
+ * one, one for its demo. Returns an empty list when the idea has no `built` entry.
+ * main.js shows these next to the idea's source and reference links, in the same style.
+ */
+export function builtLinks(built) {
+  if (!built) return [];
+  const links = [['Built at Hack 154: ' + built.name, built.repo]];
+  if (built.demo) links.push([built.name + ' demo', built.demo]);
+  return links;
+}

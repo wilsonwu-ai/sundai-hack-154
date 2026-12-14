@@ -1,6 +1,11 @@
 // Credits follow the Hack 154 ideas board. The examples and results are ours.
 const seal = ['Microsoft SEAL', 'https://github.com/microsoft/SEAL'];
 const nist = ['NIST Secure Hash Standard', 'https://csrc.nist.gov/pubs/fips/180-4/upd1/final'];
+// Projects other teams built at Hack 154 that match one of these ideas. Each one is
+// { name, repo, demo } (demo only when the team published one). ui.js turns them into links.
+// Only clear matches are listed; the other ideas have no "built" entry.
+/** MalCom: covert data sharing over Bluetooth and sound. Matches BlueSecret and ToneCom. */
+const malcom = { name: 'MalCom', repo: 'https://github.com/allnash/MalCom' };
 export const ideas = [
   {
     id: 'bluesecret',
@@ -23,6 +28,7 @@ export const ideas = [
     notes:
       'Each row contains twelve fictional time windows. The score divides shared active windows by all windows active on either device. A score of 75% triggers review in this example. Normal device discovery could also create a match.',
     limit: 'No Bluetooth hardware, messages or radio traffic are used. The score cannot establish intent.',
+    built: malcom,
   },
   {
     id: 'sqlite-ledger',
@@ -48,6 +54,11 @@ export const ideas = [
       'The page keeps a checkpoint in memory. A real deployment needs an independently protected checkpoint, file permissions and schema controls.',
     source: ['SQLite extension', 'https://github.com/wilsonwu-ai/sundai-hack-154/tree/main/prototypes/sqlite'],
     ref: ['SQLite extension guide', 'https://www.sqlite.org/loadext.html'],
+    built: {
+      name: 'SQLite Ledger',
+      repo: 'https://github.com/LastByteLLC/sqlite-ledger',
+      demo: 'https://lastbytellc.github.io/sqlite-ledger/',
+    },
   },
   {
     id: 'tonecom',
@@ -70,6 +81,7 @@ export const ideas = [
     notes:
       'The two series contain invented loudness scores from 0 to 10. Select a minimum level to see which peaks still qualify. Three shared peaks trigger review in this exercise.',
     limit: 'No microphone, speaker, fan control, recording or audio transmission is involved.',
+    built: malcom,
   },
   {
     id: 'private-forms',
@@ -116,6 +128,7 @@ export const ideas = [
       'Each device has three coordinates. Rotation changes the viewpoint and perspective projection draws the scene. Select a destination to isolate its route and see the data that travels there.',
     limit:
       'This browser prototype explores the Vision Pro concept with sample traffic. It does not capture packets or require a headset.',
+    built: { name: 'Vision Pro Quantum Lab', repo: 'https://github.com/hunterh37/NullSpace' },
   },
   {
     id: 'anonymizer',
@@ -187,6 +200,7 @@ export const ideas = [
       'These two proofs cover hand-transcribed expressions. The full hash function, compiler, library and timing behaviour remain outside their scope.',
     source: ['Rust code and proofs', 'https://github.com/wilsonwu-ai/sundai-hack-154/tree/main/prototypes/rust'],
     ref: nist,
+    built: { name: 'verissl', repo: 'https://github.com/big-help-ai/verissl' },
   },
   {
     id: 'quantaveil',
@@ -236,6 +250,7 @@ export const ideas = [
     limit:
       'The requested word is public. This one-tab demonstration uses Microsoft SEAL and fresh keys. Repeated queries could disclose more. No production post-quantum security guarantee is implied.',
     ref: seal,
+    built: { name: 'Sealed Message', repo: 'https://github.com/tedschw/sealed-message' },
   },
   {
     id: 'babelguard',
@@ -260,5 +275,6 @@ export const ideas = [
     limit:
       'A deployment would need authenticated identities, trustworthy labels and control of every route. A permitted channel could still carry an inappropriate message.',
     ref: ['NIST zero trust architecture', 'https://csrc.nist.gov/pubs/sp/800/207/final'],
+    built: { name: 'BabelGuard', repo: 'https://github.com/ebaenamar/covert-channel-auditor' },
   },
 ];
